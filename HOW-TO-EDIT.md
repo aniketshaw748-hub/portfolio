@@ -50,8 +50,12 @@ Wait ~30–60 seconds, then refresh your Vercel URL.
 - **Big videos:** your `.mp4` files and private notes stay out of GitHub (via `.gitignore`). Host finished videos on **YouTube/Vimeo (unlisted)** and paste the links into `works`. Your 2.1 GB long-form *must* live there.
 - **Safety net:** if `config.js` has a typo, the site falls back to its built-in content instead of breaking — just fix the typo (check quotes/commas) and refresh.
 - **The lab page** (`labs.html`) is the coding portfolio, with its own projects, stacks, and links. Edit the `<article class="proj">` blocks directly.
-- **Two résumé pages**, both plain HTML and print-ready (they deliberately show email only, no phone number):
-  - `resume.html` — **video editing** résumé, linked from the main site's contact section.
-  - `resume-coding.html` — **coding** résumé, linked from the lab page. Replace its content freely — it started as a generated draft.
+- **Three résumé pages**, plain HTML sharing one stylesheet (`assets/css/resume.css`); they show email only, no phone number:
+  - `resume.html`: **creative** résumé (video, AI film, 3D, clients, creative systems), linked from the films site.
+  - `resume-coding.html`: **builder** résumé (AI, automation, agent systems, products), linked from the lab page.
+  - `cv.html`: the **full CV**, both sides, every project.
+  - After editing any of them, rebuild the PDFs: `python tools/build_resumes.py` (needs Python Playwright and Chrome).
+    It writes `assets/aniket-shaw-resume.pdf`, `assets/aniket-shaw-builder-resume.pdf` and `assets/aniket-shaw-cv.pdf`
+    and warns if a résumé no longer fits on one A4 page. Pass a folder to also get screenshots: `python tools/build_resumes.py shots`.
 - **Link previews:** `assets/og-image.jpg` is the image shown when the site is shared on LinkedIn/WhatsApp/X. Regenerate it from any 16:9 still if you want a new one (1200×630).
 - **Design drafts** (`draft-style5-editorial.html`, `mockups/`) now stay local only — they're gitignored and no longer published.

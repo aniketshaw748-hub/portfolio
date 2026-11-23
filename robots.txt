@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aniket-portfolio.vercel.app/sitemap.xml
+Sitemap: https://aniket748-portfolio.vercel.app/sitemap.xml

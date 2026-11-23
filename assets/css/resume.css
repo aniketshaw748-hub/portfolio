@@ -1,0 +1,231 @@
+/* Shared stylesheet for the three résumé pages: resume.html (creative), resume-coding.html (builder) and cv.html.
+   Screen: ink-black ground, ember glow and grain, one oxblood-red accent (his Pinterest "my taste" board).
+   Print / PDF: the same layout on warm parchment with oxblood ink, sized to A4. */
+
+@font-face{
+  font-family:"Archivo";
+  src:url("../fonts/Archivo-Variable.woff2") format("woff2");
+  font-style:normal; font-weight:100 900; font-stretch:62% 125%; font-display:swap;
+}
+
+:root{
+  --bg:#0b0908;
+  --surface:#15110f;
+  --line:rgba(241,233,222,.14);
+  --line-soft:rgba(241,233,222,.07);
+  --text:#f1e9de;
+  --soft:#c4b8ab;
+  --muted:#8f8376;
+  --accent:#e8555a;          /* the only colour: names that matter, numbers, chips */
+  --glow-a:rgba(196,38,44,.22);
+  --glow-b:rgba(214,120,40,.10);
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --pad:clamp(18px,4.5vw,64px);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ background:var(--bg); }
+body{
+  min-height:100dvh; background:var(--bg); color:var(--text);
+  font-family:var(--sans); font-size:15.5px; line-height:1.55; font-stretch:88%;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  padding-inline:var(--pad);
+}
+/* atmosphere: an ember glow behind the masthead, and film grain over everything */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(60vmax 40vmax at 88% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(40vmax 30vmax at 0% 0%, var(--glow-b), transparent 60%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:40; pointer-events:none; opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{ color:inherit; text-decoration-color:rgba(232,85,90,.55); text-underline-offset:3px; text-decoration-thickness:1px; }
+a:hover{ color:var(--accent); }
+a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- top bar ---------- */
+.bar{
+  max-width:1040px; margin:0 auto; display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center;
+  padding-block:calc(18px + env(safe-area-inset-top,0px)) 0;
+  font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+}
+.bar .home{ color:var(--text); text-decoration:none; font-weight:700; letter-spacing:.2em; margin-right:auto; }
+.bar a{ text-decoration:none; }
+.bar a[aria-current="page"]{ color:var(--text); }
+.bar .pdf{ color:var(--text); border:1px solid var(--line); border-radius:999px; padding:7px 14px; }
+.bar .pdf:hover{ border-color:var(--accent); }
+
+/* ---------- the sheet ---------- */
+.sheet{ max-width:1040px; margin:0 auto; padding-block:clamp(36px,7vw,84px) 72px; }
+
+.masthead{ padding-bottom:30px; border-bottom:1px solid var(--line); }
+.eyebrow{ font-size:12.5px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); }
+.name{
+  font-family:var(--serif); font-weight:400; line-height:.86; letter-spacing:-.025em;
+  font-size:clamp(64px,13vw,152px); margin:12px 0 18px;
+}
+.name em{ font-style:italic; color:var(--accent); }
+.contact{ display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--soft); font-size:14px; }
+.contact li{ list-style:none; }
+.summary{ max-width:68ch; margin-top:22px; font-size:17.5px; line-height:1.55; color:var(--soft); }
+.summary strong{ color:var(--text); font-weight:600; }
+
+/* the 3-4 scan targets */
+.stats{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:30px; list-style:none; }
+.stats li{ border-top:1px solid var(--line); padding-top:12px; }
+.stats b{ display:block; font-family:var(--serif); font-weight:400; font-size:clamp(30px,4.2vw,44px); line-height:1; color:var(--text); }
+.stats span{ display:block; margin-top:8px; font-size:12.5px; line-height:1.4; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+
+/* ---------- two columns ---------- */
+.cols{ display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:0 56px; margin-top:8px; }
+.cols > *{ min-width:0; }
+
+section.block{ padding-top:34px; }
+h2{
+  font-family:var(--sans); font-size:12.5px; font-weight:700; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--muted); padding-bottom:12px; margin-bottom:18px; border-bottom:1px solid var(--line-soft);
+}
+
+.role{ margin-bottom:30px; }
+.role:last-child{ margin-bottom:0; }
+.role header{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 16px; align-items:baseline; }
+.role h3{ font-size:19px; font-weight:700; letter-spacing:-.01em; line-height:1.25; }
+.role h3 .org{ font-weight:400; color:var(--soft); }
+.role .when{ font-size:13px; color:var(--muted); white-space:nowrap; letter-spacing:.04em; }
+.role .lede{ margin-top:6px; color:var(--soft); }
+.role ul{ margin-top:10px; padding-left:0; list-style:none; }
+.role li{ position:relative; padding-left:18px; margin-top:7px; color:var(--soft); }
+.role li::before{ content:""; position:absolute; left:2px; top:.72em; width:6px; height:1px; background:var(--accent); }
+.role li b{ color:var(--text); font-weight:600; }
+.role .credits li{ padding-left:0; margin-top:0; }
+.role .credits li::before{ content:none; }
+.credits .what b{ color:var(--text); font-weight:600; }
+
+/* credits: client on the left, what was made on the right, like a film's end crawl */
+.credits{ list-style:none; }
+.credits li{ display:grid; grid-template-columns:minmax(0,190px) minmax(0,1fr); gap:4px 22px; padding:10px 0; border-top:1px solid var(--line-soft); }
+.credits li:first-child{ border-top:0; padding-top:0; }
+.credits .who{ font-weight:700; color:var(--text); line-height:1.3; }
+.credits .who small{ display:block; font-weight:400; font-size:12.5px; color:var(--muted); margin-top:2px; letter-spacing:.02em; }
+.credits .what{ color:var(--soft); }
+
+/* project entries (builder side) */
+.proj{ padding:14px 0; border-top:1px solid var(--line-soft); }
+.proj:first-of-type{ border-top:0; padding-top:0; }
+.proj header{ display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; }
+.proj h3{ font-size:17.5px; font-weight:700; line-height:1.3; }
+.proj p{ margin-top:5px; color:var(--soft); }
+.proj p b{ color:var(--text); font-weight:600; }
+.proj .stack{ margin-top:6px; font-family:var(--mono); font-size:12px; letter-spacing:.01em; color:var(--muted); }
+.proj .link{ font-size:13px; color:var(--muted); }
+.chip{
+  display:inline-block; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  line-height:1; padding:5px 8px 4px; border-radius:999px; border:1px solid rgba(232,85,90,.5); color:var(--accent); white-space:nowrap;
+}
+.chip.quiet{ border-color:var(--line); color:var(--muted); }
+
+/* sidebar */
+.side dl{ display:grid; gap:14px; }
+.side dt{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text); }
+.side dd{ margin-top:3px; color:var(--soft); font-size:14.5px; line-height:1.5; }
+.side .plain{ list-style:none; display:grid; gap:10px; }
+.side .plain li{ color:var(--soft); font-size:14.5px; line-height:1.45; }
+.side .plain b{ color:var(--text); font-weight:600; }
+.side .plain small{ display:block; color:var(--muted); font-size:13px; }
+
+/* CV: one long column, with two-up grids for skills and smaller entries */
+.cv .twoup{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 48px; }
+.cv .twoup .proj:first-of-type{ border-top:0; }
+.cv .twoup .proj:nth-of-type(2){ border-top:0; padding-top:0; }
+.cv .skillgrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 48px; }
+.cv .skillgrid dt{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text); }
+.cv .skillgrid dd{ margin-top:3px; color:var(--soft); }
+.cv .films{ list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 32px; }
+.cv .films li{ color:var(--soft); line-height:1.35; }
+.cv .films b{ display:block; color:var(--text); font-weight:600; }
+@media screen and (max-width:860px){
+  .cv .twoup,.cv .skillgrid{ grid-template-columns:minmax(0,1fr); }
+  .cv .twoup .proj:nth-of-type(2){ border-top:1px solid var(--line-soft); padding-top:14px; }
+  .cv .films{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+.foot{ margin-top:56px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 22px; color:var(--muted); font-size:14px; }
+.foot strong{ color:var(--text); font-weight:600; }
+
+/* ---------- narrow screens ---------- */
+@media screen and (max-width:860px){
+  .cols{ grid-template-columns:minmax(0,1fr); }
+  .stats{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media screen and (max-width:520px){
+  body{ font-size:15px; }
+  .bar{ font-size:11.5px; gap:8px 16px; }
+  .bar .home{ width:100%; }
+  .summary{ font-size:16px; }
+  .credits li{ grid-template-columns:minmax(0,1fr); }
+  .role .when{ white-space:normal; }
+}
+
+/* ---------- print / PDF: parchment and oxblood ink, A4 ---------- */
+@page{ size:A4; margin:10mm 12mm; background:#f4ece0; }
+@media print{
+  :root{
+    --bg:#f4ece0; --text:#1c1412; --soft:#3b302b; --muted:#6f625a;
+    --line:rgba(60,20,18,.22); --line-soft:rgba(60,20,18,.12); --accent:#8e1d23;
+  }
+  html,body{ background:var(--bg) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body{ padding:0; font-size:8.3pt; line-height:1.36; }
+  body::before,body::after,.bar,.foot{ display:none !important; }
+  a{ text-decoration:none; }
+  .sheet{ max-width:none; padding:0; }
+  .masthead{ padding-bottom:7pt; }
+  .eyebrow{ font-size:7.6pt; }
+  .name{ font-size:40pt; margin:2pt 0 5pt; }
+  .contact{ font-size:8.4pt; gap:2pt 12pt; }
+  .summary{ font-size:8.8pt; line-height:1.4; margin-top:6pt; max-width:none; }
+  .stats{ margin-top:7pt; gap:10pt; }
+  .stats li{ padding-top:5pt; }
+  .stats b{ font-size:17pt; }
+  .stats span{ font-size:6.8pt; margin-top:3pt; }
+  .cols{ grid-template-columns:minmax(0,1fr) 54mm; gap:0 9mm; margin-top:0; }
+  section.block{ padding-top:8pt; }
+  h2{ font-size:7pt; padding-bottom:3pt; margin-bottom:5pt; }
+  .role{ margin-bottom:7pt; }
+  .role h3{ font-size:9.8pt; }
+  .role .when{ font-size:7.8pt; }
+  .role .lede{ margin-top:2pt; }
+  .role ul{ margin-top:3pt; }
+  .role li{ margin-top:1.6pt; padding-left:10pt; }
+  .role .credits li{ padding-left:0; margin-top:0; }
+  .role li::before{ left:0; width:5pt; }
+  .credits li{ grid-template-columns:33mm minmax(0,1fr); gap:1pt 9pt; padding:2.6pt 0; }
+  .credits .who small{ font-size:7.2pt; margin-top:0; }
+  .proj{ padding:3.6pt 0; break-inside:avoid; }
+  .proj h3{ font-size:9.4pt; }
+  .proj p{ margin-top:1.5pt; }
+  .proj .stack{ font-size:7pt; margin-top:2pt; }
+  .proj .link{ font-size:7.6pt; }
+  .chip{ font-size:6.2pt; padding:2.4pt 4.5pt 2pt; }
+  .side dl{ gap:4pt; }
+  .side dt{ font-size:7pt; }
+  .side dd,.side .plain li{ font-size:7.9pt; line-height:1.36; }
+  .side .plain{ gap:3.5pt; }
+  .side .plain small{ font-size:7.5pt; }
+  /* the CV runs to several pages: let sections break, keep headings with their first entry */
+  /* wide tracking makes PDF text extract as 'E X P E R I E N C E'; keep it tight enough that scanners read words */
+  .eyebrow,h2,.side dt,.cv .skillgrid dt,.stats span,.chip{ letter-spacing:.05em; }
+  .cv h2{ break-after:avoid; }
+  .cv .twoup{ gap:0 9mm; }
+  .cv .twoup .proj:nth-of-type(2){ border-top:0; padding-top:0; }
+  .cv .skillgrid{ gap:5pt 9mm; break-inside:avoid; }
+  .cv .films,.cv .credits li{ break-inside:avoid; }
+  .cv .skillgrid dt{ font-size:7pt; }
+  .cv .films{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:4pt 9mm; }
+  .cv .credits li{ grid-template-columns:40mm minmax(0,1fr); }
+}

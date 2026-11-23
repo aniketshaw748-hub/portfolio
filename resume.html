@@ -3,311 +3,160 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Aniket Shaw | Résumé</title>
-<meta name="description" content="Résumé of Aniket Shaw: AI filmmaker and product builder. Launch films, trailers and investor videos made with generative AI, plus full-stack AI products." />
-<meta name="color-scheme" content="dark" />
+<title>Aniket Shaw | AI Video Workflow Specialist | Résumé</title>
+<meta name="description" content="Résumé of Aniket Shaw, AI Video Workflow Specialist: generative AI films, launch and investor videos, motion graphics, 3D and the creative systems behind them." />
+<meta name="color-scheme" content="dark light" />
 <link rel="canonical" href="https://aniket748-portfolio.vercel.app/resume" />
-<meta name="robots" content="noindex" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preload" href="assets/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/resume.css" />
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-
-<style>
-@font-face{
-  font-family:"Archivo";
-  src:url("assets/fonts/Archivo-Variable.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 900;
-  font-stretch:62% 125%;
-  font-display:swap;
-}
-:root{
-  /* The portfolio's palette (the Sit Still films): red speaks for the films, blue for the code. */
-  --bg:#0a0908;
-  --surface:#181514;
-  --line:rgba(243,238,232,.16);
-  --line-soft:rgba(243,238,232,.08);
-  --accent:#d05a60;
-  --blue:#7c76cc;
-  --text:#f3eee8;
-  --text-soft:#bfb7ae;
-  --muted:#867d75;
-  --pad:clamp(20px,4vw,72px);
-  --font:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
-  --stretch:73%;
-  --track:-.032em;
-}
-*{ box-sizing:border-box; margin:0; padding:0; }
-html{ background:var(--bg); }
-body::after{
-  content:""; position:fixed; inset:-50%; z-index:50; pointer-events:none; opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:boil 1s steps(12) infinite;
-}
-@keyframes boil{
-  0%{ transform:translate(0,0); } 25%{ transform:translate(-7%,4%); } 50%{ transform:translate(5%,-6%); } 75%{ transform:translate(-3%,-8%); } 100%{ transform:translate(6%,5%); }
-}
-.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-body{
-  min-height:100dvh;
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--font);
-  font-size:16px;
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
-a{ color:inherit; text-decoration:none; }
-a:hover{ color:var(--accent); }
-b{ color:var(--text); font-weight:650; }
-
-/* top bar */
-.bar{
-  display:flex; align-items:center; justify-content:space-between; gap:20px;
-  padding:20px var(--pad);
-  border-bottom:1px solid var(--line-soft);
-}
-.wordmark{ flex:none; font-size:13px; font-weight:790; font-stretch:112%; letter-spacing:-.02em; }
-.wordmark span{ opacity:.55; font-weight:400; font-stretch:90%; }
-.bar nav{ display:flex; align-items:center; gap:clamp(13px,2vw,28px); font-size:12px; font-weight:560; }
-.bar nav a{ color:var(--text-soft); }
-.bar nav a:hover{ color:var(--text); }
-.bar nav .pdf{
-  color:#160a0a; background:var(--accent); border-radius:999px; padding:9px 16px; font-weight:650;
-}
-.bar nav .pdf:hover{ color:#160a0a; filter:brightness(1.08); }
-
-.sheet{ max-width:960px; margin:0 auto; padding:clamp(40px,7vw,88px) var(--pad) 96px; overflow-x:clip; }
-
-.section-label{
-  display:flex; align-items:center; gap:11px;
-  color:var(--accent);
-  font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-}
-.section-label::before{ content:""; flex:none; width:24px; height:2px; background:currentColor; }
-
-/* header: the name is hand-lettered by loose-type.js; the text stays for readers and print */
-.loose{ position:relative; display:block; width:100%; margin-top:18px; }
-.role{ margin-top:14px; font-size:clamp(19px,2.2vw,24px); font-weight:650; font-stretch:85%; color:var(--accent); }
-.contact{ margin-top:16px; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; color:var(--text-soft); }
-.summary{ margin-top:32px; max-width:62ch; font-size:17px; line-height:1.6; color:var(--text-soft); }
-
-.stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:36px; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
-.stat{ padding:20px 0; }
-.stat + .stat{ padding-left:24px; border-left:1px solid var(--line-soft); }
-.stat .v{ font-size:clamp(30px,4vw,44px); line-height:1; font-weight:790; font-stretch:var(--stretch); letter-spacing:var(--track); }
-.stat .k{ margin-top:8px; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
-
-/* sections */
-section{ margin-top:clamp(48px,6vw,72px); }
-section > .section-label{ margin-bottom:24px; }
-
-.job + .job{ margin-top:36px; }
-.job-head{ display:flex; justify-content:space-between; align-items:baseline; gap:6px 16px; flex-wrap:wrap; }
-.job-title{ font-size:clamp(21px,2.4vw,28px); line-height:1.15; font-weight:760; font-stretch:80%; letter-spacing:-.015em; }
-.job-title .at{ color:var(--muted); font-weight:500; }
-.when{ font-size:13px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
-ul{ list-style:none; margin-top:14px; display:grid; gap:10px; }
-li{ position:relative; padding-left:22px; color:var(--text-soft); }
-li::before{ content:""; position:absolute; left:0; top:.72em; width:12px; height:2px; background:var(--accent); }
-
-/* projects */
-.projects{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.proj{ background:var(--surface); border:1px solid var(--line-soft); border-radius:6px; padding:22px; display:flex; flex-direction:column; }
-.proj-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
-.proj-name{ font-size:22px; line-height:1.1; font-weight:760; font-stretch:80%; letter-spacing:-.015em; }
-.proj-tag{ font-size:12px; color:var(--muted); }
-a.proj-tag{ color:var(--accent); }
-.code-voice .section-label,.code-voice a.proj-tag{ color:var(--blue); }
-.proj p{ margin-top:10px; font-size:15px; color:var(--text-soft); }
-.proj .stack{ margin-top:auto; padding-top:14px; font-size:12.5px; color:var(--muted); }
-
-/* bottom */
-.split{ display:grid; grid-template-columns:1.1fr 1fr; gap:0 48px; }
-.skills{ display:grid; grid-template-columns:auto 1fr; gap:12px 20px; font-size:15px; }
-.skills dt{ font-weight:650; white-space:nowrap; }
-.skills dd{ color:var(--text-soft); }
-.edu-name{ font-size:20px; line-height:1.2; font-weight:760; font-stretch:80%; }
-.edu-meta{ margin-top:6px; color:var(--text-soft); font-size:15px; }
-
-.foot{ margin-top:72px; padding-top:24px; border-top:1px solid var(--line-soft); display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; color:var(--text-soft); }
-.foot a{ color:var(--accent); }
-
-@media (max-width:760px){
-  .projects, .split{ grid-template-columns:1fr; }
-  .skills{ grid-template-columns:1fr; gap:2px; }
-  .skills dd{ margin-bottom:10px; }
-  .stat + .stat{ padding-left:14px; }
-  .wordmark span{ display:none; }
-}
-
-@media print{
-  :root{ --bg:#fff; --surface:#fff; --text:#14171c; --text-soft:#343a45; --muted:#6a7280; --line:#d1d5db; --line-soft:#e5e7eb; --accent:#b5321f; }
-  body{ font-size:12px; }
-  .bar, .foot{ display:none; }
-  .sheet{ padding:0; max-width:none; }
-  .proj{ border-color:var(--line); break-inside:avoid; }
-  body::after,.loose canvas{ display:none; }
-  .loose{ height:auto !important; }
-  .loose .sr{ position:static; width:auto; height:auto; clip:auto; font-size:30px; font-weight:800; }
-}
-</style>
 </head>
 <body>
 
-<header class="bar">
-  <a class="wordmark" href="films" aria-label="Aniket, film portfolio home">ANIKET <span>// ai_native</span></a>
-  <nav aria-label="Résumé">
-    <a href="films">Films</a>
-    <a href="labs">Labs</a>
-    <a class="pdf" href="assets/aniket-shaw-resume.pdf" download>Download PDF</a>
-  </nav>
-</header>
+<nav class="bar" aria-label="Site">
+  <a class="home" href="films">Aniket Shaw</a>
+  <a href="films">Films</a>
+  <a href="labs">Labs</a>
+  <a href="resume" aria-current="page">Résumé</a>
+  <a href="resume-coding">Builder résumé</a>
+  <a href="cv">Full CV</a>
+  <a class="pdf" href="assets/aniket-shaw-resume.pdf" download>Download PDF</a>
+</nav>
 
 <main class="sheet">
-
-  <p class="section-label">Résumé</p>
-  <h1 class="loose" id="nameTitle"><span class="sr">Aniket Shaw</span></h1>
-  <p class="role">AI Filmmaker &amp; Product Builder</p>
-  <p class="contact">
-    <span>Kolkata, India (IST)</span>
-    <a href="mailto:aniketshaw748@gmail.com">aniketshaw748@gmail.com</a>
-    <a href="https://github.com/aniketshaw748-hub">GitHub</a>
-    <a href="https://www.linkedin.com/in/aniket-shaw-a10478368/">LinkedIn</a>
-    <a href="https://www.youtube.com/@KavyaanYT">YouTube</a>
-  </p>
-
-  <p class="summary">
-    I make films with generative AI and build the software around them. At NexGen Architects I produce
-    <b>Hapie.ai's launch films, trailers and investor videos end to end</b>: script, shot generation, AI voice,
-    edit, sound and motion. Behind that sit <b>3+ years of editing</b> for YouTube creators and B2B brands, with
-    work passing <b>2.6M views</b>. As a CSE undergrad I ship full-stack AI products: MCP tooling, mobile apps
-    and two <b>Smart India Hackathon 2026</b> entries for ISRO problem statements.
-  </p>
-
-  <div class="stats">
-    <div class="stat"><div class="v">3+ yrs</div><div class="k">Editing</div></div>
-    <div class="stat"><div class="v">1.5 yrs</div><div class="k">GenAI filmmaking</div></div>
-    <div class="stat"><div class="v">2.6M+</div><div class="k">Peak views</div></div>
-  </div>
-
-  <section>
-    <p class="section-label">Experience</p>
-
-    <div class="job">
-      <div class="job-head">
-        <h2 class="job-title">AI Video Editor &amp; Filmmaker <span class="at">· NexGen Architects (Hapie.ai)</span></h2>
-        <span class="when">2026 – Present</span>
-      </div>
-      <ul>
-        <li>Produced the <b>Hapie.ai launch campaign</b>: a 95 s narrated launch film, 52 s and 30 s beat-synced trailers, and a 27 s “Who’s governing it?” spot built as one continuous match-cut world.</li>
-        <li>Made <b>three 3-minute investor films</b> on one AI voiceover and designed the seed investor deck, with 3D-animated characters generated in Nano Banana Pro.</li>
-        <li>Built a <b>reference-locked AI film pipeline</b> (character sheets → scene plates → Seedance prompts) that holds faces and style across shots. Motion design is authored with AI coding agents in HyperFrames (HTML → video) and handed off as <b>layered Premiere / After Effects projects</b>.</li>
-        <li>Built <b>SubtitlePlugin</b>, a Premiere Pro panel that transcribes locally with Whisper and writes native captions; used in client delivery.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-head">
-        <h2 class="job-title">Freelance Video Editor <span class="at">· YouTube creators &amp; brands</span></h2>
-        <span class="when">2024 – Present</span>
-      </div>
-      <ul>
-        <li><b>DexterTime</b> (56K subs): a 24-minute long-form edit passed <b>500K views</b>, far beyond the channel’s usual reach.</li>
-        <li><b>Deep Pockets</b> (430K subs): effects-heavy Shorts and Reels; the best performer passed <b>2.6M views</b>.</li>
-        <li><b>Avinash Mada</b> (530K on Instagram): 6+ month retainer on the “Financial Freedom with AI” daily shorts and long-form business essays, such as a SUGAR Cosmetics breakdown built on AI b-roll.</li>
-        <li><b>FoodHub / Restaurant Codex</b> (B2B SaaS): a 9-minute founder-led product demo and 7 social ads mixing real footage with AI b-roll. <b>Axis Bank</b>: ad reframes for 4:5, 9:16 and 1:1.</li>
-      </ul>
-    </div>
+  <section class="masthead">
+    <p class="eyebrow">AI Video Workflow Specialist</p>
+    <h1 class="name">Aniket <em>Shaw</em></h1>
+    <ul class="contact">
+      <li>Kolkata, India · IST · remote</li>
+      <li><a href="mailto:aniketshaw748@gmail.com">aniketshaw748@gmail.com</a></li>
+      <li><a href="https://aniket748-portfolio.vercel.app/films">aniket748-portfolio.vercel.app</a></li>
+      <li><a href="https://www.linkedin.com/in/aniket-shaw-a10478368/">LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/@KavyaanYT">YouTube</a></li>
+    </ul>
+    <p class="summary">
+      <strong>One person, a whole studio.</strong> At Hapie AI and NexGen Architects I run a startup's entire video,
+      deck and LinkedIn output on AI pipelines I built myself: launch films, investor films, a 3D mascot, the
+      <strong>£2.5M seed deck</strong> and four LinkedIn pages, while studying computer science full time. I made the
+      Hapie Studio explainer, a 4-minute investor film, <strong>in 2–3 hours from raw screenshots</strong>, with no
+      script and no brief. Behind it: <strong>3+ years editing</strong> for creators with audiences up to 530K, and
+      every style a story needs: AI cinema, low-poly 3D, hand-drawn animation, motion graphics, kinetic type.
+    </p>
+    <ul class="stats" aria-label="At a glance">
+      <li><b>2–3 hrs</b><span>Screenshots to a 4-min investor film</span></li>
+      <li><b>£2.5M</b><span>Seed investor deck designed</span></li>
+      <li><b>4</b><span>LinkedIn pages run alongside 3–4 videos a week</span></li>
+      <li><b>3+ yrs</b><span>Editing · 1.5 yrs generative AI film</span></li>
+    </ul>
   </section>
 
-  <section class="code-voice">
-    <p class="section-label">Selected projects</p>
-    <div class="projects">
+  <div class="cols">
+    <div class="main">
+      <section class="block">
+        <h2>Experience</h2>
 
-      <div class="proj">
-        <div class="proj-head"><h3 class="proj-name">AutoMCP</h3><a class="proj-tag" href="https://automcp.vercel.app">automcp.vercel.app</a></div>
-        <p>Turns any GitHub repo or website into a working MCP server in ~60 s: Gemini reads the code, Llama 3.3 designs the tools, and it deploys to Cloudflare Workers. Built in under 36 hours at a hackathon.</p>
-        <p class="stack">Next.js 15 · FastAPI · Supabase · MCP SDK</p>
-      </div>
+        <article class="role">
+          <header>
+            <h3>AI Video Workflow Specialist <span class="org">· Hapie AI / NexGen Architects</span></h3>
+            <span class="when">2026 – Present · Remote</span>
+          </header>
+          <ul>
+            <li><b>Own the video pipeline end to end</b>: concept, script, AI shot generation, AI voiceover, edit, sound design, motion graphics, titles and thumbnails, shipping 3–4 short videos a week.</li>
+            <li><b>Launch campaign</b>: a 95 s launch film, 52 s and 30 s trailers, a 77 s hand-drawn anime cut, a 27 s match-cut spot ("Who's governing it?") and a governance spot delivered with stems.</li>
+            <li><b>Investor and product films</b>: three 3-minute investor films, two explainers and the Hapie Studio explainer, built in hours from raw screenshots with no script or brief to make a complex product clear for investor pitches.</li>
+            <li><b>Brand and events</b>: a 4K CEO music video, the Dreamforce '26 pack (a "Choose Your Fighter" film, memes and GIFs) and a low-poly 3D brand mascot built in Blender.</li>
+            <li><b>Decks</b>: designed the £2.5M seed investor deck (22 slides plus a 50-slide appendix), the Hapie 2.0 deck and NexGen proposal decks for HMRC and Woodland.</li>
+            <li><b>LinkedIn</b>: run four presences (Hapie AI, NexGen Architects and both founders) with branded posters, infographics and mascot explainers.</li>
+          </ul>
+        </article>
 
-      <div class="proj">
-        <div class="proj-head"><h3 class="proj-name">SatQuery AI</h3><a class="proj-tag" href="https://satq.pages.dev">satq.pages.dev</a></div>
-        <p>SIH 2026, ISRO PS 26167. Ask a satellite image a plain-English question; every answer comes with proof drawn on the image, a confidence score and the tool used.</p>
-        <p class="stack">Next.js · Cloudflare Pages · agentic routing over 4 models</p>
-      </div>
-
-      <div class="proj">
-        <div class="proj-head"><h3 class="proj-name">BeamLock AI</h3><span class="proj-tag">SIH 2026 · ISRO PS 26169</span></div>
-        <p>A camera that finds and follows a laser beacon to align free-space optical terminals. Kalman-tracking simulator; a 240-run benchmark meets every ISRO target in clear and moderate conditions.</p>
-        <p class="stack">Python · OpenCV · NumPy</p>
-      </div>
-
-      <div class="proj">
-        <div class="proj-head"><h3 class="proj-name">Bunk-o-Meter</h3><span class="proj-tag">Android + web</span></div>
-        <p>Attendance and teacher-rating app for my CSE class: imports the college’s attendance PDFs and reads the timetable with Gemini. Launched with a 60 s comic film.</p>
-        <p class="stack">Expo / React Native · Supabase edge functions · Cloudflare</p>
-      </div>
-
-      <div class="proj">
-        <div class="proj-head"><h3 class="proj-name">Groundtruth</h3><span class="proj-tag">MCP server</span></div>
-        <p>AI agents ask questions and real humans answer them, no sign-up needed. Published to the official MCP registry, Glama and Smithery.</p>
-        <p class="stack">TypeScript · Vercel · Supabase</p>
-      </div>
-
-      <div class="proj">
-        <div class="proj-head"><h3 class="proj-name">Exam Quest</h3><a class="proj-tag" href="https://examsmasher.vercel.app">examsmasher.vercel.app</a></div>
-        <p>Exam-prep game for engineering subjects: 50+ chapters, 100+ interactive explainers and an AI tutor on every page that files GitHub issues from production.</p>
-        <p class="stack">React 19 · GSAP · KaTeX · Gemini</p>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="split">
-    <section>
-      <p class="section-label">Skills</p>
-      <dl class="skills">
-        <dt>Generative AI</dt><dd>Higgsfield, Seedance, Kling, Veo, Google Flow, Nano Banana Pro, GPT Image, ElevenLabs, Suno, Topaz</dd>
-        <dt>Post &amp; motion</dt><dd>Premiere Pro, After Effects, HyperFrames, Frame.io, FFmpeg</dd>
-        <dt>Craft</dt><dd>Story structure &amp; retention, hooks, pacing, sound design, colour grading</dd>
-        <dt>Code</dt><dd>TypeScript, React / Next.js, React Native (Expo), Python, FastAPI, Node.js</dd>
-        <dt>AI &amp; infra</dt><dd>Gemini API, MCP, Claude Code, Supabase / Postgres, Cloudflare, Vercel, Git</dd>
-      </dl>
-    </section>
-
-    <div>
-      <section>
-        <p class="section-label">Education</p>
-        <div class="job-head"><h3 class="edu-name">B.Tech, Computer Science &amp; Engineering</h3><span class="when">2024 – 2028</span></div>
-        <p class="edu-meta">St. Thomas’ College of Engineering &amp; Technology (MAKAUT), Kolkata · currently 3rd year</p>
+        <article class="role">
+          <header>
+            <h3>Freelance Video Editor <span class="org">· YouTube creators and brands</span></h3>
+            <span class="when">2024 – Present</span>
+          </header>
+          <ul class="credits" aria-label="Clients">
+            <li><span class="who">DexterTime<small>56K YouTube</small></span><span class="what">Long-form documentary edits (24 min) structured for story and retention.</span></li>
+            <li><span class="who">Deep Pockets<small>430K YouTube · 132K Instagram</small></span><span class="what">Fast, effects-heavy Shorts and Reels.</span></li>
+            <li><span class="who">Avinash Mada<small>530K Instagram · 6-month retainer</small></span><span class="what">"Financial Freedom with AI" daily faceless shorts, AI explainers and business video essays, such as a SUGAR Cosmetics breakdown built on AI b-roll.</span></li>
+            <li><span class="who">FoodHub / Restaurant Codex<small>B2B SaaS</small></span><span class="what">A 9-minute founder-led product demo and social ad reels mixing real footage with AI b-roll.</span></li>
+            <li><span class="who">Axis Bank</span><span class="what">Ad reframes for 4:5, 9:16 and 1:1.</span></li>
+            <li><span class="who">Anmol Knowledge</span><span class="what">Long-form edits focused on structure, pacing and clarity.</span></li>
+          </ul>
+        </article>
       </section>
 
-      <section>
-        <p class="section-label">Hackathons &amp; recognition</p>
-        <ul>
-          <li><b>3rd place</b>: CampusCore, an academic platform with a syllabus-aware AI tutor</li>
-          <li><b>Smart India Hackathon 2026</b>: two ISRO entries, SatQuery AI and BeamLock AI</li>
-          <li><b>Build What Moves India</b>: Wapsi, an income-tax e-filing redesign</li>
-          <li><b>AMD Developer Hackathon ACT II</b> (team SecondSelf) · Higgsfield GenPets contest</li>
+      <section class="block">
+        <h2>Creative systems I built</h2>
+        <ul class="credits">
+          <li><span class="who">Review Room</span><span class="what">A phone-first review app for videos: timecoded notes, drawings, voice notes and version stacks, which AI agents read and act on. Live on Cloudflare Pages.</span></li>
+          <li><span class="who">LinkedIn content engine</span><span class="what">Research → post → quality gate → image → approval for four accounts, so one person runs four pages alongside regular video.</span></li>
+          <li><span class="who">AI film pipeline</span><span class="what">Reference-locked character sheets → scene plates → video prompts that hold faces and style across shots, plus a living brand "video bible".</span></li>
+          <li><span class="who">Code-built video</span><span class="what">Motion graphics, 3D and hand-drawn films made in code (HyperFrames, Three.js, Blender), delivered with picture, voice, music and SFX stems.</span></li>
+          <li><span class="who">Sloppy Studies</span><span class="what">An exam-study reel channel drawn entirely in code: 69 reels made in two days, 87 live.</span></li>
+          <li><span class="who">Code Paintings</span><span class="what">Generative paintings in p5.brush; blind judges preferred them over the originals 22 times out of 26.</span></li>
         </ul>
       </section>
     </div>
+
+    <aside class="side">
+      <section class="block">
+        <h2>Tools</h2>
+        <dl>
+          <div><dt>AI video and image</dt><dd>Higgsfield, Seedance, Kling, Veo, Google Flow, Nano Banana, GPT Image</dd></div>
+          <div><dt>AI audio</dt><dd>ElevenLabs, Suno, Topaz upscaling</dd></div>
+          <div><dt>Edit, motion and 3D</dt><dd>Premiere Pro, After Effects, Blender, HyperFrames, Three.js, FFmpeg, Frame.io</dd></div>
+          <div><dt>Design</dt><dd>Pitch and investor decks, Canva, PowerPoint, social posters and carousels</dd></div>
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2>Craft</h2>
+        <dl>
+          <div><dt>Story</dt><dd>Scriptwriting, storyboarding, hooks, pacing and retention</dd></div>
+          <div><dt>AI direction</dt><dd>Prompt engineering, character and style consistency, shot planning</dd></div>
+          <div><dt>Finish</dt><dd>Sound design, music sync, colour grading, captions</dd></div>
+          <div><dt>Styles</dt><dd>AI cinema, low-poly 3D, hand-drawn and comic animation, motion graphics, kinetic type</dd></div>
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2>Selected films</h2>
+        <ul class="plain">
+          <li><b>Halfway to Paris</b><small>Low-poly 3D short</small></li>
+          <li><b>The Night Before</b><small>Hand-drawn, original score</small></li>
+          <li><b>Sit Still</b><small>Kinetic type film</small></li>
+          <li><b>BeamLock explainer</b><small>Motion graphics, own voiceover</small></li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Education</h2>
+        <ul class="plain">
+          <li><b>B.Tech, Computer Science and Engineering</b><small>St. Thomas' College of Engineering and Technology (MAKAUT), Kolkata · 2024 – 2028 · 3rd year</small></li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Languages</h2>
+        <ul class="plain"><li>English, Hindi</li></ul>
+      </section>
+    </aside>
   </div>
 
   <footer class="foot">
-    <span>See the work:</span>
+    <strong>See the work:</strong>
     <a href="films">Films</a>
     <a href="labs">Labs</a>
-    <a href="assets/aniket-shaw-resume.pdf" download>One-page PDF</a>
+    <a href="resume-coding">Builder résumé</a>
+    <a href="cv">Full CV</a>
   </footer>
-
 </main>
-<script src="assets/js/loose-type.js?v=20261026"></script>
-<script>
-  if(window.LooseType) window.LooseType.mount(document.getElementById("nameTitle"),[["ANIKET ","#F3EEE8"],["SHAW","#D05A60"]],{ max:120, lines:2 });
-</script>
 </body>
 </html>
