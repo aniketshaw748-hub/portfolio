@@ -1,4 +1,4 @@
-/* loose-type.js: the hand-lettered, spring-driven type from the Sit Still films, running live.
+/* loose-type.js: the hand-lettered, spring-driven type from the Sit Still films, running live, drawn with a loaded brush.
    Letters are strokes from the same alphabet as loose.js. Every letter rides its own damped
    spring, so a change overshoots and settles. Entrances drop in one letter behind the other,
    a held word keeps drifting and re-poses every 0.4–0.75 s, a fast letter stretches along its
@@ -108,6 +108,66 @@
   var items = [];
   var pointer = { x: -1e4, y: -1e4, moved: 0 };
   var running = false, frame = 0, last = 0, paused = false;
+
+  /* ---------- brush (painted skin, v4) ---------- */
+  var SHADE = {};
+  function shade(hex, f) {
+    var key = hex + f.toFixed(2);
+    if (SHADE[key]) return SHADE[key];
+    var v = parseInt(hex.slice(1), 16), r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
+    function c(x) { return Math.round(clamp(f > 1 ? x + (255 - x) * (f - 1) : x * f, 0, 255)); }
+    return (SHADE[key] = "rgb(" + c(r) + "," + c(g) + "," + c(b) + ")");
+  }
+  function brushPath(ctx, Q, N, off, t0, t1) {
+    var m = Q.length, i0 = Math.floor(t0 * (m - 1)), i1 = Math.ceil(t1 * (m - 1));
+    ctx.beginPath();
+    for (var i = i0; i <= i1; i++) {
+      var x = Q[i][0] + N[i][0] * off, y = Q[i][1] + N[i][1] * off;
+      if (i === i0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  // One letter as a loaded brush: a solid body in the ink colour with clean outer edges, and faint bristle
+  // streaks inside it (about 30%). Bristles are seeded per letter so they hold still; the centreline boils as before.
+  function brushLetter(ctx, L, n, seed, still) {
+    var j = still ? 0 : .95, NB = 7, W = 8;
+    for (var k2 = 0; k2 < L.g.strokes.length; k2++) {
+      var P = L.g.strokes[k2], m = P.length, Q = [], N = [], p;
+      if (m < 2) continue;
+      for (p = 0; p < m; p++) {
+        var a = seed * 31 + n * 97 + k2 * 13 + p;
+        Q.push([P[p][0] + (rand(a) - .5) * j * 2, P[p][1] + (rand(a + .5) - .5) * j * 2]);
+      }
+      for (p = 0; p < m; p++) {
+        var A = Q[Math.max(0, p - 1)], B = Q[Math.min(m - 1, p + 1)], dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1;
+        N.push([-dy / d, dx / d]);
+      }
+      ctx.globalAlpha = .96; ctx.lineWidth = W; ctx.strokeStyle = L.color;
+      brushPath(ctx, Q, N, 0, 0, 1);
+      for (var b = 0; b < NB; b++) {
+        var r1 = rand(n * 53.1 + k2 * 7.3 + b * 3.1), r2 = rand(n * 11.7 + k2 * 29.9 + b * 5.7), r3 = rand(n * 7.9 + k2 * 3.3 + b * 13.3);
+        ctx.strokeStyle = shade(L.color, r2 < .5 ? .84 : 1.08);
+        ctx.globalAlpha = .18 + r3 * .22;
+        ctx.lineWidth = .9 + r1 * .8;
+        brushPath(ctx, Q, N, (b / (NB - 1) - .5) * W * .66, r2 * .1, 1 - r3 * .12);
+      }
+    }
+  }
+  // A dry underline under the accent word (About and Contact headings only).
+  function brushUnderline(ctx, x0, x1, y, col, size) {
+    var w = Math.max(6, size * .08), n = 9;
+    ctx.save(); ctx.lineCap = "round";
+    for (var b = 0; b < n; b++) {
+      var r1 = rand(b * 3.7 + 1), r2 = rand(b * 9.1 + 2), off = (b / (n - 1) - .5) * w;
+      ctx.strokeStyle = col; ctx.globalAlpha = .45 + r1 * .35; ctx.lineWidth = .8 + r2 * 1.4;
+      ctx.setLineDash(r1 > .55 ? [20 + r2 * 60, 3 + r1 * 8] : []);
+      ctx.beginPath();
+      ctx.moveTo(x0 + r2 * size * .15, y + off);
+      ctx.quadraticCurveTo((x0 + x1) / 2, y + off - size * .03, x1 - r1 * size * .2, y + off + size * .01);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]); ctx.restore();
+  }
 
   function rand(seed) { var x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); }
 
@@ -246,10 +306,12 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
+    var U = this.opts.underline, ux0 = 1e9, ux1 = -1e9, uy = -1e9;
     for (var n = 0; n < this.letters.length; n++) {
       var L = this.letters[n];
       if (!L.shown && !still) continue;
       var x = still ? 0 : L.x, y = still ? 0 : L.y, r = still ? 0 : L.r;
+      if (U && L.color === U.of) { ux0 = Math.min(ux0, L.hx + x); ux1 = Math.max(ux1, L.hx + x + L.w); uy = Math.max(uy, L.hy + size + y); }
       var speed = still ? 0 : Math.hypot(L.vx, L.vy);
       ctx.save();
       ctx.translate(L.hx + L.w / 2 + x, L.hy + size / 2 + y);
@@ -260,23 +322,10 @@
       }
       ctx.translate(-L.w / 2, -size / 2);
       ctx.scale(s, s);
-      ctx.strokeStyle = L.color;
-      for (var pass = 0; pass < 2; pass++) {   // a pencil line: a body stroke plus a thin, offset graphite pass
-        ctx.globalAlpha = pass ? .38 : .94;
-        ctx.lineWidth = pass ? 2.4 : 5.2;
-        for (var k2 = 0; k2 < L.g.strokes.length; k2++) {
-          var P = L.g.strokes[k2];
-          ctx.beginPath();
-          for (var p = 0; p < P.length; p++) {
-            var j = still ? 0 : .95, a = seed * 31 + n * 97 + k2 * 13 + p + pass * 7;
-            var qx = P[p][0] + (rand(a) - .5) * j * 2 + (pass ? 1.4 : 0), qy = P[p][1] + (rand(a + .5) - .5) * j * 2 + (pass ? -.9 : 0);
-            if (p) ctx.lineTo(qx, qy); else ctx.moveTo(qx, qy);
-          }
-          ctx.stroke();
-        }
-      }
+      brushLetter(ctx, L, n, seed, still);
       ctx.restore();
     }
+    if (U && ux1 > ux0) brushUnderline(ctx, ux0, ux1, uy + size * .1, U.color, size);
     ctx.globalAlpha = 1;
   };
 

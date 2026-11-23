@@ -22,6 +22,8 @@
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
 @font-face{
   font-family:"Archivo";
@@ -410,6 +412,7 @@ html.lite body::after{ display:none; animation:none; }
   .rise,.slide-copy > *,.reel-bar{ opacity:1; transform:none; }
 }
 </style>
+<link rel="stylesheet" href="assets/css/films-skin.css?v=20261123" />
 </head>
 <body>
 <a class="skip" href="#pick">Skip to the films</a>
@@ -494,7 +497,7 @@ html.lite body::after{ display:none; animation:none; }
 </div>
 
 <script src="config.js?v=20261025-poison"></script>
-<script src="assets/js/loose-type.js?v=20261026"></script>
+<script src="assets/js/loose-type.js?v=20261123"></script>
 <script>
 (function(){
   "use strict";
@@ -507,7 +510,7 @@ html.lite body::after{ display:none; animation:none; }
   var lite = window.matchMedia("(hover:none), (pointer:coarse)").matches;
   if(lite) document.documentElement.classList.add("lite");
   function lettering(on){ if(window.LooseType && window.LooseType.pause) window.LooseType.pause(!on); }
-  var INK = "#F3EEE8", RED = "#D05A60", BLUE = "#7C76CC";
+  var INK = "#F1E6D2", RED = "#E8553A", BLUE = "#E9B872";
   var SOUND_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2L3.6 5H1v6h2.6L7 14z"/><path d="M9.6 4.5a4.6 4.6 0 010 7l-.9-1a3.3 3.3 0 000-5zM11.4 2.2a7.2 7.2 0 010 11.6l-.9-1a5.9 5.9 0 000-9.6z"/></svg>';
   var MUTED_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2L3.6 5H1v6h2.6L7 14zM10.2 5.4l1-1 4.4 4.4-1 1z"/><path d="M14.6 4.4l1 1L11.2 9.8l-1-1z"/></svg>';
   // Films written in code lead; the work cut by hand follows in its own row.
@@ -563,8 +566,8 @@ html.lite body::after{ display:none; animation:none; }
   var lastWord = taglineWords.pop();
   // The greeting shares the first screen with the doors, so it is capped by height too.
   letter("pickTitle",[[taglineWords.join(" ") + " ",INK],[lastWord,RED]],{ max:function(){ return Math.min(150,window.innerHeight * .15); }, lines:2 });
-  letter("aboutTitle",[["HI, I'M ",INK],["ANIKET.",RED]],{ max:120, lines:2 });
-  letter("contactTitle",[["SAY ",INK],["HI.",RED]],{ max:170, lines:1 });
+  letter("aboutTitle",[["HI, I'M ",INK],["ANIKET.",RED]],{ max:120, lines:2, underline:{ of:RED, color:BLUE } });
+  letter("contactTitle",[["SAY ",INK],["HI.",RED]],{ max:170, lines:1, underline:{ of:RED, color:BLUE } });
 
   /* --- Muted previews ------------------------------------------------------
      One player at a time. It is revealed only once YouTube reports PLAYING,
@@ -1160,6 +1163,26 @@ html.lite body::after{ display:none; animation:none; }
     if(reelOpen) resumePreview();
     else if(heroInView) heroPreview();
   });
+})();
+</script>
+<script src="assets/js/paint-skin.js?v=20261123"></script>
+<script>
+/* Paint the surfaces (paint-skin.js) once the doors are in, and again, debounced, when the window changes size. */
+(function(){
+  function paint(){
+    document.querySelectorAll(".paint-cv").forEach(function(c){ c.remove(); });
+    PaintSkin.dusk(document.getElementById("pick"), { seed: 3, light: [0.86, 0.22] });
+    document.querySelectorAll(".poison").forEach(function(el, i){
+      var small = !!el.closest(".hand");
+      PaintSkin.frame1(el, { seed: 5 + i * 17, thick: small ? 2 : 3, alpha: small ? 0.6 : 0.85, cls: "rest" });
+      PaintSkin.frame1(el, { seed: 9 + i * 17, thick: 5, colour: [233, 184, 114], alpha: 0.95, under: true, cls: "hot" });
+    });
+    PaintSkin.meadow(document.getElementById("about"), { seed: 9 });
+    PaintSkin.meadow(document.getElementById("contact"), { seed: 12, horizon: true });
+  }
+  var t; function later(){ clearTimeout(t); t = setTimeout(paint, 250); }
+  if (document.readyState === "complete") paint(); else window.addEventListener("load", paint);
+  window.addEventListener("resize", later);
 })();
 </script>
 </body>

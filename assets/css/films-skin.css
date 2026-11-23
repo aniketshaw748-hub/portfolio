@@ -1,0 +1,87 @@
+/* ===========================================================================
+   FILMS SKIN: Fable's art direction, "dusk over a poppy field".
+   Loaded after films.html's own styles: it changes colour, texture, type and painted surfaces, never layout.
+   Cool night above, one veiled warm light, flowers catching it low. Red (vermilion)
+   stays under 6% of any screen; films always keep their own colours.
+   =========================================================================== */
+:root{
+  --bg:#0e1016;
+  --bg-2:#12141c;
+  --surface:#171a22;
+  --line:rgba(241,230,210,.16);
+  --line-soft:rgba(241,230,210,.08);
+  --ink:#f1e6d2;
+  --ink-soft:#cfc6b8;
+  --muted:#9c9aa3;
+  --red:#e8553a;        /* poppy vermilion: the accent word, primary button, brush dashes */
+  --blue:#e9b872;       /* horizon amber: labels, hover frames, underlines */
+  --amber:#e9b872;
+  --display:"Instrument Serif","Iowan Old Style",Georgia,serif;
+}
+html,body{ background:var(--bg); }
+.pick,.section,.loose{ isolation:isolate; }
+.paint-cv{ display:block; }
+
+/* Grain 6%, static dust 3%, no scratch lines. */
+body::after{ opacity:.06; }
+body::before{
+  content:""; position:fixed; inset:0; z-index:51; pointer-events:none; opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='560'%3E%3Cg fill='%23f1e6d2'%3E%3Ccircle cx='80' cy='60' r='1.6'/%3E%3Ccircle cx='520' cy='330' r='1.2'/%3E%3Ccircle cx='300' cy='500' r='1.8'/%3E%3Ccircle cx='640' cy='120' r='1.1'/%3E%3Ccircle cx='210' cy='280' r='1'/%3E%3Ccircle cx='430' cy='40' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+}
+html.lite body::before{ display:none; }
+
+/* Labels: amber, with a small vermilion brush dash. */
+.label,.tier b,.reel-name,.slide-count,.craft dt{ color:var(--amber); letter-spacing:.18em; }
+.label::before{
+  width:28px; height:7px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M2 8 C12 4 26 10 38 6 S54 5 58 7 L57 10 C46 11 30 9 18 11 S5 11 2 10Z' fill='%23e8553a'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* Display type: Instrument Serif, calm against the brushwork. */
+.poison-name,.slide-title,.stat dt,.bio-lead,.contact-line,.email{ font-family:var(--display); font-weight:400; font-stretch:100%; letter-spacing:-.01em; }
+.poison-name{ font-size:clamp(30px,3vw,54px); line-height:.95; }
+.hand .poison-name{ font-size:clamp(21px,1.8vw,30px); }
+.slide-title{ font-size:clamp(40px,4.4vw,74px); line-height:.98; }
+.stat dt{ font-size:clamp(52px,6vw,88px); }
+.bio-lead{ font-size:clamp(28px,3vw,44px); line-height:1.12; }
+.bio-lead em{ font-style:italic; color:var(--red); }
+.unit{ font-family:var(--font); }
+.email{ font-size:clamp(30px,4vw,60px); border-bottom:0; padding-bottom:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C60 5 140 11 220 7 S360 6 397 8 L396 11 C330 12 230 10 150 12 S40 12 4 12Z' fill='%23e9b872'/%3E%3C/svg%3E") left bottom/100% 8px no-repeat; }
+.email:hover{ color:var(--amber); }
+
+/* Panels: true-colour posters, a neutral scrim only where the titles sit, one loaded cream frame. */
+.poison{ border:0; border-radius:2px; background:var(--surface); box-shadow:0 24px 50px rgba(5,6,10,.55); }
+.poison::after{ background:linear-gradient(0deg,rgba(14,16,22,.78) 0%,rgba(14,16,22,.6) 22%,rgba(14,16,22,0) 45%); }
+.hand .poison::after{ background:linear-gradient(90deg,rgba(14,16,22,.82) 15%,rgba(14,16,22,.2)); }
+.poison-num,.poison-count{ background:rgba(14,16,22,.72); }
+.poison-num{ color:var(--amber); }
+.poison-go{ color:var(--amber); }
+.paint-frame{ transition:opacity .3s ease; }
+.paint-frame.hot{ opacity:0; }
+@media(hover:hover) and (pointer:fine){
+  .poison:hover .paint-frame.hot{ opacity:1; }
+  .poison:hover .paint-frame.rest{ opacity:0; }
+  /* siblings only dim: no blur, no colour wash */
+  .doors:hover .poison:not(:hover){ opacity:1; filter:brightness(.6); }
+}
+.poison:focus-visible .paint-frame.hot{ opacity:1; }
+.poison:focus-visible .paint-frame.rest{ opacity:0; }
+.doors:has(.poison:focus-visible) .poison:not(:focus-visible){ opacity:1; filter:brightness(.6); }
+
+/* Buttons: vermilion with dark text; secondary a cream brushed outline; the nav pill back to cream. */
+.btn{ border:1.5px solid rgba(241,230,210,.55); }
+.btn-red{ background:var(--red); border-color:var(--red); color:#0e1016; }
+.btn-red:hover{ background:#ef6a4f; border-color:#ef6a4f; }
+.nav{ background:linear-gradient(180deg,rgba(14,16,22,.85),rgba(14,16,22,0)); }
+.nav-links .cta{ background:var(--ink); color:var(--bg); }
+
+/* Film viewer: the blurred poster in its own colours, grain only. */
+.reel{ background:var(--bg); }
+.reel-bar{ background:linear-gradient(180deg,rgba(14,16,22,.9),rgba(14,16,22,0)); }
+.reel-tab[aria-pressed="true"]{ background:rgba(233,184,114,.1); border-color:rgba(233,184,114,.35); }
+.slide-bg{ filter:blur(30px) brightness(.4); }
+.slide-credit a{ color:var(--amber); border-bottom-color:rgba(233,184,114,.4); }
+.slide-play[aria-pressed="true"]{ color:var(--amber); }
+.lite .slide{ background:radial-gradient(130% 70% at 50% 16%,#1b1e29,var(--bg) 72%); }
+:focus-visible{ outline-color:var(--amber); }
