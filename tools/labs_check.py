@@ -23,6 +23,7 @@ def serve():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
     handler.log_message = lambda *a, **k: None
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    httpd.handle_error = lambda *a, **k: None  # a browser closing a video mid-stream is not an error
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
 
@@ -57,14 +58,14 @@ async def run(p, w, h, scale, touch):
     if touch:
         box = await page.locator("#talk").bounding_box()
         await page.mouse.move(box["x"] + 30, box["y"] + 30)
-        await page.mouse.down(); await page.wait_for_timeout(900)
+        await page.mouse.down(); await page.wait_for_timeout(1300)
         await shot("1-myna-holding")
-        await page.mouse.up()
+        await page.wait_for_timeout(1500); await page.mouse.up()
     else:
-        await page.keyboard.down("Space"); await page.wait_for_timeout(900)
+        await page.keyboard.down("Space"); await page.wait_for_timeout(1300)
         await shot("1-myna-holding")
-        await page.keyboard.up("Space")
-    await page.wait_for_timeout(2400)
+        await page.wait_for_timeout(1500); await page.keyboard.up("Space")
+    await page.wait_for_timeout(1200)
     said = await page.inner_text("#said")
     pill = await page.inner_text("#pillText")
     print(w, "myna:", repr(said), "|", pill)

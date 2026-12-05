@@ -85,6 +85,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 .said .dim { color: #6c665f; }
 .said s { text-decoration-thickness: 3px; color: #6c665f; }
 .said b { background: #FF987C; border-radius: 12px; padding: 0 10px; font-weight: 800; }
+.said.hearing { color: #6c665f; }
 .caret::after { content: ""; display: inline-block; width: 3px; height: .9em; background: #29231F; vertical-align: -.08em; margin-left: 3px; animation: bl 1s steps(2) infinite; }
 @keyframes bl { 50% { opacity: 0; } }
 .words { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 18px; font-weight: 700; }
@@ -356,7 +357,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
     <a class="row live" href="#review" style="--c:#111214;--t:#d4ff3a"><span class="q">Telling an agent what to fix in a video took too long.</span><span class="p">Review Room<em>108 notes closed</em></span></a>
     <a class="row live" href="#astack" style="--c:#7c76cc;--t:#0a0908"><span class="q">My agents kept repeating the same mistake.</span><span class="p">A-stack<em>584 lessons kept</em></span></a>
     <a class="row live" href="#sloppy" style="--c:#FF4D8D;--t:#141414"><span class="q">Exam answers were buried in notes nobody reads.</span><span class="p">Sloppy Studies<em>87 reels</em></span></a>
-    <a class="row live" href="#campus" style="--c:#2248C3;--t:#ffffff"><span class="q">ChatGPT did not know my college's syllabus.</span><span class="p">CampusCore<em>2nd runner-up, Round 2, GDGoC TechSprint</em></span></a>
+    <a class="row live" href="#campus" style="--c:#2248C3;--t:#ffffff"><span class="q">ChatGPT did not know my college's syllabus.</span><span class="p">CampusCore<em>3rd place, GDG on Campus TechSprint 2025</em></span></a>
   </div>
   <p class="hint">Scroll down and try each one.</p>
 </section>
@@ -370,14 +371,14 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
         <div class="top"><span class="keys">Hold <span class="kc">Space</span></span>
           <span class="pill"><span id="pillText">Hold and talk</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="disc"><svg viewBox="55 45 980 680"><g transform="translate(1090,0) scale(-1,1)" fill="#29231F"><use href="#b-head"/><use href="#b-up"/><use href="#b-low"/></g></svg></span></span>
         </div>
-        <p class="said" id="said"><span class="dim">Hold, and it writes an example here.</span></p>
+        <p class="said" id="said"><span class="dim">Hold, and it writes what I said.</span></p>
       </div>
       <button class="talk" id="talk" aria-label="Hold to talk"><svg viewBox="55 45 980 680"><g fill="#FF987C"><use href="#b-head"/><use href="#b-up"/><use href="#b-low"/></g></svg></button>
       <p class="talklabel">Hold the bird</p>
-      <div class="words"><i>Words it has learned</i><span data-w="Kubernetes">Kubernetes</span><span data-w="Higgsfield">Higgsfield</span><span>Bengaluru</span><span>Zerodha</span><span>PostgreSQL</span><span>Swiggy</span></div>
+      <div class="words"><i>Words it has learned</i><span data-w="Myna">Myna</span><span data-w="Wapsi">Wapsi</span><span data-w="Higgsfield">Higgsfield</span><span data-w="Parakeet">Parakeet</span><span>Hugging Face</span></div>
     </div>
   </div>
-  <footer class="foot"><span>Here it replays an example; the app listens to you</span><span>0 bytes of your voice sent, free on Windows and Android</span><span class="links"><a href="https://getmyna.pages.dev">Get Myna ↗</a><a href="https://github.com/aniketshaw748-hub/myna-android">Android source ↗</a></span></footer>
+  <footer class="foot"><span>These are my own dictations, replayed. On the first, Whisper wrote "manna"</span><span>0 bytes of your voice sent, free on Windows and Android</span><span class="links"><a href="https://getmyna.pages.dev">Get Myna ↗</a><a href="https://github.com/aniketshaw748-hub/myna-android">Android source ↗</a></span></footer>
 </section>
 
 <!-- ================= BUNK ================= -->
@@ -509,7 +510,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 
 <!-- ================= CAMPUSCORE ================= -->
 <section class="room r-campus" id="campus">
-  <div class="head"><h2 class="problem">ChatGPT did not know my college's syllabus.</h2><p class="what"><b>CampusCore</b>2nd runner-up, Round 2, GDGoC TechSprint 2025</p></div>
+  <div class="head"><h2 class="problem">ChatGPT did not know my college's syllabus.</h2><p class="what"><b>CampusCore</b>3rd place, GDG on Campus TechSprint 2025</p></div>
   <div class="stage">
     <div class="cg">
       <header><img src="assets/labs/campuscore.png" alt=""><div><b>CampusGPT</b><small id="cSub">AI assistant using your college material</small></div><button class="switch" id="cSwitch" role="switch" aria-checked="false"><span>Exam Mode</span><i></i></button></header>
@@ -524,7 +525,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
       <div class="fine">CampusGPT only uses your college's uploaded material. No web search.</div>
     </div>
   </div>
-  <footer class="foot"><span>Built with Sujay Shah; screens replayed from the demo recording</span><span class="links"><a href="https://gdg.community.dev/events/details/google-gdg-on-campus-st-thomas-college-of-engineering-technology-kolkata-india-presents-round-2-gdgoc-techsprint-2025-stcet-kolkata/">The result ↗</a><a href="https://campuscore.onrender.com">Open CampusCore ↗</a><a href="https://github.com/aniketshaw748-hub/CampusCore">Source ↗</a></span></footer>
+  <footer class="foot"><span>Built with Sujay Shah; screens replayed from the demo recording</span><span class="links"><a href="https://gdg.community.dev/events/details/google-gdg-on-campus-st-thomas-college-of-engineering-technology-kolkata-india-presents-round-2-gdgoc-techsprint-2025-stcet-kolkata/">The result ↗</a><a href="https://www.linkedin.com/posts/aniket-shaw-a10478368_secured-3rd-place-at-gdg-on-campus-techsprint-share-7423764602590609408-5TEU/">My post ↗</a><a href="https://campuscore.onrender.com">Open CampusCore ↗</a><a href="https://github.com/aniketshaw748-hub/CampusCore">Source ↗</a></span></footer>
 </section>
 
 <!-- ================= THE REST ================= -->
@@ -557,7 +558,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   <div class="proof">
     <a href="https://buildwhatmovesindia.com/top-250">Wapsi is on the Build What Moves India Top 250<span>buildwhatmovesindia.com ↗</span></a>
     <a href="https://microsoftedge.microsoft.com/addons/detail/ihjfepjjhndaabbnamhmdncjajnngpdf">MCQ Lens is published on Edge Add-ons<span>microsoftedge.microsoft.com ↗</span></a>
-    <a href="https://gdg.community.dev/events/details/google-gdg-on-campus-st-thomas-college-of-engineering-technology-kolkata-india-presents-round-2-gdgoc-techsprint-2025-stcet-kolkata/">CampusCore was 2nd runner-up in Round 2 of GDGoC TechSprint 2025<span>gdg.community.dev ↗</span></a>
+    <a href="https://gdg.community.dev/events/details/google-gdg-on-campus-st-thomas-college-of-engineering-technology-kolkata-india-presents-round-2-gdgoc-techsprint-2025-stcet-kolkata/">CampusCore took 3rd place (2nd runner-up) at GDG on Campus TechSprint 2025<span>gdg.community.dev ↗</span></a>
     <a href="https://github.com/aniketshaw748-hub/myna-android">Myna's Android keyboard is open source<span>github.com ↗</span></a>
     <a href="https://satq.pages.dev">SatQuery AI runs in any browser<span>satq.pages.dev ↗</span></a>
     <a href="https://github.com/aniketshaw748-hub">Everything else I have pushed<span>github.com ↗</span></a>
@@ -586,38 +587,52 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   }
 })();
 
-/* ---------- Myna: hold, release, it writes; a learned word is put right ---------- */
+/* ---------- Myna: hold to hear a real dictation of mine; the words arrive as he says them ---------- */
 (function () {
   var box = document.getElementById("mynaBox"), said = document.getElementById("said"), pill = document.getElementById("pillText"), talk = document.getElementById("talk");
-  /* heard -> written: pairs from Myna's own page and training notes */
-  var lines = [
-    { pre: "Deploy it on ", heard: "cube and eighties", word: "Kubernetes", post: " tonight." },
-    { pre: "Render the last shot on ", heard: "hicks field", word: "Higgsfield", post: " again." }
-  ], n = 0, busy = false, held = false, t0 = 0;
-  var working = ["Unmumbling", "Pecking it out"];
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function down() { if (busy || held) return; held = true; t0 = performance.now(); box.classList.add("holding"); pill.textContent = "Listening"; said.innerHTML = '<span class="dim">…</span>'; }
-  async function up() {
-    if (!held) return; held = false; box.classList.remove("holding");
-    if (performance.now() - t0 < 180) { pill.textContent = "Hold and talk"; said.innerHTML = '<span class="dim">Hold it a little longer.</span>'; return; }
-    busy = true; var L = lines[n % lines.length]; n++;
-    pill.textContent = working[n % 2]; await wait(520);
-    var raw = L.pre + L.heard + L.post, out = "";
-    said.className = "said caret";
-    for (var i = 0; i < raw.length; i++) { out += raw[i]; said.textContent = out; await wait(16); }
-    await wait(420);
-    said.innerHTML = L.pre + "<s>" + L.heard + "</s> <b>" + L.word + "</b>" + L.post;
-    said.className = "said";
-    pill.textContent = "Learned " + L.word;
-    document.querySelectorAll(".words span").forEach(function (s) { s.classList.toggle("lit", s.dataset.w === L.word); });
-    busy = false;
+  /* three recordings from my laptop, with Myna's own text and the time each word starts */
+  var lines = [{"src": "assets/labs/myna-1.mp3", "end": 2.12, "words": [["I", 0.0], ["built", 0.82], ["Myna.", 1.44]], "other": {"at": 2, "heard": "manna"}}, {"src": "assets/labs/myna-2.mp3", "end": 6.2, "words": [["I", 0.0], ["want", 0.64], ["an", 1.04], ["experience", 1.56], ["for", 2.1], ["the", 2.54], ["audience,", 2.7], ["not", 3.76], ["just", 4.02], ["a", 4.4], ["static", 4.66], ["website.", 5.7]]}, {"src": "assets/labs/myna-3.mp3", "end": 9.4, "words": [["I", 0.0], ["just", 0.66], ["tried", 0.86], ["our", 1.26], ["model", 3.22], ["and", 4.1], ["it", 4.7], ["seems", 5.14], ["to", 5.54], ["have", 6.2], ["got", 7.0], ["the", 8.28], ["names", 8.58], ["wrong.", 8.92]]}];
+  var n = 0, held = false, cur = null, audio = null, timer = 0;
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function show(count, done) {
+    var L = cur, out = [];
+    for (var i = 0; i < count; i++) {
+      var w = esc(L.words[i][0]);
+      if (done && L.other && L.other.at === i) { var m = w.match(/^(.*?)([.,!?]*)$/); w = "<s>" + L.other.heard + "</s> <b>" + m[1] + "</b>" + m[2]; }
+      out.push(w);
+    }
+    said.innerHTML = out.join(" ") || '<span class="dim">…</span>';
+    said.className = done ? "said" : "said caret hearing";
   }
-  addEventListener("keydown", function (e) { if (e.code === "Space" && document.body.dataset.room === "myna") { e.preventDefault(); if (!e.repeat) down(); } });
-  addEventListener("keyup", function (e) { if (e.code === "Space") up(); });
+  function tick() {
+    if (!held || !audio) return;
+    var t = audio.currentTime, c = 0; while (c < cur.words.length && cur.words[c][1] <= t) c++;
+    show(c, false);
+    if (audio.ended || t >= cur.end + .15) return finish();
+    timer = requestAnimationFrame(tick);
+  }
+  function down() {
+    if (held) return; held = true; cur = lines[n % lines.length]; n++;
+    box.classList.add("holding"); pill.textContent = "Listening";
+    audio = new Audio(cur.src); var pl = audio.play(); if (pl) pl.catch(function () {});
+    show(0, false); timer = requestAnimationFrame(tick);
+  }
+  function finish() {
+    if (!held) return; held = false; cancelAnimationFrame(timer); box.classList.remove("holding");
+    var t = audio ? audio.currentTime : 0, c = 0; while (c < cur.words.length && cur.words[c][1] <= t) c++;
+    if (audio) audio.pause();
+    if (c === 0) { pill.textContent = "Hold and talk"; said.className = "said"; said.innerHTML = '<span class="dim">Hold it a little longer.</span>'; return; }
+    pill.textContent = "Unmumbling";
+    setTimeout(function () {
+      show(c, true); pill.textContent = "Hold and talk";
+      document.querySelectorAll(".words span").forEach(function (sp) { sp.classList.toggle("lit", c === cur.words.length && cur.words.some(function (w) { return w[0].replace(/[.,!?]/g, "") === sp.dataset.w; })); });
+    }, 380);
+  }
+  addEventListener("keydown", function (e) { if (e.code === "Space" && document.body.dataset.room === "myna" && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); if (!e.repeat) down(); } });
+  addEventListener("keyup", function (e) { if (e.code === "Space") finish(); });
   talk.addEventListener("pointerdown", function (e) { e.preventDefault(); down(); });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { talk.addEventListener(ev, up); });
   document.querySelector(".kc").addEventListener("pointerdown", down);
-  addEventListener("pointerup", function () { if (held) up(); });
+  addEventListener("pointerup", finish); addEventListener("pointercancel", finish);
 })();
 
 /* ---------- Bunk-o-Meter: the app's own functions (src/domain/attendance.ts) ---------- */
