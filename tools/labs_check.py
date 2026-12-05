@@ -193,6 +193,21 @@ async def main():
     async with async_playwright() as p:
         await run(p, 1440, 900, 1, False)
         await run(p, 390, 844, 2, True)
+        # other widths: nothing may run off the side or be clipped
+        b = await p.chromium.launch(headless=True)
+        for w in (320, 768, 1024, 1280):
+            page = await b.new_page(viewport={"width": w, "height": 800})
+            await page.goto(URL, wait_until="networkidle")
+            res = await page.evaluate("""() => {
+              const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+              const clipped = [...document.querySelectorAll('.row .p, .row .q, .problem, .what, .foot span, .switch')]
+                .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth + 1)
+                .map(e => e.textContent.trim().slice(0, 30));
+              return [over, clipped];
+            }""")
+            print(w, "px wide: sideways overflow", res[0], "| clipped:", res[1])
+            await page.close()
+        await b.close()
     if httpd:
         httpd.shutdown()
 
