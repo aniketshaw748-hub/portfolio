@@ -31,9 +31,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 a { color: inherit; }
 .room { min-height: 100vh; position: relative; display: flex; flex-direction: column; padding: 0 clamp(18px, 4vw, 64px); overflow: hidden; }
 .num { font: 500 14px "JetBrains Mono", monospace; }
-.head { display: flex; align-items: flex-start; gap: 20px; padding-top: clamp(26px, 6vh, 60px); }
-.head .num { padding-top: .55em; }
-.problem { font-size: clamp(30px, 4.3vw, 64px); line-height: 1; letter-spacing: -.03em; max-width: 24ch; }
+.head { padding-top: clamp(26px, 6vh, 60px); }
+.what { font-size: clamp(16px, 1.5vw, 21px); font-weight: 600; margin-top: 12px; }
+.what b { font-weight: 800; margin-right: 14px; }
+.problem { font-size: clamp(27px, 3.1vw, 46px); line-height: 1.04; letter-spacing: -.03em; }
 .stage { flex: 1; display: grid; align-content: start; padding: clamp(20px, 4.4vh, 44px) 0 14px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; padding: 10px 0 14px; min-height: 76px; font-size: 16px; font-weight: 650; }
 .foot .name { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; margin-right: 6px; }
@@ -55,7 +56,7 @@ a { color: inherit; }
 h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); line-height: .98; letter-spacing: -.035em; margin: clamp(8px, 2.2vh, 26px) 0 clamp(16px, 3vh, 34px); max-width: 16ch; }
 .nb { white-space: nowrap; }
 .rows { display: grid; margin-right: 34px; }
-.row { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); align-items: baseline; gap: 14px 26px; padding: 11px 14px; margin: 0 -14px; border-radius: 12px; text-decoration: none; transition: background .16s, color .16s, padding-left .22s cubic-bezier(.2, 1.4, .4, 1); }
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 14px 26px; padding: 11px 14px; margin: 0 -14px; border-radius: 12px; text-decoration: none; transition: background .16s, color .16s, padding-left .22s cubic-bezier(.2, 1.4, .4, 1); }
 .row .q { font-size: clamp(19px, 2.05vw, 30px); font-weight: 750; letter-spacing: -.015em; line-height: 1.12; }
 .row .p { font-size: 16px; font-weight: 800; white-space: nowrap; }
 .row .p em { font: 500 14px "JetBrains Mono", monospace; font-style: normal; margin-left: 12px; opacity: .82; }
@@ -80,8 +81,8 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 .wave i:nth-child(2) { animation-delay: .1s; } .wave i:nth-child(3) { animation-delay: .22s; } .wave i:nth-child(4) { animation-delay: .05s; } .wave i:nth-child(5) { animation-delay: .17s; }
 @keyframes wv { to { height: 16px; } }
 .said { margin-top: auto; font-size: clamp(30px, 5.6vw, 86px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; min-height: 2.15em; }
-.said .dim { opacity: .58; }
-.said s { text-decoration-thickness: 3px; opacity: .62; }
+.said .dim { color: #6c665f; }
+.said s { text-decoration-thickness: 3px; color: #6c665f; }
 .said b { background: #FF987C; border-radius: 12px; padding: 0 10px; font-weight: 800; }
 .caret::after { content: ""; display: inline-block; width: 3px; height: .9em; background: #29231F; vertical-align: -.08em; margin-left: 3px; animation: bl 1s steps(2) infinite; }
 @keyframes bl { 50% { opacity: 0; } }
@@ -162,7 +163,8 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 
 /* ---------------- BeamLock ---------------- */
 .r-beam { background: #050607; color: #ebe8df; font-family: "Instrument Serif", Georgia, serif; }
-.r-beam .problem { font-weight: 400; letter-spacing: -.015em; font-size: clamp(34px, 4.9vw, 74px); }
+.r-beam .problem { font-weight: 400; letter-spacing: -.015em; font-size: clamp(32px, 3.9vw, 58px); }
+.r-beam .what { font-family: "Archivo", sans-serif; }
 .r-beam .foot { font-family: "Archivo", sans-serif; }
 .beam { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 30px; align-items: stretch; max-width: 1260px; }
 .feed { position: relative; height: clamp(280px, 60vh, 600px); aspect-ratio: 4 / 3; border: 1px solid #2c2e31; border-radius: 6px; overflow: hidden; background: #0b0c0d; touch-action: none; cursor: crosshair; }
@@ -191,7 +193,9 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 .scrub i { position: absolute; left: 0; top: 0; bottom: 0; background: #efeee9; border-radius: 3px; }
 .scrub b { position: absolute; top: -5px; width: 4px; height: 16px; margin-left: -2px; background: #d4ff3a; border-radius: 2px; }
 .notes { background: #18191c; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
-.notes h3 { font-size: 16px; font-weight: 600; display: flex; gap: 16px; }
+.notes h3 { font-size: 16px; font-weight: 600; display: flex; gap: 16px; align-items: center; min-height: 44px; }
+.notes h3 .send { margin-left: auto; }
+.addnote { background: #efeee9; color: #111214; border-radius: 999px; padding: 12px 18px; font-weight: 600; font-size: 16px; white-space: nowrap; }
 .notes h3 span { color: #a9aaa5; }
 .list { display: grid; gap: 8px; align-content: start; flex: 1; font-size: 16px; line-height: 1.35; color: #a9aaa5; overflow: auto; }
 .note { background: #202125; color: #efeee9; border-radius: 12px; padding: 10px 14px; display: grid; gap: 3px; text-align: left; width: 100%; }
@@ -200,7 +204,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 .composer input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: inherit; font: inherit; font-size: 16px; }
 .composer input::placeholder { color: #a9aaa5; }
 .send { background: #d4ff3a; color: #111214; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 16px; white-space: nowrap; }
-.send:disabled { opacity: .35; cursor: default; }
+.send:disabled { background: #32343a; color: #a9aaa5; cursor: default; }
 
 /* ---------------- A-stack ---------------- */
 .r-astack { background: #0a0908; color: #f3eee8; }
@@ -208,12 +212,11 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 .as { display: grid; gap: 16px; max-width: 1260px; }
 .say { display: flex; gap: 10px; background: #f3eee8; border-radius: 20px; padding: 12px 12px 12px 28px; }
 .say input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 700 clamp(18px, 2.6vw, 38px) "Archivo", sans-serif; letter-spacing: -.01em; color: #0a0908; }
-.say input::placeholder { color: #0a0908; opacity: 1; }
-.say input:focus::placeholder { opacity: .45; }
+.say input::placeholder { color: #5a554e; opacity: 1; }
 .say button { background: #7c76cc; color: #0a0908; border-radius: 12px; padding: 16px 26px; font-weight: 800; font-size: clamp(18px, 1.7vw, 24px); white-space: nowrap; }
 .chain { display: grid; grid-template-columns: minmax(0, 6fr) auto auto auto minmax(0, 5fr); align-items: start; gap: clamp(12px, 2.4vw, 40px); padding-top: clamp(22px, 8vh, 80px); }
 .arrow { font: 900 clamp(34px, 4.6vw, 70px)/1 "Archivo", sans-serif; color: #9d98e0; align-self: center; }
-.pane { display: flex; flex-direction: column; gap: 16px; font: 500 15px/1.5 "JetBrains Mono", monospace; opacity: .38; transition: opacity .3s; overflow-wrap: anywhere; }
+.pane { display: flex; flex-direction: column; gap: 16px; font: 500 15px/1.5 "JetBrains Mono", monospace; overflow-wrap: anywhere; }
 
 .pane .quote { font: 800 clamp(24px, 3.7vw, 54px)/1.02 "Archivo", sans-serif; letter-spacing: -.025em; min-height: 3.1em; }
 .pane.live { opacity: 1; }
@@ -222,8 +225,8 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 .pane .count { margin-top: 0 !important; white-space: nowrap; font: 900 clamp(72px, 12.5vw, 184px)/.8 "Archivo", sans-serif; font-stretch: 112%; letter-spacing: -.04em; margin-top: auto; color: #9d98e0; }
 .pane .count small { display: block; white-space: nowrap; font: 750 clamp(17px, 1.6vw, 22px)/1.2 "Archivo", sans-serif; letter-spacing: 0; color: #f3eee8; margin-top: 12px; }
 .agents { display: grid; justify-items: start; gap: 10px; }
-.agents div { border: 2px solid #9d98e0; border-radius: 999px; padding: 12px 24px; font: 800 clamp(18px, 2.2vw, 32px) "Archivo", sans-serif; color: #9d98e0; opacity: .3; transition: opacity .25s, background .25s, color .25s; }
-.agents div.in { opacity: 1; background: #9d98e0; color: #0a0908; }
+.agents div { border: 2px solid #9d98e0; border-radius: 999px; padding: 12px 24px; font: 800 clamp(18px, 2.2vw, 32px) "Archivo", sans-serif; color: #9d98e0; transition: background .25s, color .25s; }
+.agents div.in { background: #9d98e0; color: #0a0908; }
 
 
 /* ---------------- Sloppy Studies ---------------- */
@@ -282,7 +285,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 .small { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 36px; max-width: 1260px; }
 .small a, .small p { display: block; break-inside: avoid; padding: 9px 0; text-decoration: none; font-size: 16px; line-height: 1.32; }
 .small b { font-weight: 800; font-size: 19px; display: block; }
-.small.lead b { font-size: clamp(21px, 1.9vw, 27px); letter-spacing: -.015em; }
+.small.lead b { font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -.015em; white-space: nowrap; }
 .small.lead a { font-size: 17px; padding: 12px 0; }
 .small a b::after { content: " ↗"; }
 .proof { display: grid; max-width: 1260px; }
@@ -294,7 +297,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 
 @media (max-width: 760px) {
   .rail { display: none; }
-  .rows { margin-right: 0; } .row { grid-template-columns: 30px minmax(0, 1fr); } .small { grid-template-columns: minmax(0, 1fr); }
+  .rows { margin-right: 0; } .row { grid-template-columns: minmax(0, 1fr); } .small { grid-template-columns: minmax(0, 1fr); }
   .chat .talkcol { min-height: 0; } .sheet { min-height: 0; } .foot { min-height: 0; } .read .plain { min-height: 2.3em; }
   .bar nav a { display: inline-block; padding: 15px 0; } .pp { width: 46px; height: 46px; } .send { padding: 14px 20px; } .sub { padding: 13px 14px; } .rest { grid-template-columns: minmax(0, 1fr); } .rest div { grid-template-columns: 124px minmax(0, 1fr); gap: 12px; }
   .chat { grid-template-columns: minmax(0, 1fr); } .who { grid-template-columns: 128px; justify-items: center; justify-self: start; gap: 4px; } .who img { width: 128px; }
@@ -309,11 +312,11 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   .frame { max-height: none; } .list { min-height: 70px; }
   .pane { min-height: 0; } .say { flex-wrap: wrap; padding: 12px; } .say input { flex-basis: 100%; padding: 4px 6px 10px; font-size: 16px; }
   .reel { height: 54vh; justify-self: center; } .sub { font-size: 15px; padding: 13px 14px; }
-  .switch span { display: none; } .ans2, .ask2, .topics div { font-size: 15px; }
+  .ans2, .ask2, .topics div { font-size: 15px; } .cg header small { display: none; }
   .proof span { display: none; }
   .bar nav { gap: 14px; font-size: 13px; }
-  .row { padding: 9px 10px; margin: 0 -10px; }
-  .row .p { grid-column: 2; font-size: 13px; } .row .p em { margin-left: 8px; font-size: 12px; }
+  .row { padding: 7px 10px; margin: 0 -10px; gap: 4px; }
+  .row .p { font-size: 13px; } .row .p em { margin-left: 8px; font-size: 12px; }
   .head { gap: 10px; }
   .sheet { grid-template-columns: 1fr; } 
   .who { font-size: 14px; } .found p { font-size: 16px; }
@@ -343,57 +346,57 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   <header class="bar"><b>Aniket Shaw</b><nav><a href="films">Films</a><a href="resume-coding">Résumé</a><a href="#contact">Contact</a></nav></header>
   <h1>I build for problems <span class="nb">I actually have.</span></h1>
   <div class="rows">
-    <a class="row live" href="#myna" style="--c:#FF987C;--t:#29231F"><span class="num">01</span><span class="q">Voice typing kept getting my names wrong.</span><span class="p">Myna<em>my own speech model</em></span></a>
-    <a class="row live" href="#bunk" style="--c:#f6e04a;--t:#1a1414"><span class="num">02</span><span class="q">I never knew how many classes I could skip.</span><span class="p">Bunk-o-Meter<em>Android</em></span></a>
-    <a class="row live" href="#wapsi" style="--c:#2A1B4A;--t:#ffffff"><span class="num">03</span><span class="q">A first salary comes with a tax form nobody explains.</span><span class="p">Wapsi<em>Top 250 in a national challenge</em></span></a>
-    <a class="row live" href="#sat" style="--c:#131315;--t:#34d399"><span class="num">04</span><span class="q">A satellite image tells most people nothing.</span><span class="p">SatQuery AI<em>ISRO problem statement 26167</em></span></a>
-    <a class="row live" href="#beam" style="--c:#050607;--t:#ffd84a"><span class="num">05</span><span class="q">A camera had to stay locked on a moving laser.</span><span class="p">BeamLock AI<em>ISRO problem statement 26169</em></span></a>
-    <a class="row live" href="#review" style="--c:#111214;--t:#d4ff3a"><span class="num">06</span><span class="q">Telling an agent what to fix in a video took ten messages.</span><span class="p">Review Room<em>108 notes closed</em></span></a>
-    <a class="row live" href="#astack" style="--c:#7c76cc;--t:#0a0908"><span class="num">07</span><span class="q">My agents kept repeating the same mistake.</span><span class="p">A-stack<em>584 lessons kept</em></span></a>
-    <a class="row live" href="#sloppy" style="--c:#FF4D8D;--t:#141414"><span class="num">08</span><span class="q">Exam answers were buried in notes nobody reads.</span><span class="p">Sloppy Studies<em>87 reels</em></span></a>
-    <a class="row live" href="#campus" style="--c:#2248C3;--t:#ffffff"><span class="num">09</span><span class="q">ChatGPT did not know my college's syllabus.</span><span class="p">CampusCore<em>2nd runner-up, GDGoC TechSprint</em></span></a>
+    <a class="row live" href="#myna" style="--c:#FF987C;--t:#29231F"><span class="q">Voice typing kept getting my names wrong.</span><span class="p">Myna<em>speech model fine-tuned on my voice</em></span></a>
+    <a class="row live" href="#bunk" style="--c:#f6e04a;--t:#1a1414"><span class="q">I never knew how many classes I could skip.</span><span class="p">Bunk-o-Meter<em>Android</em></span></a>
+    <a class="row live" href="#wapsi" style="--c:#2A1B4A;--t:#ffffff"><span class="q">A first salary comes with a tax form nobody explains.</span><span class="p">Wapsi<em>Top 250 in a national challenge</em></span></a>
+    <a class="row live" href="#sat" style="--c:#131315;--t:#34d399"><span class="q">A satellite image tells most people nothing.</span><span class="p">SatQuery AI<em>ISRO problem statement 26167</em></span></a>
+    <a class="row live" href="#beam" style="--c:#050607;--t:#ffd84a"><span class="q">A camera had to stay locked on a moving laser.</span><span class="p">BeamLock AI<em>ISRO problem statement 26169</em></span></a>
+    <a class="row live" href="#review" style="--c:#111214;--t:#d4ff3a"><span class="q">Telling an agent what to fix in a video took too long.</span><span class="p">Review Room<em>108 notes closed</em></span></a>
+    <a class="row live" href="#astack" style="--c:#7c76cc;--t:#0a0908"><span class="q">My agents kept repeating the same mistake.</span><span class="p">A-stack<em>584 lessons kept</em></span></a>
+    <a class="row live" href="#sloppy" style="--c:#FF4D8D;--t:#141414"><span class="q">Exam answers were buried in notes nobody reads.</span><span class="p">Sloppy Studies<em>87 reels</em></span></a>
+    <a class="row live" href="#campus" style="--c:#2248C3;--t:#ffffff"><span class="q">ChatGPT did not know my college's syllabus.</span><span class="p">CampusCore<em>2nd runner-up, Round 2, GDGoC TechSprint</em></span></a>
   </div>
-  <p class="hint">Every one of these still runs. Scroll and try them.</p>
+  <p class="hint">Scroll down and try each one.</p>
 </section>
 
 <!-- ================= MYNA ================= -->
 <section class="room r-myna" id="myna">
-  <div class="head"><h2 class="problem">Voice typing kept getting my names wrong.</h2></div>
+  <div class="head"><h2 class="problem">Voice typing kept getting my names wrong.</h2><p class="what"><b>Myna</b>speech model fine-tuned on my voice</p></div>
   <div class="stage">
     <div class="melon" id="mynaBox">
       <div class="type">
         <div class="top"><span class="keys">Hold <span class="kc">Space</span></span>
           <span class="pill"><span id="pillText">Hold and talk</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="disc"><svg viewBox="55 45 980 680"><g transform="translate(1090,0) scale(-1,1)" fill="#29231F"><use href="#b-head"/><use href="#b-up"/><use href="#b-low"/></g></svg></span></span>
         </div>
-        <p class="said" id="said"><span class="dim">It writes what you say here.</span></p>
+        <p class="said" id="said"><span class="dim">Hold, and it writes an example here.</span></p>
       </div>
       <button class="talk" id="talk" aria-label="Hold to talk"><svg viewBox="55 45 980 680"><g fill="#FF987C"><use href="#b-head"/><use href="#b-up"/><use href="#b-low"/></g></svg></button>
       <p class="talklabel">Hold the bird</p>
       <div class="words"><i>Words it has learned</i><span data-w="Kubernetes">Kubernetes</span><span data-w="Higgsfield">Higgsfield</span><span>Bengaluru</span><span>Zerodha</span><span>PostgreSQL</span><span>Swiggy</span></div>
     </div>
   </div>
-  <footer class="foot"><span class="name">Myna</span><span>Here it replays one example; the app listens to you</span><span>0 bytes of your voice sent, free on Windows and Android</span><span class="links"><a href="https://getmyna.pages.dev">Get Myna ↗</a><a href="https://github.com/aniketshaw748-hub/myna-android">Source ↗</a></span></footer>
+  <footer class="foot"><span>Here it replays an example; the app listens to you</span><span>0 bytes of your voice sent, free on Windows and Android</span><span class="links"><a href="https://getmyna.pages.dev">Get Myna ↗</a><a href="https://github.com/aniketshaw748-hub/myna-android">Android source ↗</a></span></footer>
 </section>
 
 <!-- ================= BUNK ================= -->
 <section class="room r-bunk" id="bunk">
-  <div class="head"><h2 class="problem">I never knew how many classes I could skip.</h2></div>
+  <div class="head"><h2 class="problem">I never knew how many classes I could skip.</h2><p class="what"><b>Bunk-o-Meter</b>Android app for my class</p></div>
   <div class="stage">
     <div class="sheet">
       <div class="big"><b id="bk">3</b><span id="bkLabel">bunks<br>left</span></div>
       <div class="ctl">
         <div class="meter"><div class="fill" id="bkFill"></div><div class="line"></div><span class="pct" id="bkPct"></span></div>
-        <div class="stamps"><button class="stamp p" id="bkP">PRESENT</button><button class="stamp a" id="bkA">BUNK</button><button class="stamp r" id="bkR">Start over</button></div>
+        <div class="stamps"><button class="stamp p" id="bkP">PRESENT</button><button class="stamp a" id="bkA">BUNK</button><button class="stamp r" id="bkR">Reset</button></div>
         <div class="tally"><span id="bkT1"></span><span id="bkT2"></span><span id="bkT3"></span></div>
       </div>
     </div>
   </div>
-  <footer class="foot"><span class="name">Bunk-o-Meter</span><span>"Kitna bunk bacha hai?" The app's own sum, against the 75% rule</span><span class="links"><a href="https://bunkometer.pages.dev">Get the app ↗</a><a href="https://github.com/aniketshaw748-hub/bunk-o-meter">Source ↗</a></span></footer>
+  <footer class="foot"><span>"Kitna bunk bacha hai?" The app's own sum, against the 75% rule</span><span class="links"><a href="https://bunkometer.pages.dev">Get the app ↗</a><a href="https://github.com/aniketshaw748-hub/bunk-o-meter">Source ↗</a></span></footer>
 </section>
 
 <!-- ================= WAPSI ================= -->
 <section class="room r-wapsi" id="wapsi">
-  <div class="head"><h2 class="problem">A first salary comes with a tax form nobody explains.</h2></div>
+  <div class="head"><h2 class="problem">A first salary comes with a tax form nobody explains.</h2><p class="what"><b>Wapsi</b>Top 250, Build What Moves India</p></div>
   <div class="stage">
     <div class="chat">
       <div class="who"><img id="wMunshi" src="assets/labs/munshi-welcome.svg" alt="">Munshi ji</div>
@@ -402,31 +405,32 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
       <div class="choices" id="wChoices"><button class="btn go" id="wYes">Yes, that's right</button><button class="btn alt" id="wNo">Not quite</button></div>
       <div class="slide" id="wSlide" hidden><span class="v" id="wVal">₹4,20,000</span><input id="wRange" type="range" min="300000" max="3000000" step="5000" value="420000" aria-label="Your salary for the year"><div class="calc" id="wCalc"></div><div class="choices"><button class="btn alt" id="wBack">Start over</button></div></div>
       <div class="found" id="wFound" hidden><small>MUNSHI JI FOUND</small><b>₹8,400</b><p>coming back to you. Below the rebate limit you owe nothing, so the tax they took comes home.</p></div>
+      <div class="choices" id="wAfter" hidden><button class="btn alt" id="wTry">Try another salary</button></div>
       </div>
     </div>
   </div>
-  <footer class="foot"><span class="name"><img src="assets/labs/munshi-logo.svg" alt="" width="30" height="30">Wapsi</span><span>Top 250, Build What Moves India</span><span>Built with Abdul Basit Siddiqui</span><span class="links"><a href="https://wapsi-amber.vercel.app">Open Wapsi ↗</a><a href="https://buildwhatmovesindia.com/top-250">The Top 250 ↗</a></span></footer>
+  <footer class="foot"><span>A sample return, not yours: ₹8,400 of tax already taken on a ₹4,20,000 salary</span><span>Built with Abdul Basit Siddiqui</span><span class="links"><a href="https://wapsi-amber.vercel.app">Open Wapsi ↗</a><a href="https://buildwhatmovesindia.com/top-250">The Top 250 ↗</a></span></footer>
 </section>
 
 <!-- ================= SATQUERY ================= -->
 <section class="room r-sat" id="sat">
-  <div class="head"><h2 class="problem">A satellite image tells most people nothing.</h2></div>
+  <div class="head"><h2 class="problem">A satellite image tells most people nothing.</h2><p class="what"><b>SatQuery AI</b>ISRO problem statement 26167, Smart India Hackathon 2026</p></div>
   <div class="stage">
     <div class="sat">
       <div class="scene" id="sScene"><img id="sImg" src="assets/labs/panama.jpg" alt="Radar image of the Miraflores locks on the Panama Canal"><canvas id="sMask"></canvas><div class="scan"></div></div>
       <div class="side">
-        <div class="ask"><span>Map the surface water in this scene.</span><button id="sAsk">Ask the image</button></div>
-        <div class="answer" id="sAnswer"><b>–%</b>of this scene is surface water.</div>
+        <div class="ask"><button id="sAsk">Map the surface water</button></div>
+        <div class="answer" id="sAnswer" hidden></div>
         <div class="receipt" id="sReceipt"><div>Engine<b>Dark-water threshold, in browser</b></div><div>Grid<b>256 px</b></div><div>Threshold<b>–</b></div><div>Runtime<b>–</b></div><div>Image<b>Umbra radar, Panama Canal</b></div></div>
       </div>
     </div>
   </div>
-  <footer class="foot"><span class="name"><i></i>SatQuery AI</span><span>ISRO problem statement 26167, Smart India Hackathon 2026</span><span>Worked out on your device, with a receipt</span><span class="links"><a href="https://satq.pages.dev">Open SatQuery ↗</a></span></footer>
+  <footer class="foot"><span>Worked out on your device by the app's own water threshold, with a receipt</span><span class="links"><a href="https://satq.pages.dev">Open SatQuery ↗</a></span></footer>
 </section>
 
 <!-- ================= BEAMLOCK ================= -->
 <section class="room r-beam" id="beam">
-  <div class="head"><h2 class="problem">A camera had to stay locked on a moving laser.</h2></div>
+  <div class="head"><h2 class="problem">A camera had to stay locked on a moving laser.</h2><p class="what"><b>BeamLock AI</b>ISRO problem statement 26169, Smart India Hackathon 2026</p></div>
   <div class="stage">
     <div class="beam">
       <div class="feed" id="bFeed"><canvas id="bCv" width="640" height="480" aria-label="Camera feed: your pointer is the laser beacon"></canvas></div>
@@ -438,12 +442,12 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
       </div>
     </div>
   </div>
-  <footer class="foot"><span class="name">BeamLock AI</span><span>ISRO problem statement 26169, Smart India Hackathon 2026</span><span>A small Kalman tracker written for this page; the prototype is Python</span><span class="links"><a href="films">Watch the film ↗</a></span></footer>
+  <footer class="foot"><span>A small Kalman tracker written for this page; the prototype is Python</span><span class="links"><a href="assets/films/beamlock.mp4">Watch the film ↗</a></span></footer>
 </section>
 
 <!-- ================= REVIEW ROOM ================= -->
 <section class="room r-review" id="review">
-  <div class="head"><h2 class="problem">Telling an agent what to fix in a video took ten messages.</h2></div>
+  <div class="head"><h2 class="problem">Telling an agent what to fix in a video took too long.</h2><p class="what"><b>Review Room</b>108 notes closed, 69 of them by the agent</p></div>
   <div class="stage">
     <div class="rr">
       <div class="player">
@@ -451,36 +455,36 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
         <div class="transport"><button class="pp" id="rPlay" aria-label="Play or pause"></button><span id="rTc">00:00:00:00</span><div class="scrub" id="rScrub"><i id="rBar"></i></div></div>
       </div>
       <div class="notes">
-        <h3>Current <span id="rCount">0</span></h3>
+        <h3>Current <span id="rCount">0</span><button class="send" id="rSend" type="button" disabled>Send 0</button></h3>
         <div class="list" id="rList">Pause, draw on the frame, and write what is wrong.</div>
-        <form class="composer" id="rForm"><input id="rIn" autocomplete="off" placeholder="Add a note at 00:00:00" aria-label="Note"><button class="send" id="rSend" type="button" disabled>Send 0</button></form>
+        <form class="composer" id="rForm"><input id="rIn" autocomplete="off" placeholder="Add a note at 00:00:00" aria-label="Note"><button class="addnote" type="submit">Add note</button></form>
       </div>
     </div>
   </div>
-  <footer class="foot"><span class="name">Review Room</span><span>108 notes closed so far, 69 of them by the agent</span><span>Send hands every note to the agent that made the cut</span></footer>
+  <footer class="foot"><span>Here the notes stay on this page; in the app, Send hands them to the agent that made the cut</span></footer>
 </section>
 
 <!-- ================= A-STACK ================= -->
 <section class="room r-astack" id="astack">
-  <div class="head"><h2 class="problem">My agents kept repeating the same mistake.</h2></div>
+  <div class="head"><h2 class="problem">My agents kept repeating the same mistake.</h2><p class="what"><b>A-stack</b>584 lessons kept, 184 commits in 25 days</p></div>
   <div class="stage">
     <div class="as">
       <form class="say" id="aForm"><input id="aIn" maxlength="110" autocomplete="off" placeholder="Check the file exists before you say it does." aria-label="Correct the agent"><button id="aGo">Correct it once</button></form>
       <div class="chain">
-        <div class="pane" id="aP1"><h3>Right away</h3><div class="quote" id="aLine"></div></div>
+        <div class="pane" id="aP1"><h3>Right away</h3><div class="quote" id="aLine">Check the file exists before you say it does.</div></div>
         <span class="arrow" aria-hidden="true">→</span>
-        <div class="pane" id="aP2"><h3>That night</h3><div class="count"><span id="aCount">584</span><small>lessons kept</small></div></div>
+        <div class="pane" id="aP2"><h3>That night</h3><div class="count"><span id="aCount">584</span><small id="aKept">lessons kept</small></div></div>
         <span class="arrow" aria-hidden="true">→</span>
-        <div class="pane" id="aP3"><h3>Next session</h3><div class="agents"><div>Claude Code</div><div>Codex</div><div>OpenCode</div></div></div>
+        <div class="pane" id="aP3"><h3>Next session</h3><div class="agents"><div class="in">Claude Code</div><div class="in">Codex</div><div class="in">OpenCode</div></div></div>
       </div>
     </div>
   </div>
-  <footer class="foot"><span class="name">A-stack</span><span>184 commits in 25 days</span><span>Shown here as a replay; the real one runs on my laptop every night</span></footer>
+  <footer class="foot"><span>Shown here as a replay; the real one runs on my laptop every night</span></footer>
 </section>
 
 <!-- ================= SLOPPY STUDIES ================= -->
 <section class="room r-sloppy" id="sloppy">
-  <div class="head"><h2 class="problem">Exam answers were buried in notes nobody reads.</h2></div>
+  <div class="head"><h2 class="problem">Exam answers were buried in notes nobody reads.</h2><p class="what"><b>Sloppy Studies</b>every frame drawn in code</p></div>
   <div class="stage">
     <div class="sl">
       <div class="reel" id="sReel"><img id="sPoster" src="assets/labs/se-q01.jpg" alt="The first Software Engineering reel"><button class="go" id="sGo" aria-label="Play the reel"><span></span></button></div>
@@ -498,12 +502,12 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
       </div>
     </div>
   </div>
-  <footer class="foot"><span class="name">Sloppy Studies</span><span>Every frame is drawn in code</span><span>Each reel ends on the answer to write in the exam</span><span class="links"><a href="https://sloppy-studies.pages.dev">Open Sloppy Studies ↗</a></span></footer>
+  <footer class="foot"><span>Each reel ends on the answer to write in the exam</span><span class="links"><a href="https://sloppy-studies.pages.dev">Open Sloppy Studies ↗</a></span></footer>
 </section>
 
 <!-- ================= CAMPUSCORE ================= -->
 <section class="room r-campus" id="campus">
-  <div class="head"><h2 class="problem">ChatGPT did not know my college's syllabus.</h2></div>
+  <div class="head"><h2 class="problem">ChatGPT did not know my college's syllabus.</h2><p class="what"><b>CampusCore</b>2nd runner-up, Round 2, GDGoC TechSprint 2025</p></div>
   <div class="stage">
     <div class="cg">
       <header><img src="assets/labs/campuscore.png" alt=""><div><b>CampusGPT</b><small id="cSub">AI assistant using your college material</small></div><button class="switch" id="cSwitch" role="switch" aria-checked="false"><span>Exam Mode</span><i></i></button></header>
@@ -518,7 +522,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
       <div class="fine">CampusGPT only uses your college's uploaded material. No web search.</div>
     </div>
   </div>
-  <footer class="foot"><span class="name">CampusCore</span><span>2nd runner-up, GDGoC TechSprint 2025</span><span>Built with Sujay Shah; screens replayed from the demo recording</span><span class="links"><a href="https://campuscore.onrender.com">Open CampusCore ↗</a><a href="https://github.com/aniketshaw748-hub/CampusCore">Source ↗</a></span></footer>
+  <footer class="foot"><span>Built with Sujay Shah; screens replayed from the demo recording</span><span class="links"><a href="https://gdg.community.dev/events/details/google-gdg-on-campus-st-thomas-college-of-engineering-technology-kolkata-india-presents-round-2-gdgoc-techsprint-2025-stcet-kolkata/">The result ↗</a><a href="https://campuscore.onrender.com">Open CampusCore ↗</a><a href="https://github.com/aniketshaw748-hub/CampusCore">Source ↗</a></span></footer>
 </section>
 
 <!-- ================= THE REST ================= -->
@@ -551,6 +555,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   <div class="proof">
     <a href="https://buildwhatmovesindia.com/top-250">Wapsi is on the Build What Moves India Top 250<span>buildwhatmovesindia.com ↗</span></a>
     <a href="https://microsoftedge.microsoft.com/addons/detail/ihjfepjjhndaabbnamhmdncjajnngpdf">MCQ Lens is published on Edge Add-ons<span>microsoftedge.microsoft.com ↗</span></a>
+    <a href="https://gdg.community.dev/events/details/google-gdg-on-campus-st-thomas-college-of-engineering-technology-kolkata-india-presents-round-2-gdgoc-techsprint-2025-stcet-kolkata/">CampusCore was 2nd runner-up in Round 2 of GDGoC TechSprint 2025<span>gdg.community.dev ↗</span></a>
     <a href="https://github.com/aniketshaw748-hub/myna-android">Myna's Android keyboard is open source<span>github.com ↗</span></a>
     <a href="https://satq.pages.dev">SatQuery AI runs in any browser<span>satq.pages.dev ↗</span></a>
     <a href="https://github.com/aniketshaw748-hub">Everything else I have pushed<span>github.com ↗</span></a>
@@ -633,7 +638,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   }
   $("bkP").onclick = function () { P++; draw(); };
   $("bkA").onclick = function () { A++; draw(); };
-  $("bkR").onclick = function () { P = 0; A = 0; draw(); };
+  $("bkR").onclick = function () { P = 12; A = 1; draw(); };
   draw();
 })();
 
@@ -645,21 +650,20 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
     var taxable = Math.max(0, salary - STD), t = 0, lo = 0;
     for (var i = 0; i < SLABS.length; i++) { var hi = SLABS[i][0]; if (taxable > lo) t += (Math.min(taxable, hi) - lo) * SLABS[i][1]; lo = hi; }
     var payable = taxable <= REBATE_LIMIT ? 0 : Math.min(t, taxable - REBATE_LIMIT);
-    return { taxable: taxable, before: t, total: Math.round(payable * (1 + CESS)) };
+    return { taxable: taxable, before: t, payable: payable, total: Math.round(payable * (1 + CESS)) };
   }
   function inr(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
   var $ = function (id) { return document.getElementById(id); };
-  function reset() { $("wBubble").hidden = false; $("wBubble").innerHTML = "Your employer says you earned <b>₹4,20,000</b> this year. Sounds right?"; $("wChoices").hidden = false; $("wSlide").hidden = true; $("wFound").hidden = true; $("wMunshi").src = "assets/labs/munshi-welcome.svg"; }
+  function reset() { $("wBubble").hidden = false; $("wBubble").innerHTML = "Your employer says you earned <b>₹4,20,000</b> this year. Sounds right?"; $("wChoices").hidden = false; $("wSlide").hidden = true; $("wFound").hidden = true; $("wAfter").hidden = true; $("wRange").value = 420000; $("wMunshi").src = "assets/labs/munshi-welcome.svg"; }
   function calc() {
     var s = +$("wRange").value, r = tax(s);
     $("wVal").textContent = inr(s);
     $("wBubble").innerHTML = r.total === 0 ? "You owe <b>nothing</b>. Anything they already took comes back." : "The tax for the year is <b>" + inr(r.total) + "</b>.";
-    $("wCalc").innerHTML = "salary " + inr(s) + " − standard deduction " + inr(STD) + " = " + inr(r.taxable) + "<br>" + (r.taxable <= REBATE_LIMIT ? "at or under " + inr(REBATE_LIMIT) + ": the rebate wipes the tax out" : "slab tax " + inr(r.before) + ", plus 4% cess");
+    $("wCalc").innerHTML = "salary " + inr(s) + " − standard deduction " + inr(STD) + " = " + inr(r.taxable) + "<br>" + (r.taxable <= REBATE_LIMIT ? "at or under " + inr(REBATE_LIMIT) + ": the rebate wipes the tax out" : r.payable < r.before ? "slab tax " + inr(r.before) + ", capped at " + inr(r.payable) + " (what you earned over " + inr(REBATE_LIMIT) + "), plus 4% cess" : "slab tax " + inr(r.before) + ", plus 4% cess");
   }
-  $("wYes").onclick = function () { $("wChoices").hidden = true; $("wFound").hidden = false; $("wBubble").hidden = true; $("wMunshi").src = "assets/labs/munshi-explaining.svg"; };
-  $("wNo").onclick = function () { $("wChoices").hidden = true; $("wSlide").hidden = false; $("wBubble").innerHTML = "No problem. What did you earn?"; calc(); };
+  $("wYes").onclick = function () { $("wChoices").hidden = true; $("wFound").hidden = false; $("wAfter").hidden = false; $("wBubble").hidden = true; $("wMunshi").src = "assets/labs/munshi-explaining.svg"; };
+  $("wNo").onclick = $("wTry").onclick = function () { $("wBubble").hidden = false; $("wFound").hidden = true; $("wAfter").hidden = true; $("wChoices").hidden = true; $("wSlide").hidden = false; $("wBubble").innerHTML = "No problem. What did you earn?"; calc(); };
   $("wRange").oninput = calc; $("wBack").onclick = reset;
-  $("wFound").onclick = reset; $("wFound").style.cursor = "pointer";
 })();
 
 /* ---------- SatQuery: waterMask() from app/imageAnalysis.ts, run on this device ---------- */
@@ -692,9 +696,9 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
     setTimeout(function () {
       scene.classList.add("done");
       var a = document.getElementById("sAnswer"), r = document.getElementById("sReceipt");
-      a.innerHTML = "<b>" + Math.round(m.fraction * 100) + "%</b>of this scene is surface water.";
+      a.hidden = false; a.innerHTML = "<b>" + Math.round(m.fraction * 100) + "%</b>of this scene detected as surface water.";
       r.innerHTML = "<div>Engine<b>Dark-water threshold, in browser</b></div><div>Grid<b>" + GRID + " px</b></div><div>Threshold<b>" + m.threshold.toFixed(3) + "</b></div><div>Runtime<b>" + ms.toFixed(0) + " ms on your device</b></div><div>Image<b>Umbra radar, Panama Canal</b></div>";
-      this.textContent = "Ask again";
+      this.textContent = "Map it again";
     }.bind(this), 900);
   };
 })();
@@ -702,6 +706,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 /* ---------- BeamLock: a constant-velocity Kalman filter per axis, 30 Hz, 45-frame coast ---------- */
 (function () {
   var feed = document.getElementById("bFeed"), cv = document.getElementById("bCv"), x = cv.getContext("2d"), W = 640, H = 480;
+  var coarse = matchMedia("(pointer: coarse)").matches;
   var DT = 1 / 30, Q = 3e6, R = 36, COAST = 45, SIGMA = 6;   /* Q: how hard a hand-moved beacon can accelerate, px/s² squared */
   function axis(p) { return { s: [p, 0], P: [[400, 0], [0, 400]] }; }
   function predict(k) {
@@ -725,7 +730,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   function step(now) {
     var b = truth(now); t += DT;
     predict(kx); predict(ky);
-    prior = [kx.s[0], ky.s[0]]; spread = Math.max(14, Math.min(84, 3 * Math.sqrt(kx.P[0][0])));
+    prior = [Math.max(0, Math.min(W, kx.s[0])), Math.max(0, Math.min(H, ky.s[0]))]; spread = Math.max(14, Math.min(84, 3 * Math.sqrt(kx.P[0][0])));
     if (!blocked) {
       var z = [b[0] + gauss() * SIGMA, b[1] + gauss() * SIGMA];
       if (state === "SEARCH") { kx = axis(z[0]); ky = axis(z[1]); } else { update(kx, z[0]); update(ky, z[1]); }
@@ -739,9 +744,9 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
     if (!blocked) { var g = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], 26); g.addColorStop(0, "#ffffff"); g.addColorStop(.25, "#ffe98a"); g.addColorStop(1, "rgba(255,216,74,0)"); x.fillStyle = g; x.beginPath(); x.arc(b[0], b[1], 26, 0, 6.3); x.fill(); }
     else { x.fillStyle = "rgba(5,6,7,.45)"; x.fillRect(0, 0, W, H); }
     var fs = Math.round(Math.max(13, 13 * W / (cv.getBoundingClientRect().width || W))); x.font = "700 " + fs + "px 'JetBrains Mono', monospace"; x.lineWidth = Math.max(2, fs / 6);
-    x.strokeStyle = "#ff8a3c"; x.fillStyle = "#ff8a3c"; x.beginPath(); x.arc(prior[0], prior[1], spread, 0, 6.3); x.stroke(); var lw = x.measureText("PREDICTED").width; x.fillText("PREDICTED", Math.max(6, Math.min(W - lw - 6, prior[0] - lw / 2)), prior[1] - spread - 10 < fs + 30 ? prior[1] + spread + fs + 6 : prior[1] - spread - 10);
+    if (state !== "SEARCH") { x.strokeStyle = "#ff8a3c"; x.fillStyle = "#ff8a3c"; x.beginPath(); x.arc(prior[0], prior[1], spread, 0, 6.3); x.stroke(); var lw = x.measureText("PREDICTED").width; x.fillText("PREDICTED", Math.max(6, Math.min(W - lw - 6, prior[0] - lw / 2)), prior[1] - spread - 10 < fs + 30 ? prior[1] + spread + fs + 6 : prior[1] - spread - 10); }
     if (state !== "SEARCH") { x.strokeStyle = "#4ade80"; x.fillStyle = "#4ade80"; x.strokeRect(kx.s[0] - 15, ky.s[0] - 15, 30, 30); }
-    x.fillStyle = "#b9b6ad"; x.fillStyle = "#d6d3ca"; x.fillText(blocked ? "BEAM BLOCKED" : "YOUR POINTER IS THE BEACON", 14, fs + 10);
+    x.fillStyle = "#b9b6ad"; x.fillStyle = "#d6d3ca"; x.fillText(blocked ? "BEAM BLOCKED" : (coarse ? "DRAG HERE TO MOVE THE BEACON" : "YOUR POINTER IS THE BEACON"), 14, fs + 10);
   }
   function show() {
     var s = document.getElementById("bState"); s.textContent = state; s.className = "state " + state.toLowerCase();
@@ -784,7 +789,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   function refresh() {
     var open = notes.filter(function (n) { return !n.sent; }).length;
     document.getElementById("rCount").textContent = notes.length;
-    send.textContent = "Send " + open; send.disabled = open === 0;
+    send.textContent = "Send " + open; send.disabled = open === 0 && !draft.length && !input.value.trim();
     document.querySelectorAll("#rScrub b").forEach(function (b) { b.remove(); });
     if (!notes.length) return;
     list.textContent = "";
@@ -808,21 +813,24 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
   cv.addEventListener("pointerdown", function (e) { v.pause(); cv.setPointerCapture(e.pointerId); stroke = [pos(e)]; draft.push(stroke); paint(draft); });
   cv.addEventListener("pointermove", function (e) { if (!stroke) return; stroke.push(pos(e)); paint(draft); });
+  input.addEventListener("input", refresh0); cv.addEventListener("pointerup", refresh0);
+  function refresh0() { var open = notes.filter(function (n) { return !n.sent; }).length; send.disabled = open === 0 && !draft.length && !input.value.trim(); }
   ["pointerup", "pointercancel"].forEach(function (ev) { cv.addEventListener(ev, function () { stroke = null; }); });
   play.onclick = function () { if (v.paused) { draft = []; paint(draft); var pl = v.play(); if (pl) pl.catch(function () {}); } else v.pause(); };
   document.getElementById("rScrub").addEventListener("pointerdown", function (e) { var r = this.getBoundingClientRect(); v.currentTime = (e.clientX - r.left) / r.width * (v.duration || 31); draft = []; paint(draft); });
-  document.getElementById("rForm").addEventListener("submit", function (e) {
-    e.preventDefault(); var text = input.value.trim(); if (!text && !draft.length) return;
+  function add() {
+    var text = input.value.trim(); if (!text && !draft.length) return false;
     v.pause(); notes.push({ t: v.currentTime, text: text || "See the drawing.", strokes: draft, sent: false }); notes.sort(function (a, b) { return a.t - b.t; });
-    draft = []; input.value = ""; refresh();
-  });
-  send.onclick = function () { notes.forEach(function (n) { n.sent = true; }); refresh(); };
+    draft = []; input.value = ""; refresh(); return true;
+  }
+  document.getElementById("rForm").addEventListener("submit", function (e) { e.preventDefault(); add(); });
+  send.onclick = function () { add(); notes.forEach(function (n) { n.sent = true; }); refresh(); };
   addEventListener("resize", size); v.addEventListener("loadedmetadata", size); size(); tick();
 })();
 
 /* ---------- A-stack: one correction, followed through the chain ---------- */
 (function () {
-  var form = document.getElementById("aForm"), input = document.getElementById("aIn"), busy = false, kept = 584;
+  var form = document.getElementById("aForm"), input = document.getElementById("aIn"), busy = false;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   form.addEventListener("submit", async function (e) {
@@ -830,11 +838,11 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
     var rule = (input.value.trim() || input.placeholder).slice(0, 110);
     var p1 = document.getElementById("aP1"), p2 = document.getElementById("aP2"), p3 = document.getElementById("aP3"), line = document.getElementById("aLine");
     var rows = [].slice.call(p3.querySelectorAll(".agents div"));
-    [p1, p2, p3].forEach(function (p) { p.classList.remove("live"); }); rows.forEach(function (r) { r.classList.remove("in"); });
-    p1.classList.add("live"); var full = rule; line.textContent = "";
+    rows.forEach(function (r) { r.classList.remove("in"); }); document.getElementById("aKept").textContent = "lessons kept";
+    var full = rule; line.textContent = "";
     for (var i = 0; i < full.length; i += 2) { line.textContent = full.slice(0, i + 2); await wait(16); }
-    await wait(650); p2.classList.add("live"); await wait(450); kept++; document.getElementById("aCount").textContent = kept;
-    await wait(750); p3.classList.add("live");
+    await wait(650); document.getElementById("aKept").textContent = "lessons kept. Yours would be the next."; await wait(450);
+    await wait(750);
     for (var j = 0; j < rows.length; j++) { rows[j].classList.add("in"); await wait(320); }
     document.getElementById("aGo").textContent = "Correct it again"; input.value = ""; busy = false;
   });
@@ -852,6 +860,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
     var b = e.target.closest(".sub"); if (!b) return;
     document.querySelectorAll(".sub").forEach(function (s) { s.classList.toggle("on", s === b); });
     id = b.dataset.id; stop(); poster.src = "assets/labs/" + id + "-q01.jpg"; poster.alt = "The first " + b.firstChild.textContent.trim() + " reel";
+    var r = reel.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) reel.scrollIntoView({ block: "center", behavior: "smooth" });
   });
 })();
 
@@ -861,7 +870,6 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
   sw.onclick = function () {
     var on = !room.classList.contains("exam"); room.classList.toggle("exam", on); sw.setAttribute("aria-checked", on);
     document.getElementById("cNormal").hidden = on; document.getElementById("cExam").hidden = !on;
-    document.getElementById("cSub").textContent = on ? "Exam preparation mode active" : "AI assistant using your college material";
   };
 })();
 </script>
