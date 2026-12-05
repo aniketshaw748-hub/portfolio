@@ -49,7 +49,16 @@ Wait ~30–60 seconds, then refresh your Vercel URL.
 ## Good to know
 - **Big videos:** your `.mp4` files and private notes stay out of GitHub (via `.gitignore`). Host finished videos on **YouTube/Vimeo (unlisted)** and paste the links into `works`. Your 2.1 GB long-form *must* live there.
 - **Safety net:** if `config.js` has a typo, the site falls back to its built-in content instead of breaking — just fix the typo (check quotes/commas) and refresh.
-- **The lab page** (`labs.html`) is the coding portfolio, with its own projects, stacks, and links. Edit the `<article class="proj">` blocks directly.
+- **The lab page** (`labs.html`) is the coding portfolio: a list of nine problems, then one full-screen room per product that
+  the visitor can use, then smaller builds, proof links and contact. It is one file; edit it directly.
+  - Each room is a `<section class="room r-…">` block: the problem line (`<h2 class="problem">`), the product, and a footer
+    row with two facts and links. The matching line in the index is an `<a class="row live">` near the top.
+  - Its images, the Bricolage font and the mascot live in `assets/labs/`. The Review Room room plays
+    `assets/films/second-brain.mp4`; the Sloppy Studies reels load from sloppy-studies.pages.dev.
+  - After any change run `python tools/labs_check.py` (needs Python Playwright). It opens the page headless at desktop and
+    phone size, really clicks through every room, prints what each one did, and saves stills to `mockups/labs-check/`.
+    `python tools/labs_check.py https://aniket748-portfolio.vercel.app/labs` runs the same check on the live page.
+  - The page it replaced (the starfield one, 6 Dec 2026) is in git history.
 - **Three résumé pages**, plain HTML sharing one stylesheet (`assets/css/resume.css`); they show email only, no phone number:
   - `resume.html`: **creative** résumé (video, AI film, 3D, clients, creative systems), linked from the films site.
   - `resume-coding.html`: **builder** résumé (AI, automation, agent systems, products), linked from the lab page.
