@@ -19,7 +19,7 @@ This file is written by me, in first person. It states facts about my work and l
 - Films built in code. I direct an AI coding agent (Claude Code) that writes each frame as HTML, Canvas, Three.js or Blender scripts, and I review every version frame by frame. Tools: HyperFrames, GSAP, Three.js, Blender, FFmpeg.
 - Generative AI films and music videos: character sheets, scene plates and video prompts that hold faces and style across shots. Tools: Seedance, Kling, Veo, Higgsfield, Google Flow, Nano Banana, GPT Image, ElevenLabs, Suno, Topaz.
 - Editing by hand in Premiere Pro and After Effects: long-form YouTube, Shorts and Reels, ads.
-- Launch and investor work at my current job: a 95-second launch film, 52-second and 30-second trailers, three 3-minute investor films, product explainers, a seed investor deck (22 slides plus a 50-slide appendix) and proposal decks.
+- Launch and investor work at my current job: a 95-second launch film, 52-second and 30-second trailers, three 3-minute investor films, product explainers including a 45-second isometric explainer drawn in code, a seed investor deck (22 slides plus a 50-slide appendix) and proposal decks.
 - LinkedIn content for four accounts at my current job (two company pages and both founders): research, posts and post images.
 - Delivery with separate stems for picture, voice, music and sound effects when the client needs them.
 
@@ -27,9 +27,10 @@ This file is written by me, in first person. It states facts about my work and l
 
 - Review Room: a phone-first review app for video with timecoded notes, drawings, voice notes and version stacks. AI agents read the notes and act on them.
 - A LinkedIn content engine: research, post, quality gate, image and approval for four accounts.
+- ExorcAIst: a satirical browser game for phones, in development, from a teammate's concept. The player punches, sprays and shoots cartoon demon bosses in 30-second rounds, and every hit adds to one counter shared by all players. Plain HTML, CSS and JavaScript modules, no framework.
 - An AI film pipeline: reference-locked character sheets, then scene plates, then video prompts, plus a living brand guide for video.
 - Sloppy Studies: an exam-study reel channel drawn entirely in code. 69 reels made in two days, 87 live.
-- Code Paintings: generative paintings in p5.brush. Blind judges preferred them over the originals 22 times out of 26.
+- Code Paintings: generative paintings in p5.brush. Blind judges preferred them over the originals 22 times out of 26. Two of them play on the films page.
 
 ## Freelance clients
 
@@ -42,9 +43,10 @@ This file is written by me, in first person. It states facts about my work and l
 
 ## At my current job, by my own account
 
-These two lines are my own statements. Nothing on this site proves them.
+These lines are my own statements. Nothing on this site proves them.
 
-- I took over the LinkedIn content that two people had been doing, one writing the posts and one making the post images. I now do both alone.
+- I took over the LinkedIn content that two people had been doing, one writing the posts and one making the post images. Since autumn 2026 I produce the CEO's posts end to end, writing and images.
+- Two of those posts, published a day apart at the end of November 2026, reached 76,064 and 46,143 impressions in LinkedIn's own analytics export of 4 December 2026. They are the 2nd and 4th highest on his profile since the launch post of mid-September 2026.
 - The CEO has offered me a bonus tied to a larger goal.
 
 ## Links
