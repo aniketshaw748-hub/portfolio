@@ -1,0 +1,63 @@
+# Aniket Shaw
+
+> AI video editor and filmmaker in Kolkata, India, working remotely. I direct AI coding agents and generative models to make finished films, and I do the whole job alone: concept, script, shots, voice, edit, sound, motion graphics and delivery. 3+ years of editing, about 1.5 years of generative AI work. I am also a third-year Computer Science undergraduate.
+
+This file is written by me, in first person. It states facts about my work and links to the pages that show it. Where a line is my own account and this site holds no proof of it, the line says so.
+
+## Who I am
+
+- Name: Aniket Shaw
+- Based in Kolkata, India (IST). I work remotely, in English and Hindi.
+- Current role: AI Video Workflow Specialist at a B2B AI startup and its sister consultancy, 2026 to present, full time and remote.
+- Freelance video editor for YouTube creators and brands since 2024.
+- B.Tech in Computer Science and Engineering, St. Thomas' College of Engineering and Technology (MAKAUT), Kolkata, 2024 to 2028, third year.
+- Email: aniketshaw748@gmail.com
+
+## What I do alone, end to end
+
+- The full video pipeline at my current job: concept, script, AI shot generation, AI voiceover, edit, sound design, motion graphics, titles and thumbnails. 3 to 4 short videos a week.
+- Films built in code. I direct an AI coding agent (Claude Code) that writes each frame as HTML, Canvas, Three.js or Blender scripts, and I review every version frame by frame. Tools: HyperFrames, GSAP, Three.js, Blender, FFmpeg.
+- Generative AI films and music videos: character sheets, scene plates and video prompts that hold faces and style across shots. Tools: Seedance, Kling, Veo, Higgsfield, Google Flow, Nano Banana, GPT Image, ElevenLabs, Suno, Topaz.
+- Editing by hand in Premiere Pro and After Effects: long-form YouTube, Shorts and Reels, ads.
+- Launch and investor work at my current job: a 95-second launch film, 52-second and 30-second trailers, three 3-minute investor films, product explainers, a seed investor deck (22 slides plus a 50-slide appendix) and proposal decks.
+- LinkedIn content for four accounts at my current job (two company pages and both founders): research, posts and post images.
+- Delivery with separate stems for picture, voice, music and sound effects when the client needs them.
+
+## Tools I built for my own work
+
+- Review Room: a phone-first review app for video with timecoded notes, drawings, voice notes and version stacks. AI agents read the notes and act on them.
+- A LinkedIn content engine: research, post, quality gate, image and approval for four accounts.
+- An AI film pipeline: reference-locked character sheets, then scene plates, then video prompts, plus a living brand guide for video.
+- Sloppy Studies: an exam-study reel channel drawn entirely in code. 69 reels made in two days, 87 live.
+- Code Paintings: generative paintings in p5.brush. Blind judges preferred them over the originals 22 times out of 26.
+
+## Freelance clients
+
+- DexterTime (56K YouTube): long-form documentary edits, 24 minutes.
+- Deep Pockets (430K YouTube, 132K Instagram): fast, effects-heavy Shorts and Reels.
+- Avinash Mada (530K Instagram): six-month retainer, daily faceless shorts, AI explainers and business video essays.
+- FoodHub / Restaurant Codex (B2B SaaS): a 9-minute founder-led product demo and social ad reels.
+- Axis Bank: ad reframes for 4:5, 9:16 and 1:1.
+- Anmol Knowledge: long-form edits.
+
+## At my current job, by my own account
+
+These two lines are my own statements. Nothing on this site proves them.
+
+- I took over the LinkedIn content that two people had been doing, one writing the posts and one making the post images. I now do both alone.
+- The CEO has offered me a bonus tied to a larger goal.
+
+## Links
+
+- [Films](https://aniket748-portfolio.vercel.app/films): my film portfolio. Films written in code and films cut by hand, playable on the page.
+- [Résumé](https://aniket748-portfolio.vercel.app/resume): the creative résumé. Video, AI film, 3D, clients and creative systems.
+- [Résumé PDF](https://aniket748-portfolio.vercel.app/assets/aniket-shaw-resume.pdf): the same résumé as a one-page PDF.
+- [Builder résumé](https://aniket748-portfolio.vercel.app/resume-coding): AI, automation, agent systems and products.
+- [Full CV](https://aniket748-portfolio.vercel.app/cv): both sides, every project.
+- [Labs](https://aniket748-portfolio.vercel.app/labs): the products I built, each one usable on the page.
+
+## Elsewhere
+
+- [YouTube](https://www.youtube.com/@KavyaanYT)
+- [LinkedIn](https://www.linkedin.com/in/aniket-shaw-a10478368/)
+- [GitHub](https://github.com/aniketshaw748-hub)
