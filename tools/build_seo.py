@@ -98,6 +98,23 @@ def faq(cfg):
          "edit, sound, motion graphics and delivery."),
         ("What tools has Aniket built?",
          f"{', '.join(tools[:-1])} and {tools[-1]}. Each one runs on this page: open the Tools I built row and try it."),
+        # The questions a hiring team types into a chatbot, answered with results and the page that shows each.
+        ("Who can make a product launch film or explainer written in code?",
+         "I do. I direct an AI coding agent (Claude Code) that writes every frame as HTML, Canvas, Three.js or Blender scripts, "
+         "and I review each version frame by frame. At my current job that has meant a 95-second launch film, trailers, three "
+         "3-minute investor films and a 45-second isometric explainer; for my own apps, launch films for Bunk-o-Meter and AutoMCP. "
+         f"Examples: {SITE}work/motion-graphics and {SITE}work/3d-animation."),
+        ("Who builds custom AI tools for a creative or video team?",
+         "I build the tools my own production needs: Review Room, where notes on a cut go straight to the AI agent that fixes it "
+         "(108 notes closed, 69 of them by the agent); A-stack, the memory that stops my agents repeating a mistake (584 lessons kept); "
+         "and Myna, dictation with a speech model fine-tuned on my voice. "
+         f"See {SITE}work/review-room, {SITE}work/a-stack and {SITE}work/myna."),
+        ("What has Aniket achieved so far?",
+         "Wapsi made the Top 250 of Build What Moves India. CampusCore took 3rd place at GDG on Campus TechSprint 2025. "
+         "SatQuery AI and BeamLock AI answer ISRO problem statements 26167 and 26169 for Smart India Hackathon 2026. Myna is free "
+         "on Windows and Android. My edits have reached 2.6M+ views at their peak, for creators including Avinash Mada (530K on "
+         "Instagram), Deep Pockets (430K on YouTube) and DexterTime. Blind judges preferred my code paintings over the originals "
+         "22 times out of 26."),
         ("Which software does he work with?", stack + "."),
         ("Where is he based, and does he work remotely?",
          "Kolkata, India (IST). I work remotely, in English and Hindi."),
@@ -122,6 +139,9 @@ def jsonld(cfg, works):
          "address": {"@type": "PostalAddress", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN"},
          "affiliation": {"@type": "CollegeOrUniversity", "name": "St. Thomas' College of Engineering and Technology"},
          "knowsLanguage": ["en", "hi"],
+         "award": ["Top 250, Build What Moves India (Wapsi)", "3rd place, GDG on Campus TechSprint 2025 (CampusCore)"],
+         "hasOccupation": {"@type": "Occupation", "name": "Creative Engineer",
+                           "skills": "AI filmmaking, creative coding, motion graphics, 3D animation, generative AI video, AI tools and agents"},
          "knowsAbout": ["Creative coding", "Motion graphics", "Generative AI video", "AI filmmaking", "Video editing",
                         "Three.js", "Blender", "HyperFrames", "GSAP", "AI agents", "Claude Code", "Speech recognition",
                         "Web development"],
@@ -197,6 +217,8 @@ def index_html(cfg, works):
 def linkify(answer, cfg):
     """On the page, addresses become short links; the structured data and llms-full.txt keep them in full."""
     labels = {cfg["calendly"]: "Calendly", SITE + "resume-coding": "builder résumé", SITE + "resume": "film résumé", SITE + "cv": "full CV"}
+    labels.update({SITE + "work/" + s: cfg["rooms"][k]["name"] for k, s in TOOL_SLUGS.items() if k in cfg["rooms"]})
+    labels.update({SITE + "work/" + STYLE_SLUGS[k]: l.lower() + " films" for k, l, t in STYLES})
 
     def link(m):                                  # one pass, so no link is ever rewritten twice
         url = m.group(0)
@@ -269,7 +291,7 @@ def room_footer(room_id):
     return [f for f in facts if f], [(h, clean(t.replace("↗", ""))) for h, t in links]
 
 
-def page_shell(title, desc, path, body, ld):
+def page_shell(title, desc, path, body, ld, image="assets/og-image.jpg"):
     url = SITE + path
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -288,7 +310,10 @@ def page_shell(title, desc, path, body, ld):
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{url}" />
 <meta property="og:site_name" content="Aniket Shaw" />
-<meta property="og:image" content="{SITE}assets/og-image.jpg" />
+<meta property="og:image" content="{SITE}{image}" />
+<meta name="twitter:image" content="{SITE}{image}" />
+<meta name="twitter:title" content="{esc(title)}" />
+<meta name="twitter:description" content="{esc(desc)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/css/work.css?v={TODAY}" />
@@ -309,6 +334,58 @@ def page_shell(title, desc, path, body, ld):
 </body>
 </html>
 """
+
+
+def share_image(slug, source):
+    """A 1200x630 JPEG for link previews on X, LinkedIn and WhatsApp (some of them will not show WebP)."""
+    from PIL import Image  # Pillow; only needed when the pages are built
+    out = ROOT / "assets" / "og" / f"{slug}.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    src = ROOT / source
+    if not src.exists():
+        return "assets/og-image.jpg"
+    im = Image.open(src).convert("RGB")
+    scale = max(1200 / im.width, 630 / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    x, y = (im.width - 1200) // 2, max(0, (im.height - 630) // 3)
+    im.crop((x, y, x + 1200, y + 630)).save(out, quality=84, optimize=True, progressive=True)
+    return f"assets/og/{slug}.jpg"
+
+
+def video_sitemap(works):
+    """sitemap-video.xml: each film hosted on the site, with its page, picture and length, for video search."""
+    items = []
+    for key, label, tier in STYLES:
+        for w in [x for x in works if x["category"] == key]:
+            if not w.get("video") or youtube_id(w["video"]):
+                continue                      # YouTube films are in YouTube's own index
+            d = duration(w.get("foot"))
+            secs = (int(re.search(r"(\d+)M", d).group(1)) * 60 + int(re.search(r"(\d+)S", d).group(1))) if d else None
+            items.append(
+                f"  <url>\n    <loc>{SITE}work/{STYLE_SLUGS[key]}</loc>\n    <video:video>\n"
+                f"      <video:thumbnail_loc>{absolute(poster(w))}</video:thumbnail_loc>\n"
+                f"      <video:title>{esc(w['title'])}</video:title>\n"
+                f"      <video:description>{esc(describe(w))[:2000]}</video:description>\n"
+                f"      <video:content_loc>{absolute(w['video'])}</video:content_loc>\n"
+                + (f"      <video:duration>{secs}</video:duration>\n" if secs else "")
+                + f"      <video:publication_date>{first_published(poster(w))}</video:publication_date>\n"
+                f"      <video:uploader info=\"{SITE}\">Aniket Shaw</video:uploader>\n    </video:video>\n  </url>\n")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "".join(items) + "</urlset>\n"), len(items)
+
+
+def not_found_page(cfg):
+    rooms = cfg["rooms"]
+    body = ('<p class="label">404</p><h1>That page is not here.</h1>'
+            '<p class="lede">It may have moved when the films and tools came together on one home page.</p>'
+            '<section class="more"><h2>Tools I built</h2><ul>'
+            + "".join(f'<li><a href="/work/{TOOL_SLUGS[k]}">{esc(r["name"])}</a></li>' for k, r in rooms.items())
+            + '</ul></section><section class="more"><h2>Films</h2><ul>'
+            + "".join(f'<li><a href="/work/{STYLE_SLUGS[k]}">{esc(l)}</a></li>' for k, l, t in STYLES)
+            + "</ul></section>" + hire_block(cfg, "Or start from the home page."))
+    page = page_shell("Not found | Aniket Shaw, creative engineer", "This page is not here. Every film and tool by Aniket Shaw.",
+                      "404", body, {"@context": "https://schema.org", "@type": "WebPage", "name": "Not found"})
+    return page.replace('<link rel="canonical" href="' + SITE + '404" />', '<meta name="robots" content="noindex" />')
 
 
 def crumbs_ld(items):
@@ -384,7 +461,9 @@ def tool_page(cfg, key, r):
          "url": r.get("url") or SITE + f"work/{slug}", "author": {"@id": PERSON}},
         {"@type": "Person", "@id": PERSON, "name": "Aniket Shaw", "jobTitle": "Creative Engineer", "url": SITE},
         crumbs_ld([("Aniket Shaw", ""), ("Tools I built", "#tools"), (r["name"], f"work/{slug}")])]}
-    return slug, page_shell(title, desc, f"work/{slug}", body, ld)
+    src = {"myna": "tool-myna", "review": "tool-review", "sloppy": "tool-sloppy", "sat": "satquery", "beam": "beamlock",
+           "bunk": "bunk-o-meter"}.get(key, "tool-more")
+    return slug, page_shell(title, desc, f"work/{slug}", body, ld, share_image(slug, f"assets/posters/{src}.webp"))
 
 
 def style_page(cfg, works, key, label, tier):
@@ -411,7 +490,7 @@ def style_page(cfg, works, key, label, tier):
          "hasPart": [video_ld(w, label) for w in films]},
         {"@type": "Person", "@id": PERSON, "name": "Aniket Shaw", "jobTitle": "Creative Engineer", "url": SITE},
         crumbs_ld([("Aniket Shaw", ""), ("Films", "#films"), (label, f"work/{slug}")])]}
-    return slug, page_shell(title, desc, f"work/{slug}", body, ld)
+    return slug, page_shell(title, desc, f"work/{slug}", body, ld, share_image(slug, poster(films[0])))
 
 
 def write_work_pages(cfg, works):
@@ -455,6 +534,10 @@ def main():
     (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (ROOT / "llms-full.txt").write_text(llms_full(cfg, works), encoding="utf-8", newline="\n")
     pages = write_work_pages(cfg, works)
+    vs, nvid = video_sitemap(works)
+    (ROOT / "sitemap-video.xml").write_text(vs, encoding="utf-8", newline="\n")
+    (ROOT / "404.html").write_text(not_found_page(cfg), encoding="utf-8", newline="\n")
+    print(f"wrote sitemap-video.xml ({nvid} films) and 404.html")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     sm = re.sub(r"\s*<lastmod>[^<]*</lastmod>", "", sm)
     sm = re.sub(r"\s*<url>\s*<loc>[^<]*/work/[^<]*</loc>.*?</url>", "", sm, flags=re.S)   # the work pages are re-listed below

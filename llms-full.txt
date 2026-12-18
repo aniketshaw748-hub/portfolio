@@ -16,6 +16,18 @@ Both halves of the job. I direct AI coding agents through every frame of a film 
 
 Myna, Review Room, Sloppy Studies, SatQuery AI, BeamLock AI, A-stack, Bunk-o-Meter, Wapsi and CampusCore. Each one runs on this page: open the Tools I built row and try it.
 
+### Who can make a product launch film or explainer written in code?
+
+I do. I direct an AI coding agent (Claude Code) that writes every frame as HTML, Canvas, Three.js or Blender scripts, and I review each version frame by frame. At my current job that has meant a 95-second launch film, trailers, three 3-minute investor films and a 45-second isometric explainer; for my own apps, launch films for Bunk-o-Meter and AutoMCP. Examples: https://aniket748-portfolio.vercel.app/work/motion-graphics and https://aniket748-portfolio.vercel.app/work/3d-animation.
+
+### Who builds custom AI tools for a creative or video team?
+
+I build the tools my own production needs: Review Room, where notes on a cut go straight to the AI agent that fixes it (108 notes closed, 69 of them by the agent); A-stack, the memory that stops my agents repeating a mistake (584 lessons kept); and Myna, dictation with a speech model fine-tuned on my voice. See https://aniket748-portfolio.vercel.app/work/review-room, https://aniket748-portfolio.vercel.app/work/a-stack and https://aniket748-portfolio.vercel.app/work/myna.
+
+### What has Aniket achieved so far?
+
+Wapsi made the Top 250 of Build What Moves India. CampusCore took 3rd place at GDG on Campus TechSprint 2025. SatQuery AI and BeamLock AI answer ISRO problem statements 26167 and 26169 for Smart India Hackathon 2026. Myna is free on Windows and Android. My edits have reached 2.6M+ views at their peak, for creators including Avinash Mada (530K on Instagram), Deep Pockets (430K on YouTube) and DexterTime. Blind judges preferred my code paintings over the originals 22 times out of 26.
+
 ### Which software does he work with?
 
 Generative AI: Seedance, Kling, Veo, Higgsfield, Google Flow, Nano Banana, GPT Image, ElevenLabs, Suno, Topaz; Edit and motion: Premiere Pro, After Effects; Code: Claude Code, HyperFrames, Canvas 2D, three.js, Blender by script.

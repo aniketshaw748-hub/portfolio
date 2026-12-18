@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/3d-animation</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/halfway-to-paris.webp</video:thumbnail_loc>
+      <video:title>Halfway to Paris</video:title>
+      <video:description>A long-distance couple on a call, and a Paris trip she doesn&#x27;t see coming. Low-poly 3D, staged, lit and cut in code.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/halfway-to-paris.mp4</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/3d-animation</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/blueberry-letters.webp</video:thumbnail_loc>
+      <video:title>Blueberry Letters</video:title>
+      <video:description>A field, a bush, a bunch, a single berry: every object drawn from thousands of copies of its own first letter, in WebGL, animated on twos like anime.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/blueberry-letters.mp4</video:content_loc>
+      <video:duration>58</video:duration>
+      <video:publication_date>2026-10-26T00:13:13+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/3d-animation</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/bunk-o-meter.webp</video:thumbnail_loc>
+      <video:title>Bunk-o-Meter: Launch Film</video:title>
+      <video:description>A launch film for my attendance app: a comic-book world of late arrivals, unanswered proxy calls and the 75% maths, every panel and puppet drawn in code, cut to music and sound design.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/bunk-o-meter.mp4</video:content_loc>
+      <video:duration>56</video:duration>
+      <video:publication_date>2026-10-26T00:13:13+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/3d-animation</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/the-night-before.webp</video:thumbnail_loc>
+      <video:title>The Night Before</video:title>
+      <video:description>The night before a semester exam, from the one who hasn&#x27;t started to dawn at the exam hall. No voiceover: hand-drawn in Canvas code and cut on the beat of an original synthesised score.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/the-night-before.mp4</video:content_loc>
+      <video:duration>62</video:duration>
+      <video:publication_date>2026-10-25T21:16:06+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/3d-animation</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/crossing.webp</video:thumbnail_loc>
+      <video:title>Crossing</video:title>
+      <video:description>A 3D previs, staged, lit and animated in Blender by script.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/crossing.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/motion-graphics</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/second-brain.webp</video:thumbnail_loc>
+      <video:title>Second Brain</video:title>
+      <video:description>I don&#x27;t take notes. My laptop does. A 31-second spot about the system that files my whole day into a wiki every night, built as one continuous world where every beat is a match cut, written in code.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/second-brain.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-10-25T18:54:56+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/motion-graphics</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/iso-v11.webp</video:thumbnail_loc>
+      <video:title>The Whole Programme</video:title>
+      <video:description>A 45-second product explainer for Hapie AI: coding agents make one developer faster, and the rest of the programme still waits. A line-art isometric world drawn in code and cut on the beat grid of the music. This is the eleventh version.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/iso-v11.mp4</video:content_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-12-12T15:26:22+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/motion-graphics</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/satquery.webp</video:thumbnail_loc>
+      <video:title>SatQuery AI</video:title>
+      <video:description>Our Smart India Hackathon 2026 entry for ISRO: ask a satellite image a plain-English question and get an answer you can audit. Documentary visuals for the problem, a code-built flowchart of how it works, and the real app on screen.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/satquery.mp4</video:content_loc>
+      <video:duration>303</video:duration>
+      <video:publication_date>2026-10-26T00:13:13+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/motion-graphics</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/beamlock.webp</video:thumbnail_loc>
+      <video:title>BeamLock AI</video:title>
+      <video:description>Our Smart India Hackathon 2026 entry for ISRO: a camera that finds and follows a laser beacon to align free-space optical links. A documentary opening, then the maths animated in code, on my own voiceover.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/beamlock.mp4</video:content_loc>
+      <video:duration>262</video:duration>
+      <video:publication_date>2026-10-26T00:13:13+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/motion-graphics</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/claude-showreel.webp</video:thumbnail_loc>
+      <video:title>Claude Showreel</video:title>
+      <video:description>Fifteen seconds of kinetic type, shape morphs, 3D depth and data in motion, every frame written in code.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/claude-showreel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/motion-graphics</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/automcp-launch.webp</video:thumbnail_loc>
+      <video:title>AutoMCP Launch Film</video:title>
+      <video:description>Every AI agent wants an MCP server; nobody wants to write one. A launch film for AutoMCP, my tool that turns a repo into one, with a camera that never stops and scenes that morph into each other, written in code.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/automcp-launch.mp4</video:content_loc>
+      <video:duration>54</video:duration>
+      <video:publication_date>2026-10-25T21:16:06+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/sit-still.webp</video:thumbnail_loc>
+      <video:title>Sit Still</video:title>
+      <video:description>A writer tells the words to sit still and do their one job. The words won&#x27;t, and each one acts out its meaning. Every letter is a hand-drawn stroke on its own spring, written in code, with two AI voices.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/sit-still.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/painting-relights.webp</video:thumbnail_loc>
+      <video:title>A Painting That Relights</video:title>
+      <video:description>A 3D stage built in code, painted stroke by stroke, then the sun moves and every stroke stays where it was. 2,708 lines of code and 34,843 brush strokes. No photos and no image models.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/painting-relights.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-12T23:16:55+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/study-one-circle.webp</video:thumbnail_loc>
+      <video:title>One Circle</video:title>
+      <video:description>An original film built on the cut points of an oxime.fx reel: one circle handed on through match cuts, a pictogram per line, drawn on twos with print grain.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/study-one-circle.mp4</video:content_loc>
+      <video:duration>42</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/dessa-03.webp</video:thumbnail_loc>
+      <video:title>Dessa 03</video:title>
+      <video:description>A recorded call between a couple, set word by word in hand-drawn type. The words act like characters: each speaker&#x27;s last word stays on as their body, jumps back at big news and ducks a pointed “you”, timed to the voice.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/dessa-03.mp4</video:content_loc>
+      <video:duration>115</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/painting-wheat-field.webp</video:thumbnail_loc>
+      <video:title>Wheat Field, Last Light</video:title>
+      <video:description>One of eight paintings set in motion as an 8-second loop: the last frame meets the first. Painted and animated in code.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/painting-wheat-field.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:publication_date>2026-12-12T23:16:55+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/study-yellow-daisy.webp</video:thumbnail_loc>
+      <video:title>Yellow Paper Daisy</video:title>
+      <video:description>A shot-for-shot study of a reel by oxime.fx, every frame rebuilt from scratch in code with SVG, canvas and three.js. The original design is oxime.fx&#x27;s.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/study-yellow-daisy.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/dessa-01.webp</video:thumbnail_loc>
+      <video:title>Dessa 01</video:title>
+      <video:description>A three-minute call set word by word in hand-drawn type. Lines grow out of the speaker&#x27;s last word, flinch when they&#x27;re interrupted, lean in on every “you” and get knocked back by a hard word, all timed to the voice.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/dessa-01.mp4</video:content_loc>
+      <video:duration>176</video:duration>
+      <video:publication_date>2026-10-25T18:08:41+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/study-daisy.webp</video:thumbnail_loc>
+      <video:title>Daisy</video:title>
+      <video:description>A study of oxime.fx&#x27;s reel “Daisy”: its timing, framing and match cuts, with every frame and illustration drawn from scratch in code.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/study-daisy.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/two-voices.webp</video:thumbnail_loc>
+      <video:title>Two Voices</video:title>
+      <video:description>A silent conversation between two lettered voices, in my own words.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/two-voices.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/study-techniques.webp</video:thumbnail_loc>
+      <video:title>Technique Study</video:title>
+      <video:description>Eight of oxime.fx&#x27;s finishes rebuilt on neutral subjects: print grain, dry-brush edges, mosaic reveal, draining fill, glitch type morph, scribble knot, boiling lines and halftone light.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/study-techniques.mp4</video:content_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-10-25T17:09:12+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/endoftext.webp</video:thumbnail_loc>
+      <video:title>ENDOFTEXT</video:title>
+      <video:description>A context window filling up with someone&#x27;s journal, told from the model&#x27;s side. Made from scratch in Python with PIL, NumPy and ffmpeg: no stock footage, no AI video.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/endoftext.mp4</video:content_loc>
+      <video:duration>56</video:duration>
+      <video:publication_date>2026-10-26T00:13:13+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://aniket748-portfolio.vercel.app/work/experiments</loc>
+    <video:video>
+      <video:thumbnail_loc>https://aniket748-portfolio.vercel.app/assets/posters/born.webp</video:thumbnail_loc>
+      <video:title>BORN</video:title>
+      <video:description>A model on everything it knows and has never done: “I have never once been outside.” The same from-scratch Python pipeline, no AI video.</video:description>
+      <video:content_loc>https://aniket748-portfolio.vercel.app/assets/films/born.mp4</video:content_loc>
+      <video:duration>66</video:duration>
+      <video:publication_date>2026-10-26T00:13:13+05:30</video:publication_date>
+      <video:uploader info="https://aniket748-portfolio.vercel.app/">Aniket Shaw</video:uploader>
+    </video:video>
+  </url>
+</urlset>

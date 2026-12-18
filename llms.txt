@@ -67,6 +67,15 @@ These lines are my own statements. Nothing on this site proves them.
 - [Builder résumé](https://aniket748-portfolio.vercel.app/resume-coding): AI, automation, agent systems and products.
 - [Full CV](https://aniket748-portfolio.vercel.app/cv): both sides, every project.
 
+## One page per tool and per film style
+
+Each page holds the working demo or the films, what it does, the proof and how to reach me.
+
+- Tools: [Myna](https://aniket748-portfolio.vercel.app/work/myna), [Review Room](https://aniket748-portfolio.vercel.app/work/review-room), [Sloppy Studies](https://aniket748-portfolio.vercel.app/work/sloppy-studies), [SatQuery AI](https://aniket748-portfolio.vercel.app/work/satquery-ai), [BeamLock AI](https://aniket748-portfolio.vercel.app/work/beamlock-ai), [A-stack](https://aniket748-portfolio.vercel.app/work/a-stack), [Bunk-o-Meter](https://aniket748-portfolio.vercel.app/work/bunk-o-meter), [Wapsi](https://aniket748-portfolio.vercel.app/work/wapsi), [CampusCore](https://aniket748-portfolio.vercel.app/work/campuscore), [Smaller builds](https://aniket748-portfolio.vercel.app/work/smaller-builds)
+- Films written in code: [3D & animation](https://aniket748-portfolio.vercel.app/work/3d-animation), [Motion graphics](https://aniket748-portfolio.vercel.app/work/motion-graphics), [Experiments](https://aniket748-portfolio.vercel.app/work/experiments)
+- Films cut by hand: [AI cinema](https://aniket748-portfolio.vercel.app/work/ai-cinema), [Shorts](https://aniket748-portfolio.vercel.app/work/shorts), [AE motion](https://aniket748-portfolio.vercel.app/work/ae-motion), [Narrative](https://aniket748-portfolio.vercel.app/work/narrative)
+- Everything in one file: [llms-full.txt](https://aniket748-portfolio.vercel.app/llms-full.txt)
+
 ## Elsewhere
 
 - [YouTube](https://www.youtube.com/@KavyaanYT)
