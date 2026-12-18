@@ -1,5 +1,10 @@
 # Portfolio: context
 
+## His goal (set 18 Dec 2026)
+Get hired as a creative engineer at a company that gives him all the latest AI models, like Kevin Ngo
+(creative engineer @fal, kevintngo.com), who got there by posting Claude-made films and games on X. The site serves
+that goal. Ask him before anything public says he is job hunting: he is still salaried at NexGen/Hapie.
+
 ## What it is, for whom
 Aniket Shaw's portfolio at https://aniket748-portfolio.vercel.app (GitHub `aniketshaw748-hub/portfolio`, auto-deploys
 from `main` on Vercel). For clients and employers who hire for AI video, motion and creative-tech work. Since
@@ -30,6 +35,8 @@ from `main` on Vercel). For clients and employers who hire for AI video, motion 
   ProfilePage, 38 VideoObjects, 9 SoftwareApplications, FAQPage), the About text, a visible "Every film, every tool"
   index and "Questions people ask". It writes `llms-full.txt` and sitemap dates. Run it after any config.js change.
 - `robots.txt` names the AI crawlers as welcome; résumé pages carry ProfilePage JSON-LD for the same Person.
+- `work/<slug>.html` (also from build_seo.py): one page per tool (demo, facts, links, hire) and per film style
+  (every film with its player). These are the pages a chatbot can cite for a specific question.
 - `tools/indexnow.py` pings Bing/IndexNow after a deploy (key file at the site root).
 - Not done (needs his Google sign-in): Google Search Console verification and sitemap submission.
 
