@@ -131,7 +131,7 @@ def jsonld(cfg, works):
          "publisher": {"@id": PERSON}},
         {"@type": "ProfilePage", "@id": SITE + "#page", "url": SITE, "name": "Aniket Shaw | Creative Engineer",
          "isPartOf": {"@id": SITE + "#website"}, "mainEntity": {"@id": PERSON}, "dateModified": TODAY,
-         "primaryImageOfPage": SITE + "assets/og-image.jpg", "inLanguage": "en"},
+         "primaryImageOfPage": SITE + "assets/og-image.jpg?v=20261218", "inLanguage": "en"},
         {"@type": "Person", "@id": PERSON, "name": "Aniket Shaw", "givenName": "Aniket", "familyName": "Shaw",
          "jobTitle": "Creative Engineer", "url": SITE, "email": "mailto:" + cfg["email"],
          "description": "Creative engineer in Kolkata, India: writes films in code (low-poly 3D, motion graphics, "
@@ -291,7 +291,7 @@ def room_footer(room_id):
     return [f for f in facts if f], [(h, clean(t.replace("↗", ""))) for h, t in links]
 
 
-def page_shell(title, desc, path, body, ld, image="assets/og-image.jpg"):
+def page_shell(title, desc, path, body, ld, image="assets/og-image.jpg?v=20261218"):
     url = SITE + path
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -343,7 +343,7 @@ def share_image(slug, source):
     out.parent.mkdir(parents=True, exist_ok=True)
     src = ROOT / source
     if not src.exists():
-        return "assets/og-image.jpg"
+        return "assets/og-image.jpg?v=20261218"
     im = Image.open(src).convert("RGB")
     scale = max(1200 / im.width, 630 / im.height)
     im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)

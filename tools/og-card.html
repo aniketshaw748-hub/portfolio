@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- The site's link-preview picture (assets/og-image.jpg), drawn with the site's own
+     paint and lettering. Render it with: python tools/build_og.py
+     Layout: the lettered headline fills the left; a fanned pile of real stills (films
+     written in code and tools) fills the right and bleeds off the edges. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+@font-face{ font-family:"Archivo"; src:url("../assets/fonts/Archivo-Variable.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; }
+*{ box-sizing:border-box; margin:0; }
+html,body{ width:1200px; height:630px; overflow:hidden; background:#0e1016; color:#f1e6d2; font-family:"Archivo",sans-serif; }
+.card{ position:relative; width:1200px; height:630px; overflow:hidden; isolation:isolate; }
+.sky{ position:absolute; inset:0; z-index:-2; }
+.head{ position:absolute; left:60px; top:70px; width:560px; z-index:5; }
+.label{ display:flex; align-items:center; gap:14px; color:#e9b872; font-size:19px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+.label::before{ content:""; width:44px; height:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M2 8 C12 4 26 10 38 6 S54 5 58 7 L57 10 C46 11 30 9 18 11 S5 11 2 10Z' fill='%23e8553a'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+.loose{ position:relative; display:block; width:560px; margin-top:22px; }
+.url{ position:absolute; left:60px; bottom:46px; z-index:5; color:#cfc6b8; font-size:19px; font-weight:620; letter-spacing:.02em; }
+/* The pile: real stills, tilted like the doors on the home page, overlapping off the edges. */
+.pile{ position:absolute; inset:0; z-index:1; }
+.still{ position:absolute; border-radius:3px; overflow:hidden; background:#171a22; box-shadow:0 26px 60px rgba(5,6,10,.65); }
+.still img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.vframe{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:3; }
+.vframe.hot{ display:none; }
+.s1{ left:640px; top:-40px; width:430px; height:262px; transform:rotate(4deg); }
+.s2{ left:930px; top:120px; width:330px; height:230px; transform:rotate(-5deg); }
+.s3{ left:648px; top:232px; width:380px; height:236px; transform:rotate(-3deg); }
+.s4{ left:860px; top:360px; width:420px; height:290px; transform:rotate(3.5deg); }
+.s5{ left:600px; top:474px; width:330px; height:210px; transform:rotate(2deg); }
+/* A shade on the left half keeps the headline clear of the sky's brightest strokes. */
+.shade{ position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(14,16,22,.55) 0%,rgba(14,16,22,.25) 45%,rgba(14,16,22,0) 60%); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="sky" id="sky"></div>
+  <div class="shade"></div>
+  <div class="pile">
+    <div class="still s1"><img src="../assets/posters/halfway-to-paris.webp" alt="" /></div>
+    <div class="still s2"><img src="../assets/posters/sit-still.webp" alt="" /></div>
+    <div class="still s3"><img src="../assets/posters/blueberry-letters.webp" alt="" /></div>
+    <div class="still s4"><img src="../assets/posters/tool-sloppy.webp" alt="" /></div>
+    <div class="still s5"><img src="../assets/posters/satquery.webp" alt="" /></div>
+  </div>
+  <div class="head">
+    <p class="label">Aniket Shaw</p>
+    <h1 class="loose" id="title"></h1>
+  </div>
+  <p class="url">aniket748-portfolio.vercel.app</p>
+</div>
+<script src="../assets/js/loose-type.js"></script>
+<script src="../assets/js/paint-skin.js"></script>
+<script>
+  // The same lettering and paint as the home page headline, frozen once it has landed.
+  LooseType.mount(document.getElementById("title"), [["CREATIVE ", "#F1E6D2"], ["ENGINEER.", "#E8553A"]], { max: 200, lines: 2 });
+  PaintSkin.dusk(document.getElementById("sky"), { seed: 3, light: [0.3, 0.16] });
+  document.querySelectorAll(".still").forEach(function (el, i) { PaintSkin.vframe(el, { seed: 5 + i * 17 }); });
+  window.ready = true;
+</script>
+</body>
+</html>
