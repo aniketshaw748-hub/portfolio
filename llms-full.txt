@@ -30,20 +30,22 @@ Email aniketshaw748@gmail.com or book a call on https://calendly.com/aniketshaw7
 
 ## Tools I built
 
-- **Myna**: Dictation for Windows and Android with a speech model fine-tuned on my voice. Free on Windows and Android; the Android keyboard is open source. https://getmyna.pages.dev
-- **Review Room**: A review app for video: timecoded notes and drawings that the AI agent which made the cut reads and fixes. 108 notes closed, 69 of them by the agent. Runs on the home page.
-- **Sloppy Studies**: Exam topics turned into short reels, every frame drawn in code. 87 reels, one exam question each. https://sloppy-studies.pages.dev
-- **SatQuery AI**: Ask plain-language questions about a satellite image; it answers on your device and shows how it worked it out. ISRO problem statement 26167, Smart India Hackathon 2026. https://satq.pages.dev
-- **BeamLock AI**: A tracker that keeps a camera locked on a moving laser beacon, and keeps predicting it when the beam is blocked. ISRO problem statement 26169, Smart India Hackathon 2026. Runs on the home page.
-- **A-stack**: The memory for my AI coding agents: a mistake corrected once becomes a rule every agent follows. 584 lessons kept, 184 commits in 25 days. Runs on the home page.
-- **Bunk-o-Meter**: An Android app that works out how many lectures you can miss and stay above 75% attendance. Android app, open source. https://bunkometer.pages.dev
-- **Wapsi**: Explains a first salary's tax form in plain words and works out what comes back. Top 250, Build What Moves India. Built with Abdul Basit Siddiqui. https://wapsi-amber.vercel.app
-- **CampusCore**: An assistant that answers from my college's own material, with an exam mode. 3rd place, GDG on Campus TechSprint 2025. https://campuscore.onrender.com
-- **Smaller builds**: MCQ Lens, Exam Quest, Groundtruth, MCPBuilder.ai and more small builds, with proof links. Runs on the home page.
+- **Myna**: Dictation for Windows and Android with a speech model fine-tuned on my voice. Free on Windows and Android; the Android keyboard is open source. https://getmyna.pages.dev Page: https://aniket748-portfolio.vercel.app/work/myna
+- **Review Room**: A review app for video: timecoded notes and drawings that the AI agent which made the cut reads and fixes. 108 notes closed, 69 of them by the agent. Page: https://aniket748-portfolio.vercel.app/work/review-room
+- **Sloppy Studies**: Exam topics turned into short reels, every frame drawn in code. 87 reels, one exam question each. https://sloppy-studies.pages.dev Page: https://aniket748-portfolio.vercel.app/work/sloppy-studies
+- **SatQuery AI**: Ask plain-language questions about a satellite image; it answers on your device and shows how it worked it out. ISRO problem statement 26167, Smart India Hackathon 2026. https://satq.pages.dev Page: https://aniket748-portfolio.vercel.app/work/satquery-ai
+- **BeamLock AI**: A tracker that keeps a camera locked on a moving laser beacon, and keeps predicting it when the beam is blocked. ISRO problem statement 26169, Smart India Hackathon 2026. Page: https://aniket748-portfolio.vercel.app/work/beamlock-ai
+- **A-stack**: The memory for my AI coding agents: a mistake corrected once becomes a rule every agent follows. 584 lessons kept, 184 commits in 25 days. Page: https://aniket748-portfolio.vercel.app/work/a-stack
+- **Bunk-o-Meter**: An Android app that works out how many lectures you can miss and stay above 75% attendance. Android app, open source. https://bunkometer.pages.dev Page: https://aniket748-portfolio.vercel.app/work/bunk-o-meter
+- **Wapsi**: Explains a first salary's tax form in plain words and works out what comes back. Top 250, Build What Moves India. Built with Abdul Basit Siddiqui. https://wapsi-amber.vercel.app Page: https://aniket748-portfolio.vercel.app/work/wapsi
+- **CampusCore**: An assistant that answers from my college's own material, with an exam mode. 3rd place, GDG on Campus TechSprint 2025. https://campuscore.onrender.com Page: https://aniket748-portfolio.vercel.app/work/campuscore
+- **Smaller builds**: MCQ Lens, Exam Quest, Groundtruth, MCPBuilder.ai and more small builds, with proof links. Page: https://aniket748-portfolio.vercel.app/work/smaller-builds
 
 ## Films written in code
 
 ### 3D & animation
+
+Page: https://aniket748-portfolio.vercel.app/work/3d-animation
 
 - **Halfway to Paris** (low-poly 3D / 2:00): A long-distance couple on a call, and a Paris trip she doesn't see coming. Low-poly 3D, staged, lit and cut in code. https://aniket748-portfolio.vercel.app/assets/films/halfway-to-paris.mp4
 - **Blueberry Letters** (WebGL letter art / 0:58): A field, a bush, a bunch, a single berry: every object drawn from thousands of copies of its own first letter, in WebGL, animated on twos like anime. https://aniket748-portfolio.vercel.app/assets/films/blueberry-letters.mp4
@@ -53,6 +55,8 @@ Email aniketshaw748@gmail.com or book a call on https://calendly.com/aniketshaw7
 
 ### Motion graphics
 
+Page: https://aniket748-portfolio.vercel.app/work/motion-graphics
+
 - **Second Brain** (motion design / voiceover / 0:31): I don't take notes. My laptop does. A 31-second spot about the system that files my whole day into a wiki every night, built as one continuous world where every beat is a match cut, written in code. https://aniket748-portfolio.vercel.app/assets/films/second-brain.mp4
 - **The Whole Programme** (isometric explainer / voiceover / 0:45): A 45-second product explainer for Hapie AI: coding agents make one developer faster, and the rest of the programme still waits. A line-art isometric world drawn in code and cut on the beat grid of the music. This is the eleventh version. https://aniket748-portfolio.vercel.app/assets/films/iso-v11.mp4
 - **SatQuery AI** (SIH 2026 / product demo / 5:03): Our Smart India Hackathon 2026 entry for ISRO: ask a satellite image a plain-English question and get an answer you can audit. Documentary visuals for the problem, a code-built flowchart of how it works, and the real app on screen. https://aniket748-portfolio.vercel.app/assets/films/satquery.mp4
@@ -61,6 +65,8 @@ Email aniketshaw748@gmail.com or book a call on https://calendly.com/aniketshaw7
 - **AutoMCP Launch Film** (launch film / voiceover / 0:54): Every AI agent wants an MCP server; nobody wants to write one. A launch film for AutoMCP, my tool that turns a repo into one, with a camera that never stops and scenes that morph into each other, written in code. https://aniket748-portfolio.vercel.app/assets/films/automcp-launch.mp4
 
 ### Experiments
+
+Page: https://aniket748-portfolio.vercel.app/work/experiments
 
 - **Sit Still** (kinetic type / two voices / 0:40): A writer tells the words to sit still and do their one job. The words won't, and each one acts out its meaning. Every letter is a hand-drawn stroke on its own spring, written in code, with two AI voices. In the style of Rossigan. https://aniket748-portfolio.vercel.app/assets/films/sit-still.mp4
 - **A Painting That Relights** (code painting / silent / 0:16): A 3D stage built in code, painted stroke by stroke, then the sun moves and every stroke stays where it was. 2,708 lines of code and 34,843 brush strokes. No photos and no image models. https://aniket748-portfolio.vercel.app/assets/films/painting-relights.mp4
@@ -79,6 +85,8 @@ Email aniketshaw748@gmail.com or book a call on https://calendly.com/aniketshaw7
 
 ### AI cinema
 
+Page: https://aniket748-portfolio.vercel.app/work/ai-cinema
+
 - **Cinematic musical montage** (hero film / musical love story / 02:22): A cinematic musical love story shaped as a complete film, from visual direction through edit and final finish. https://www.youtube.com/watch?v=3yY6CAn7Qeo
 - **Cinematic AI Music Video** (reel_001 / text-to-video): script + shot list → text-to-video generations, style-matched shot by shot → assembled, graded and sound-designed in Premiere Pro. Every frame generated; every cut human. https://youtu.be/xtJId7RjkWM
 - **Cinematic Motion Launch Trailer** (reel_002 / text-to-video): script + shot list → text-to-video generations, style-matched shot by shot → assembled, graded and sound-designed in Premiere Pro. Every frame generated; every cut human. https://youtu.be/KSdsuyZ9HKw
@@ -88,17 +96,23 @@ Email aniketshaw748@gmail.com or book a call on https://calendly.com/aniketshaw7
 
 ### Shorts
 
+Page: https://aniket748-portfolio.vercel.app/work/shorts
+
 - **News Short: Cybersecurity Selloff** (client / caption anim): Finance/tech news short about a cybersecurity selloff https://youtube.com/shorts/F94LDrT17s0
 - **News Short: Markets** (client / fast-cut): Fast-paced markets news short https://youtube.com/shorts/QngjoQqr5tA?feature=share
 - **News Short: Tech** (client / internet-native): Tech news short with bold caption animation https://youtube.com/shorts/GC6ULTAc5aE
 
 ### AE motion
 
+Page: https://aniket748-portfolio.vercel.app/work/ae-motion
+
 - **Motion Graphics: 01** (mograph / kinetic): Motion-graphics short, design 01 https://youtube.com/shorts/5EVEY_-eApM?feature=share
 - **Motion Graphics: 02** (mograph / type): Motion-graphics short, design 02 https://youtube.com/shorts/bp7SR831TSo
 - **Motion Graphics: 03** (mograph / loop): Motion-graphics short, design 03 https://youtube.com/shorts/VL11ahtvk3c
 
 ### Narrative
+
+Page: https://aniket748-portfolio.vercel.app/work/narrative
 
 - **Long-form: Motion + AI B-roll** (long-form / mograph): Long-form edit combining motion graphics and AI-generated b-roll https://youtu.be/39PXSraWRzg
 - **Short-form: Real B-roll, Text Anim & Color Grade** (edit / grade): Short-form edit with real b-roll, text animation and color grading https://youtu.be/CE181I6TKbk

@@ -174,7 +174,7 @@ def index_html(cfg, works):
             items = []
             for w in films:
                 idx = works.index(w)
-                href = w.get("video") or "#films"
+                href = f"/work/{STYLE_SLUGS[key]}"          # the film's style page (script opens the reel instead)
                 items.append(f'<li><a href="{esc(href)}" data-work="{idx}"><b>{esc(w["title"])}</b>'
                              f'<span class="meta">{esc(w.get("foot", ""))}</span></a></li>')
             out.append(f'<li class="index-style"><h4>{esc(label)}</h4><ul>' + "".join(items) + "</ul></li>")
@@ -184,7 +184,7 @@ def index_html(cfg, works):
     for key, r in cfg["rooms"].items():
         link = (f' <a class="out" href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["url"].split("//")[1].rstrip("/"))} ↗</a>'
                 if r.get("url") else "")
-        tools.append(f'<li><a href="#tools" data-room="{key}"><b>{esc(r["name"])}</b></a>'
+        tools.append(f'<li><a href="/work/{TOOL_SLUGS[key]}" data-room="{key}"><b>{esc(r["name"])}</b></a>'
                      f'<p>{esc(r["what"])}</p>'
                      + (f'<span class="meta">{esc(r["proof"])}</span>' if r.get("proof") else "") + link + "</li>")
     return ('<div class="index-grid">'
@@ -220,7 +220,7 @@ def llms_full(cfg, works):
     lines += ["## Tools I built", ""]
     for key, r in cfg["rooms"].items():
         lines.append(f"- **{r['name']}**: {clean(r['what'])}" + (f" {clean(r['proof'])}" if r.get("proof") else "")
-                     + (f" {r['url']}" if r.get("url") else " Runs on the home page."))
+                     + (f" {r['url']}" if r.get("url") else "") + f" Page: {SITE}work/{TOOL_SLUGS[key]}")
     lines.append("")
     for tier_name, tier in [("Films written in code", "code"), ("Films cut by hand", "hand")]:
         lines += [f"## {tier_name}", ""]
@@ -230,7 +230,7 @@ def llms_full(cfg, works):
             films = [w for w in works if w["category"] == key]
             if not films:
                 continue
-            lines += [f"### {label}", ""]
+            lines += [f"### {label}", "", f"Page: {SITE}work/{STYLE_SLUGS[key]}", ""]
             for w in films:
                 url = w.get("video", "")
                 url = url if url.startswith("http") else absolute(url) if url else ""
@@ -240,6 +240,197 @@ def llms_full(cfg, works):
     lines += ["## Links", "", f"- Home: {SITE}", f"- Film résumé: {SITE}resume", f"- Builder résumé: {SITE}resume-coding",
               f"- Full CV: {SITE}cv", f"- Short version: {SITE}llms.txt", ""]
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Work pages: one page per tool and per film style, at /work/<slug>. Each is the
+# specific answer a search or AI engine can cite ("who built a speech model that
+# gets Indian names right?" -> /work/myna), with the demo or the films on it.
+# ---------------------------------------------------------------------------
+TOOL_SLUGS = {"myna": "myna", "review": "review-room", "sloppy": "sloppy-studies", "sat": "satquery-ai", "beam": "beamlock-ai",
+              "astack": "a-stack", "bunk": "bunk-o-meter", "wapsi": "wapsi", "campus": "campuscore", "more": "smaller-builds"}
+STYLE_SLUGS = {"animation": "3d-animation", "graphics": "motion-graphics", "experiments": "experiments", "ai": "ai-cinema",
+               "shorts": "shorts", "motion": "ae-motion", "narrative": "narrative"}
+
+
+def room_footer(room_id):
+    """The facts and links under a room in rooms.html: the same proof the demo shows."""
+    src = (ROOT / "rooms.html").read_text(encoding="utf-8")
+    m = re.search(r'<section class="room[^"]*" id="%s">(.*?)</section>' % room_id, src, re.S)
+    if not m:
+        return [], []
+    foot = re.search(r'<footer class="foot">(.*?)</footer>', m.group(1), re.S)
+    if not foot:
+        return [], []
+    body = foot.group(1)
+    links = re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', body)
+    facts = [clean(html.unescape(re.sub(r"<[^>]+>", "", s))) for s in
+             re.findall(r"<span(?: class=\"name\")?>(.*?)</span>", re.sub(r'<span class="links">.*?</span>', "", body, flags=re.S), re.S)]
+    return [f for f in facts if f], [(h, clean(t.replace("↗", ""))) for h, t in links]
+
+
+def page_shell(title, desc, path, body, ld):
+    url = SITE + path
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0e1016" />
+<meta name="author" content="Aniket Shaw" />
+<link rel="canonical" href="{url}" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(desc)}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{url}" />
+<meta property="og:site_name" content="Aniket Shaw" />
+<meta property="og:image" content="{SITE}assets/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/work.css?v={TODAY}" />
+<script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
+</head>
+<body>
+<!-- Written by tools/build_seo.py from config.js and rooms.html. Edit those, then run it again. -->
+<header class="nav">
+  <a class="wordmark" href="/">ANIKET <span>// creative engineer</span></a>
+  <nav aria-label="Primary"><a class="hide-s" href="/#films">Films</a><a class="hide-s" href="/#tools">Tools</a><a href="/cv">Résumé</a><a class="cta" href="/#contact">Say hi</a></nav>
+</header>
+<main>
+{body}
+</main>
+<footer class="foot"><span>© {TODAY[:4]} Aniket Shaw, creative engineer, Kolkata</span><span><a href="/">Home</a> / <a href="/resume">Film résumé</a> / <a href="/resume-coding">Builder résumé</a> / <a href="/cv">Full CV</a></span></footer>
+</body>
+</html>
+"""
+
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(items)]}
+
+
+def hire_block(cfg, line):
+    return (f'<section class="hire"><p>{esc(line)}</p><div class="btns">'
+            f'<a class="btn btn-red" href="mailto:{esc(cfg["email"])}">Email me</a>'
+            f'<a class="btn" href="{esc(cfg["calendly"])}" target="_blank" rel="noopener">Book a call</a>'
+            f'<a class="btn" href="/">See everything</a></div></section>')
+
+
+def film_media(w):
+    yt = youtube_id(w.get("video"))
+    shape = {"portrait": " portrait", "square": " square"}.get(w.get("orientation"), "")
+    if yt:  # a picture that links out: no YouTube player weighing the page down
+        return (f'<div class="film{shape}"><a href="https://www.youtube.com/watch?v={yt}" target="_blank" rel="noopener" '
+                f'aria-label="Watch {esc(w["title"])} on YouTube"><img src="/{esc(poster(w))}" alt="{esc(w.get("alt") or w["title"])}" '
+                f'loading="lazy" decoding="async" /></a></div>')
+    if w.get("video"):
+        return (f'<div class="film{shape}"><video controls preload="none" playsinline poster="/{esc(poster(w))}" '
+                f'aria-label="{esc(w["title"])}"><source src="/{esc(w["video"])}" type="video/mp4" /></video></div>')
+    return f'<div class="film{shape}"><img src="/{esc(poster(w))}" alt="{esc(w.get("alt") or w["title"])}" loading="lazy" /></div>'
+
+
+def video_ld(w, label):
+    v = {"@type": "VideoObject", "name": clean(w["title"]), "description": describe(w), "genre": label,
+         "thumbnailUrl": absolute(poster(w)), "uploadDate": first_published(poster(w)), "creator": {"@id": PERSON}}
+    if duration(w.get("foot")):
+        v["duration"] = duration(w["foot"])
+    yt = youtube_id(w.get("video"))
+    if yt:
+        v["embedUrl"], v["url"] = f"https://www.youtube.com/embed/{yt}", f"https://www.youtube.com/watch?v={yt}"
+    elif w.get("video"):
+        v["contentUrl"] = absolute(w["video"])
+    return v
+
+
+def tool_page(cfg, key, r):
+    slug = TOOL_SLUGS[key]
+    facts, links = room_footer(key)
+    others = [(TOOL_SLUGS[k], o) for k, o in cfg["rooms"].items() if k != key]
+    title = f"{r['name']}: {r['what'].rstrip('.')} | Aniket Shaw" if len(r["what"]) < 70 else f"{r['name']} by Aniket Shaw, creative engineer"
+    desc = clean(f"{r['problem']} {r['name']}: {r['what']} {r.get('proof', '')} Built by Aniket Shaw, creative engineer in Kolkata.")
+    rows = [("What it does", esc(r["what"]))]     # the problem is the lede, and the demo's own heading
+    if r.get("proof"):
+        rows.append(("Proof", esc(r["proof"])))
+    if facts:
+        rows.append(("On the demo above", " ".join(esc(f) + "." if not f.endswith(".") else esc(f) for f in facts)))
+    if r.get("os"):
+        rows.append(("Runs on", esc(r["os"])))
+    link_html = [f'<a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["url"].split("//")[1].rstrip("/"))}</a>'] if r.get("url") else []
+    link_html += [f'<a href="{esc(h if h.startswith("http") else "/" + h)}" target="_blank" rel="noopener">{esc(t)}</a>'
+                  for h, t in links if h.rstrip("/") != (r.get("url") or "").rstrip("/")]
+    if link_html:
+        rows.append(("Links", " / ".join(link_html)))
+    rows.append(("Made by", 'Aniket Shaw, creative engineer, Kolkata. <a href="/">See the films and every other tool</a>.'))
+    body = (f'<p class="crumbs"><a href="/">Aniket Shaw</a><span>/</span><a href="/#tools">Tools I built</a><span>/</span><span>{esc(r["name"])}</span></p>'
+            f'<p class="label">Tool I built</p><h1>{esc(r["name"])}</h1>'
+            f'<p class="lede">{esc((r.get("problem") or "") + " " + r["what"])}</p>'
+            f'<div class="demo"><iframe src="/rooms?room={key}" title="{esc(r["name"])}, working" loading="lazy"></iframe></div>'
+            '<dl class="facts">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "</dl>"
+            '<section class="more"><h2>Other tools I built</h2><ul>'
+            + "".join(f'<li><a href="/work/{s}">{esc(o["name"])}<span>{esc(o.get("proof") or o["what"])[:70]}</span></a></li>' for s, o in others)
+            + "</ul></section>" + hire_block(cfg, "Need a tool like this built for your team?"))
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": SITE + f"work/{slug}", "url": SITE + f"work/{slug}", "name": title, "description": desc,
+         "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#tool-" + key}, "author": {"@id": PERSON}},
+        {"@type": "SoftwareApplication", "@id": SITE + "#tool-" + key, "name": r["name"], "description": clean(r["what"] + " " + r.get("proof", "")),
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": r.get("os") or "Web browser",
+         "url": r.get("url") or SITE + f"work/{slug}", "author": {"@id": PERSON}},
+        {"@type": "Person", "@id": PERSON, "name": "Aniket Shaw", "jobTitle": "Creative Engineer", "url": SITE},
+        crumbs_ld([("Aniket Shaw", ""), ("Tools I built", "#tools"), (r["name"], f"work/{slug}")])]}
+    return slug, page_shell(title, desc, f"work/{slug}", body, ld)
+
+
+def style_page(cfg, works, key, label, tier):
+    slug = STYLE_SLUGS[key]
+    films = [w for w in works if w["category"] == key]
+    line = clean((cfg.get("poisons") or {}).get(key, ""))
+    kind = "written in code" if tier == "code" else "cut by hand"
+    title = f"{label} films {kind} | Aniket Shaw, creative engineer"
+    desc = clean(f"{line} {len(films)} films by Aniket Shaw, creative engineer in Kolkata: " + ", ".join(clean(w['title']) for w in films[:6]) + ".")
+    items = "".join(
+        f'<article>{film_media(w)}<h2>{esc(w["title"])}</h2><p class="meta">{esc(w.get("foot", ""))}</p>'
+        f'<p>{esc(describe(w))}{(" In the style of " + esc(w["credit"]) + ".") if w.get("credit") else ""}</p></article>'
+        for w in films)
+    others = [(STYLE_SLUGS[k], l, t) for k, l, t in STYLES if k != key and any(w["category"] == k for w in works)]
+    body = (f'<p class="crumbs"><a href="/">Aniket Shaw</a><span>/</span><a href="/#films">Films</a><span>/</span><span>{esc(label)}</span></p>'
+            f'<p class="label">Films {kind}</p><h1>{esc(label)}</h1><p class="lede">{esc(line)}</p>'
+            f'<div class="films-list">{items}</div>'
+            '<section class="more"><h2>More films</h2><ul>'
+            + "".join(f'<li><a href="/work/{s}">{esc(l)}<span>{"written in code" if t == "code" else "cut by hand"}</span></a></li>' for s, l, t in others)
+            + "</ul></section>" + hire_block(cfg, "Want a film like these for your launch?"))
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": SITE + f"work/{slug}", "url": SITE + f"work/{slug}", "name": title, "description": desc,
+         "isPartOf": {"@id": SITE + "#website"}, "author": {"@id": PERSON},
+         "hasPart": [video_ld(w, label) for w in films]},
+        {"@type": "Person", "@id": PERSON, "name": "Aniket Shaw", "jobTitle": "Creative Engineer", "url": SITE},
+        crumbs_ld([("Aniket Shaw", ""), ("Films", "#films"), (label, f"work/{slug}")])]}
+    return slug, page_shell(title, desc, f"work/{slug}", body, ld)
+
+
+def write_work_pages(cfg, works):
+    out = ROOT / "work"
+    out.mkdir(exist_ok=True)
+    made = []
+    for key, r in cfg["rooms"].items():
+        slug, page = tool_page(cfg, key, r)
+        (out / f"{slug}.html").write_text(page, encoding="utf-8", newline="\n")
+        made.append(slug)
+    for key, label, tier in STYLES:
+        if any(w["category"] == key for w in works):
+            slug, page = style_page(cfg, works, key, label, tier)
+            (out / f"{slug}.html").write_text(page, encoding="utf-8", newline="\n")
+            made.append(slug)
+    for stale in out.glob("*.html"):       # a tool or style that left config.js loses its page
+        if stale.stem not in made:
+            stale.unlink()
+    return made
 
 
 def put(text, name, block):
@@ -263,14 +454,19 @@ def main():
     page = put(page, "faq", faq_html(cfg))
     (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (ROOT / "llms-full.txt").write_text(llms_full(cfg, works), encoding="utf-8", newline="\n")
+    pages = write_work_pages(cfg, works)
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     sm = re.sub(r"\s*<lastmod>[^<]*</lastmod>", "", sm)
+    sm = re.sub(r"\s*<url>\s*<loc>[^<]*/work/[^<]*</loc>.*?</url>", "", sm, flags=re.S)   # the work pages are re-listed below
+    sm = sm.replace("</urlset>", "".join(
+        f"  <url>\n    <loc>{SITE}work/{p}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
+        for p in pages) + "</urlset>")
     sm = sm.replace("</loc>", f"</loc>\n    <lastmod>{TODAY}</lastmod>")
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8", newline="\n")
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", page, flags=re.S)
     words = len(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
     print(f"index.html: {len(works)} films, {len(cfg['rooms'])} tools, {len(faq(cfg))} answers; {words} words readable without JavaScript")
-    print("wrote llms-full.txt, sitemap.xml lastmod", TODAY)
+    print(f"wrote llms-full.txt, {len(pages)} work pages, sitemap.xml lastmod", TODAY)
 
 
 if __name__ == "__main__":
