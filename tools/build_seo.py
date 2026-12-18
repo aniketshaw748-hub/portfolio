@@ -254,6 +254,10 @@ def main():
     works = cfg["works"]
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     page = put(page, "jsonld", jsonld(cfg, works))
+    # The first screen's big pictures (the open films row) are drawn by script; preload them so they paint early.
+    leads = [next(w for w in works if w["category"] == key) for key, _, tier in STYLES
+             if tier == "code" and any(w["category"] == key for w in works)]
+    page = put(page, "preload", "\n".join(f'<link rel="preload" as="image" href="{esc(poster(w))}" fetchpriority="high" />' for w in leads))
     page = put(page, "bio", bio_html(cfg))
     page = put(page, "index", index_html(cfg, works))
     page = put(page, "faq", faq_html(cfg))
