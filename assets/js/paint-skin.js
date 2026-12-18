@@ -208,5 +208,39 @@
     return P.cv;
   }
 
-  window.PaintSkin = { stroke: stroke, dusk: dusk, meadow: meadow, page: page, frame1: frame1 };
+  /* The door frame as vector strokes, for doors that change size (the home page's rows).
+     Drawn in a 0-100 box that stretches with the door; non-scaling-stroke keeps every
+     line the same width in pixels, so the frame is sharp mid-resize and after.
+     Three layers, as frame1 draws them: a cream "rest" frame, and for hover an amber
+     frame with a dry vermilion stroke offset beneath it (both class "hot"). */
+  function vframe(el, opt) {
+    opt = opt || {};
+    var seed = opt.seed || 5;
+    function edges(R, width, alpha) {
+      var o = 0.6, out = "";
+      [[-1.5, o, 101.5, o], [100 - o, -1.5, 100 - o, 101.5], [101.5, 100 - o, -1.5, 100 - o], [o, 101.5, o, -1.5]].forEach(function (e) {
+        for (var pass = 0; pass < 2; pass++) {            // a loaded stroke, then a thinner dry one over it
+          var d = "M" + e[0].toFixed(2) + " " + e[1].toFixed(2);
+          for (var k = 1; k <= 6; k++) {
+            var t = k / 6, wob = (R() - 0.5) * 0.35;
+            d += " L" + (e[0] + (e[2] - e[0]) * t + (e[1] === e[3] ? 0 : wob)).toFixed(2) + " " +
+                        (e[1] + (e[3] - e[1]) * t + (e[0] === e[2] ? 0 : wob)).toFixed(2);
+          }
+          out += '<path vector-effect="non-scaling-stroke" d="' + d + '" stroke-width="' + (pass ? width * 0.55 : width).toFixed(2) +
+                 '" opacity="' + (pass ? alpha * 0.55 : alpha).toFixed(2) + '"/>';
+        }
+      });
+      return out;
+    }
+    function layer(s, colour, width, alpha, cls) {
+      return '<svg class="paint-frame vframe ' + cls + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+        '<g fill="none" stroke="' + rgb(colour, 1) + '" stroke-linecap="round" stroke-linejoin="round">' + edges(rng(s), width, alpha) + '</g></svg>';
+    }
+    el.insertAdjacentHTML("beforeend",
+      layer(seed, V4.ink, 2.6, 0.85, "rest") +
+      layer(seed + 4, V4.amber, 3.6, 0.95, "hot") +
+      layer(seed + 8, V4.vermilion, 2.4, 0.7, "hot under"));
+  }
+
+  window.PaintSkin = { stroke: stroke, dusk: dusk, meadow: meadow, page: page, frame1: frame1, vframe: vframe };
 })();

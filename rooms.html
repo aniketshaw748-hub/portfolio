@@ -3,16 +3,44 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Aniket Shaw | Labs: things I built for problems I actually had</title>
+<title>Aniket Shaw | Tools I built</title>
 <meta name="description" content="Nine things Aniket Shaw built for problems he actually had, each one running on the page: Myna, Bunk-o-Meter, Wapsi, SatQuery AI, BeamLock AI, Review Room, A-stack, Sloppy Studies and CampusCore." />
+<meta name="robots" content="noindex" />
 <meta name="color-scheme" content="light" />
-<link rel="canonical" href="https://aniket748-portfolio.vercel.app/labs" />
+<link rel="canonical" href="https://aniket748-portfolio.vercel.app/#tools" />
+<script>
+/* This page is not visited on its own any more: the home page opens one room of it
+   at a time in a frame (rooms?room=myna). With a known room it shows only that
+   room; with none it sends the visitor to the tools on the home page. */
+(function () {
+  var ROOM_IDS = ["myna", "bunk", "wapsi", "sat", "beam", "review", "astack", "sloppy", "campus", "more"];
+  var room = new URLSearchParams(location.search).get("room");
+  if (room === "all") return;                 // every room on one page: tools/rooms_check.py uses this
+  if (ROOM_IDS.indexOf(room) < 0) { location.replace("/#tools"); return; }
+  var html = document.documentElement;
+  html.classList.add("embed");
+  html.dataset.room = room;
+  var css = document.createElement("style");
+  css.textContent = ".room:not(#" + room + "),.rail{display:none!important}" +
+    ".embed .room{min-height:100vh}" +
+    ".embed #contact,.embed .contact{display:none!important}";
+  document.head.appendChild(css);
+  // Links leave the frame in a new tab, never inside the frame.
+  var base = document.createElement("base");
+  base.target = "_blank";
+  document.head.appendChild(base);
+  // Escape inside the room closes it on the home page.
+  addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && parent !== window) parent.postMessage("room:close", location.origin);
+  });
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<meta property="og:title" content="Aniket Shaw | Labs" />
+<meta property="og:title" content="Aniket Shaw | Tools I built" />
 <meta property="og:description" content="I build for problems I actually have. Nine of them, each one running on the page." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://aniket748-portfolio.vercel.app/labs" />
+<meta property="og:url" content="https://aniket748-portfolio.vercel.app/#tools" />
 <meta property="og:image" content="https://aniket748-portfolio.vercel.app/assets/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="assets/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -346,7 +374,7 @@ h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(40px, 6.3vw, 92px); 
 
 <!-- ================= INDEX ================= -->
 <section class="room r-index" id="index">
-  <header class="bar"><b>Aniket Shaw</b><nav><a href="films">Films</a><a href="resume-coding">Résumé</a><a href="#contact">Contact</a></nav></header>
+  <header class="bar"><b>Aniket Shaw</b><nav><a href="/">Home</a><a href="resume-coding">Résumé</a><a href="#contact">Contact</a></nav></header>
   <h1>I build for problems <span class="nb">I actually have.</span></h1>
   <div class="rows">
     <a class="row live" href="#myna" style="--c:#FF987C;--t:#29231F"><span class="q">Voice typing kept getting my names wrong.</span><span class="p">Myna<em>speech model fine-tuned on my voice</em></span></a>

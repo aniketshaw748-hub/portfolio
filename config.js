@@ -23,13 +23,32 @@ window.PORTFOLIO_CONFIG = {
   /* ── ABOUT / BIO ──────────────────────────────────────────────────────────
      Each line is one paragraph in the About section.                         */
   bio: [
-    "I'm Aniket, an AI filmmaker who builds films in code. I direct AI coding agents through every frame: hand-lettered type on springs, low-poly 3D and motion design, rendered straight from code.",
-    "I still cut by hand too: music films, short-form edits and narrative work for creators and brands. That work starts with performance, pacing and rhythm.",
-    "I also build small tools and automations for my own production workflow."
+    "I'm Aniket, a creative engineer: I write films in code and build the tools I make them with. I direct AI coding agents through every frame: hand-lettered type on springs, low-poly 3D and motion design, rendered straight from code.",
+    "The tools come from problems I actually had: a dictation app that gets my names right, a review room where notes on a cut go straight to the agent fixing it, exam topics turned into reels. Each one works on this page.",
+    "I still cut by hand too: music films, short-form edits and narrative work for creators and brands. That work starts with performance, pacing and rhythm."
   ],
   bioMeta: "Based in Kolkata, IST / working in English and Hindi",
   experience: "3+ yrs editing · 2.6M+ peak views",  // credibility line + the About stats
-  tagline: "Pick your poison.",                     // the hand-lettered greeting; its last word is red
+  tagline: "Creative engineer.",                    // the hand-lettered headline; its last word is red
+  taglineLabel: "Aniket Shaw / I write films in code and build the tools I make them with",
+
+  /* ── TOOLS I BUILT ────────────────────────────────────────────────────────
+     The middle row of doors on the home page. Each door opens a working room
+     from rooms.html: `room` is that room's id (see `rooms` below).
+        poster : image in assets/posters/ without .webp (or a full path)
+        count  : the small badge, top right                                    */
+  builds: [
+    { room: "myna",   name: "Myna",           poster: "tool-myna",   count: "Win + Android", line: "Dictation that gets my names right. Talk, and it types." },
+    { room: "review", name: "Review Room",    poster: "tool-review", count: "108 notes",     line: "Notes on a cut go straight to the agent fixing it." },
+    { room: "sloppy", name: "Sloppy Studies", poster: "tool-sloppy", count: "87 reels",      line: "Exam topics turned into reels drawn in code." },
+    { room: "sat",    name: "More tools",     poster: "tool-more",   count: "+6",            line: "SatQuery, BeamLock, A-stack, Bunk-o-Meter, Wapsi, CampusCore and smaller builds." }
+  ],
+  /* Every room, in the order of the tabs across the top of an open tool.
+     The id must match a <section id> in rooms.html.                          */
+  rooms: {
+    myna: "Myna", review: "Review Room", sloppy: "Sloppy Studies", sat: "SatQuery AI", beam: "BeamLock AI",
+    astack: "A-stack", bunk: "Bunk-o-Meter", wapsi: "Wapsi", campus: "CampusCore", more: "Smaller builds"
+  },
 
   /* ── PICK YOUR POISON ─────────────────────────────────────────────────────
      The opening offers one door per style (the "category" of each film below):

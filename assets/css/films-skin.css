@@ -31,7 +31,8 @@ body::before{
 html.lite body::before{ display:none; }
 
 /* Labels: amber, with a small vermilion brush dash. */
-.label,.tier b,.reel-name,.slide-count,.craft dt{ color:var(--amber); letter-spacing:.18em; }
+.label,.row.open .tier b,.reel-name,.slide-count,.craft dt{ color:var(--amber); letter-spacing:.18em; }
+.tier b{ letter-spacing:.18em; }
 .label::before{
   width:28px; height:7px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M2 8 C12 4 26 10 38 6 S54 5 58 7 L57 10 C46 11 30 9 18 11 S5 11 2 10Z' fill='%23e8553a'/%3E%3C/svg%3E") center/100% 100% no-repeat;
@@ -40,7 +41,7 @@ html.lite body::before{ display:none; }
 /* Display type: Instrument Serif, calm against the brushwork. */
 .poison-name,.slide-title,.stat dt,.bio-lead,.contact-line,.email{ font-family:var(--display); font-weight:400; font-stretch:100%; letter-spacing:-.01em; }
 .poison-name{ font-size:clamp(30px,3vw,54px); line-height:.95; }
-.hand .poison-name{ font-size:clamp(21px,1.8vw,30px); }
+.row.slim .poison-name{ font-size:clamp(21px,1.8vw,30px); }
 .slide-title{ font-size:clamp(40px,4.4vw,74px); line-height:.98; }
 .stat dt{ font-size:clamp(52px,6vw,88px); }
 .bio-lead{ font-size:clamp(28px,3vw,44px); line-height:1.12; }
@@ -52,11 +53,16 @@ html.lite body::before{ display:none; }
 
 /* Panels: true-colour posters, a neutral scrim only where the titles sit, one loaded cream frame. */
 .poison{ border:0; border-radius:2px; background:var(--surface); box-shadow:0 24px 50px rgba(5,6,10,.55); }
-.poison::after{ background:linear-gradient(0deg,rgba(14,16,22,.78) 0%,rgba(14,16,22,.6) 22%,rgba(14,16,22,0) 45%); }
-.hand .poison::after{ background:linear-gradient(90deg,rgba(14,16,22,.82) 15%,rgba(14,16,22,.2)); }
+/* Deep enough at the foot that a poster's own big type never fights the door's name. */
+.poison::after{ background:linear-gradient(0deg,rgba(14,16,22,.94) 0%,rgba(14,16,22,.82) 30%,rgba(14,16,22,.3) 58%,rgba(14,16,22,0) 78%); }
+.row.slim .poison::after{ background:linear-gradient(90deg,rgba(14,16,22,.9) 25%,rgba(14,16,22,.5)); }
 .poison-num,.poison-count{ background:rgba(14,16,22,.72); }
 .poison-num{ color:var(--amber); }
 .poison-go{ color:var(--amber); }
+/* Vector door frames (PaintSkin.vframe): same width in pixels at any door size. */
+.vframe{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:3; }
+.vframe.under{ transform:translate(3px,4px); }
+.row.slim .vframe.rest{ opacity:.6; }
 .paint-frame{ transition:opacity .3s ease; }
 .paint-frame.hot{ opacity:0; }
 @media(hover:hover) and (pointer:fine){

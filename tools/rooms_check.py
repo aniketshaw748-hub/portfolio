@@ -1,6 +1,6 @@
 """Drive the Labs page with real input (headless) and save stills, so a change can be checked before it ships.
-Usage: python tools/labs_check.py            -> serves this folder locally and drives labs.html
-       python tools/labs_check.py <url>      -> drives that URL (for example the live page)
+Usage: python tools/rooms_check.py           -> serves this folder locally and drives rooms.html?room=all
+       python tools/rooms_check.py <url>     -> drives that URL (for example https://aniket748-portfolio.vercel.app/rooms?room=all)
 Stills go to mockups/labs-check/ (not published). Prints what each room did and any console errors.
 """
 import asyncio
@@ -189,7 +189,7 @@ async def main():
     httpd = None
     if URL is None:
         httpd = serve()
-        URL = "http://127.0.0.1:%d/labs.html" % httpd.server_address[1]
+        URL = "http://127.0.0.1:%d/rooms.html?room=all" % httpd.server_address[1]
     print("driving", URL)
     async with async_playwright() as p:
         await run(p, 1440, 900, 1, False)

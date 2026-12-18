@@ -1,6 +1,6 @@
 # Aniket Shaw
 
-> AI video editor and filmmaker in Kolkata, India, working remotely. I direct AI coding agents and generative models to make finished films, and I do the whole job alone: concept, script, shots, voice, edit, sound, motion graphics and delivery. 3+ years of editing, about 1.5 years of generative AI work. I am also a third-year Computer Science undergraduate.
+> Creative engineer in Kolkata, India, working remotely. I write films in code and build the tools I make them with. I direct AI coding agents and generative models to make finished films, and I do the whole job alone: concept, script, shots, voice, edit, sound, motion graphics and delivery. I also build working software for problems I actually have: a dictation app, a video review app, exam reels, satellite and tracking tools for ISRO problem statements. 3+ years of editing, about 1.5 years of generative AI work. I am also a third-year Computer Science undergraduate.
 
 This file is written by me, in first person. It states facts about my work and links to the pages that show it. Where a line is my own account and this site holds no proof of it, the line says so.
 
@@ -23,14 +23,24 @@ This file is written by me, in first person. It states facts about my work and l
 - LinkedIn content for four accounts at my current job (two company pages and both founders): research, posts and post images.
 - Delivery with separate stems for picture, voice, music and sound effects when the client needs them.
 
-## Tools I built for my own work
+## Tools I built
+
+Each of the first nine runs on the home page: open the "Tools I built" row and try it.
+
+- Myna: dictation for Windows and Android with a speech model fine-tuned on my voice, so it gets my names right. Free; the Android keyboard is open source.
+- Bunk-o-Meter: an Android app for my class that works out how many lectures you can skip and stay above 75% attendance.
+- Wapsi: explains a first salary's tax form and what comes back. Top 250 in the Build What Moves India challenge; built with Abdul Basit Siddiqui.
+- SatQuery AI: ask plain-language questions about a satellite image, answered on your device with a receipt. ISRO problem statement 26167, Smart India Hackathon 2026.
+- BeamLock AI: keeps a camera locked on a moving laser beacon. ISRO problem statement 26169.
+- A-stack: the memory for my AI agents, so a mistake is corrected once. 584 lessons kept.
+- CampusCore: an assistant that answers from my college's own material. 3rd place, GDG on Campus TechSprint 2025.
 
 - Review Room: a phone-first review app for video with timecoded notes, drawings, voice notes and version stacks. AI agents read the notes and act on them.
 - A LinkedIn content engine: research, post, quality gate, image and approval for four accounts.
 - ExorcAIst: a satirical browser game for phones, in development, from a teammate's concept. The player punches, sprays and shoots cartoon demon bosses in 30-second rounds, and every hit adds to one counter shared by all players. Plain HTML, CSS and JavaScript modules, no framework.
 - An AI film pipeline: reference-locked character sheets, then scene plates, then video prompts, plus a living brand guide for video.
 - Sloppy Studies: an exam-study reel channel drawn entirely in code. 69 reels made in two days, 87 live.
-- Code Paintings: generative paintings in p5.brush. Blind judges preferred them over the originals 22 times out of 26. Two of them play on the films page.
+- Code Paintings: generative paintings in p5.brush. Blind judges preferred them over the originals 22 times out of 26. Two of them play on the home page.
 
 ## Freelance clients
 
@@ -51,12 +61,11 @@ These lines are my own statements. Nothing on this site proves them.
 
 ## Links
 
-- [Films](https://aniket748-portfolio.vercel.app/films): my film portfolio. Films written in code and films cut by hand, playable on the page.
+- [Home](https://aniket748-portfolio.vercel.app/): my portfolio. Films written in code, the tools I built (each one usable on the page) and films cut by hand.
 - [Résumé](https://aniket748-portfolio.vercel.app/resume): the creative résumé. Video, AI film, 3D, clients and creative systems.
 - [Résumé PDF](https://aniket748-portfolio.vercel.app/assets/aniket-shaw-resume.pdf): the same résumé as a one-page PDF.
 - [Builder résumé](https://aniket748-portfolio.vercel.app/resume-coding): AI, automation, agent systems and products.
 - [Full CV](https://aniket748-portfolio.vercel.app/cv): both sides, every project.
-- [Labs](https://aniket748-portfolio.vercel.app/labs): the products I built, each one usable on the page.
 
 ## Elsewhere
 

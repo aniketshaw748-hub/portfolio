@@ -24,9 +24,12 @@ Wait ~30–60 seconds, then refresh your Vercel URL.
 | Section | What it controls |
 |---|---|
 | `email`, `calendly`, `socials` | Contact email, Book-a-call (Calendly) link, and Instagram / LinkedIn / YouTube |
+| `tagline`, `taglineLabel` | The hand-lettered headline ("Creative engineer.", last word red) and the small line above it |
 | `bio`, `bioMeta` | About copy and the small location/language line |
 | `tools` | The three craft/tool groups in the About section |
-| `works` | The cinematic chapters, vertical wall, wide edits, and film index. The first entry is the opening film |
+| `works` | Every film. Its `category` puts it behind one door: written in code (`animation`, `graphics`, `experiments`) or cut by hand (`ai`, `shorts`, `motion`, `narrative`). The first film of a style is that door's poster |
+| `builds` | The four doors in the **Tools I built** row. `room` is the room it opens; `poster` is `assets/posters/<name>.webp` |
+| `rooms` | Every tool room, in the order of the tabs across the top of an open tool. Each id is a `<section id>` in `rooms.html` |
 
 ### Add or publish a video (`works`)
 - **Publish a video:** set that item's `video:` to a YouTube / Vimeo / `.mp4` URL. Empty `""` = "preview coming soon".
@@ -49,20 +52,31 @@ Wait ~30–60 seconds, then refresh your Vercel URL.
 ## Good to know
 - **Big videos:** your `.mp4` files and private notes stay out of GitHub (via `.gitignore`). Host finished videos on **YouTube/Vimeo (unlisted)** and paste the links into `works`. Your 2.1 GB long-form *must* live there.
 - **Safety net:** if `config.js` has a typo, the site falls back to its built-in content instead of breaking — just fix the typo (check quotes/commas) and refresh.
-- **The lab page** (`labs.html`) is the coding portfolio: a list of nine problems, then one full-screen room per product that
-  the visitor can use, then smaller builds, proof links and contact. It is one file; edit it directly.
+- **The home page** (`index.html`, at `/`) is the whole portfolio. Its first screen has three rows of doors: films written in
+  code, tools I built, and work cut by hand. One row is big at a time; scrolling hands the big size down the rows and hovering
+  a slim row opens it (`assets/js/rows.js`). A film door opens the reel; a tool door opens that tool, working, full screen.
+  The old `/films` and `/labs` addresses redirect to `/` and `/#tools` (`vercel.json`).
+  - Door frames are vector strokes (`PaintSkin.vframe` in `assets/js/paint-skin.js`), so they stay sharp while a row resizes.
+  - Preview locally the Vercel way (clean links such as `/cv` and `/rooms?room=myna`): `python tools/serve.py`, then
+    open <http://127.0.0.1:8123/>.
+  - After any change run `python tools/home_check.py` (needs `tools/serve.py` running). It drives the page headless at
+    desktop and phone size: the three scroll states, hover, the reel, every tool room and its tabs, Escape and Back, and the
+    old links, and saves stills to `mockups/home-check/`. `python tools/home_check.py https://aniket748-portfolio.vercel.app`
+    checks the live site.
+- **The tool rooms** (`rooms.html`) are no longer a page of their own: the home page opens one room at a time in a frame
+  (`rooms?room=myna`). Without a room it sends visitors to `/#tools`; `rooms?room=all` shows every room on one page.
+  Each room is one `<section class="room r-…">` block: the problem line, the product, and a footer with facts and links.
   - Each room is a `<section class="room r-…">` block: the problem line (`<h2 class="problem">`), the product, and a footer
     row with two facts and links. The matching line in the index is an `<a class="row live">` near the top.
   - Its images, the Bricolage font and the mascot live in `assets/labs/`. The Review Room room plays
     `assets/films/second-brain.mp4`; the Sloppy Studies reels load from sloppy-studies.pages.dev.
-  - After any change run `python tools/labs_check.py` (needs Python Playwright). It opens the page headless at desktop and
-    phone size, really clicks through every room, prints what each one did, and saves stills to `mockups/labs-check/`.
-    `python tools/labs_check.py https://aniket748-portfolio.vercel.app/labs` runs the same check on the live page.
-  - The page it replaced (the starfield one, 6 Dec 2026) is in git history.
+  - After any change to a room run `python tools/rooms_check.py` (needs Python Playwright). It opens every room headless at
+    desktop and phone size, really clicks through each one, prints what each did, and saves stills to `mockups/labs-check/`.
+  - The separate films and labs pages (until 18 Dec 2026) are in git history.
 - **Three résumé pages**, plain HTML sharing one stylesheet (`assets/css/resume.css`); they show email only, no phone number:
-  - `resume.html`: **creative** résumé (video, AI film, 3D, clients, creative systems), linked from the films site.
-  - `resume-coding.html`: **builder** résumé (AI, automation, agent systems, products), linked from the lab page.
-  - `cv.html`: the **full CV**, both sides, every project.
+  - `resume.html`: **creative** résumé (video, AI film, 3D, clients, creative systems).
+  - `resume-coding.html`: **builder** résumé (AI, automation, agent systems, products).
+  - `cv.html`: the **full CV**, both sides, every project. The home page's Résumé link opens this one; the footer links all three.
   - After editing any of them, rebuild the PDFs: `python tools/build_resumes.py` (needs Python Playwright and Chrome).
     It writes `assets/aniket-shaw-resume.pdf`, `assets/aniket-shaw-builder-resume.pdf` and `assets/aniket-shaw-cv.pdf`
     and warns if a résumé no longer fits on one A4 page. Pass a folder to also get screenshots: `python tools/build_resumes.py shots`.

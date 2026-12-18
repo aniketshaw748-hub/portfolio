@@ -2,26 +2,82 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/", "destination": "/films", "permanent": false },
-    { "source": "/lab", "destination": "/labs", "permanent": true },
-    { "source": "/lab.html", "destination": "/labs", "permanent": true }
+    {
+      "source": "/films",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/films.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/labs",
+      "destination": "/#tools",
+      "permanent": true
+    },
+    {
+      "source": "/labs.html",
+      "destination": "/#tools",
+      "permanent": true
+    },
+    {
+      "source": "/lab",
+      "destination": "/#tools",
+      "permanent": true
+    },
+    {
+      "source": "/lab.html",
+      "destination": "/#tools",
+      "permanent": true
+    }
   ],
   "headers": [
     {
+      "source": "/rooms(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/isometric-style-video(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/isometric-style-video.md",
-      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
     },
     {
       "source": "/assets/films/iso-v(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/assets/posters/iso-v(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
