@@ -39,7 +39,7 @@ html.lite body::before{ display:none; }
 }
 
 /* Display type: Instrument Serif, calm against the brushwork. */
-.poison-name,.slide-title,.stat dt,.bio-lead,.contact-line,.email{ font-family:var(--display); font-weight:400; font-stretch:100%; letter-spacing:-.01em; }
+.poison-name,.slide-title,.stat dt,.bio-lead,.contact-line,.email,.index-list b,.faq-list dt{ font-family:var(--display); font-weight:400; font-stretch:100%; letter-spacing:-.01em; }
 .poison-name{ font-size:clamp(30px,3vw,54px); line-height:.95; }
 .row.slim .poison-name{ font-size:clamp(21px,1.8vw,30px); }
 .slide-title{ font-size:clamp(40px,4.4vw,74px); line-height:.98; }

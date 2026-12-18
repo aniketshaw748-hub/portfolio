@@ -25,7 +25,16 @@ from `main` on Vercel). For clients and employers who hire for AI video, motion 
   PDFs rebuilt by `python tools/build_resumes.py`.
 - `llms.txt` describes him and every tool for AI crawlers.
 
+## Search and AI engines (SEO / AEO, 18 Dec 2026)
+- `tools/build_seo.py` bakes into `index.html` (between `<!-- seo:... -->` markers): JSON-LD (Person, WebSite,
+  ProfilePage, 38 VideoObjects, 9 SoftwareApplications, FAQPage), the About text, a visible "Every film, every tool"
+  index and "Questions people ask". It writes `llms-full.txt` and sitemap dates. Run it after any config.js change.
+- `robots.txt` names the AI crawlers as welcome; résumé pages carry ProfilePage JSON-LD for the same Person.
+- `tools/indexnow.py` pings Bing/IndexNow after a deploy (key file at the site root).
+- Not done (needs his Google sign-in): Google Search Console verification and sitemap submission.
+
 ## Checks
+- `python tools/seo_check.py [url]`: what a crawler reads without JavaScript, structured data, head tags.
 - `python tools/serve.py` serves the site locally with Vercel-style clean links (port 8123).
 - `python tools/home_check.py [url]`: desktop + phone, scroll states, hover, reel, every room and tab, Escape/Back,
   old links. Stills in `mockups/home-check/` (gitignored).

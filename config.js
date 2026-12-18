@@ -44,10 +44,25 @@ window.PORTFOLIO_CONFIG = {
     { room: "sat",    name: "More tools",     poster: "tool-more",   count: "+6",            line: "SatQuery, BeamLock, A-stack, Bunk-o-Meter, Wapsi, CampusCore and smaller builds." }
   ],
   /* Every room, in the order of the tabs across the top of an open tool.
-     The id must match a <section id> in rooms.html.                          */
+     The id must match a <section id> in rooms.html. The same facts feed the
+     home page's index, its structured data and llms-full.txt
+     (python tools/build_seo.py), so keep them true and plain.
+        problem : the problem it solves, in first person
+        what    : what it is, in one line
+        proof   : the one fact that backs it
+        url     : where it lives (empty if it only runs on the page)
+        os      : where it runs, for software that installs            */
   rooms: {
-    myna: "Myna", review: "Review Room", sloppy: "Sloppy Studies", sat: "SatQuery AI", beam: "BeamLock AI",
-    astack: "A-stack", bunk: "Bunk-o-Meter", wapsi: "Wapsi", campus: "CampusCore", more: "Smaller builds"
+    myna:   { name: "Myna", problem: "Voice typing kept getting my names wrong.", what: "Dictation for Windows and Android with a speech model fine-tuned on my voice.", proof: "Free on Windows and Android; the Android keyboard is open source.", url: "https://getmyna.pages.dev", os: "Windows, Android" },
+    review: { name: "Review Room", problem: "Telling an agent what to fix in a video took too long.", what: "A review app for video: timecoded notes and drawings that the AI agent which made the cut reads and fixes.", proof: "108 notes closed, 69 of them by the agent.", url: "" },
+    sloppy: { name: "Sloppy Studies", problem: "Exam answers were buried in notes nobody reads.", what: "Exam topics turned into short reels, every frame drawn in code.", proof: "87 reels, one exam question each.", url: "https://sloppy-studies.pages.dev" },
+    sat:    { name: "SatQuery AI", problem: "A satellite image tells most people nothing.", what: "Ask plain-language questions about a satellite image; it answers on your device and shows how it worked it out.", proof: "ISRO problem statement 26167, Smart India Hackathon 2026.", url: "https://satq.pages.dev" },
+    beam:   { name: "BeamLock AI", problem: "A camera had to stay locked on a moving laser.", what: "A tracker that keeps a camera locked on a moving laser beacon, and keeps predicting it when the beam is blocked.", proof: "ISRO problem statement 26169, Smart India Hackathon 2026.", url: "" },
+    astack: { name: "A-stack", problem: "My agents kept repeating the same mistake.", what: "The memory for my AI coding agents: a mistake corrected once becomes a rule every agent follows.", proof: "584 lessons kept, 184 commits in 25 days.", url: "" },
+    bunk:   { name: "Bunk-o-Meter", problem: "I never knew how many classes I could skip.", what: "An Android app that works out how many lectures you can miss and stay above 75% attendance.", proof: "Android app, open source.", url: "https://bunkometer.pages.dev", os: "Android" },
+    wapsi:  { name: "Wapsi", problem: "A first salary comes with a tax form nobody explains.", what: "Explains a first salary's tax form in plain words and works out what comes back.", proof: "Top 250, Build What Moves India. Built with Abdul Basit Siddiqui.", url: "https://wapsi-amber.vercel.app" },
+    campus: { name: "CampusCore", problem: "ChatGPT did not know my college's syllabus.", what: "An assistant that answers from my college's own material, with an exam mode.", proof: "3rd place, GDG on Campus TechSprint 2025.", url: "https://campuscore.onrender.com" },
+    more:   { name: "Smaller builds", problem: "", what: "MCQ Lens, Exam Quest, Groundtruth, MCPBuilder.ai and more small builds, with proof links.", proof: "", url: "" }
   },
 
   /* ── PICK YOUR POISON ─────────────────────────────────────────────────────

@@ -73,6 +73,12 @@ Wait ~30–60 seconds, then refresh your Vercel URL.
   - After any change to a room run `python tools/rooms_check.py` (needs Python Playwright). It opens every room headless at
     desktop and phone size, really clicks through each one, prints what each did, and saves stills to `mockups/labs-check/`.
   - The separate films and labs pages (until 18 Dec 2026) are in git history.
+- **Search and AI engines (SEO / AEO):** after any change to `config.js`, run `python tools/build_seo.py`. It writes,
+  into `index.html`, the structured data (you as a Person, every film as a video, every tool as software, the Q&A),
+  the About text, the "Every film, every tool" index and the "Questions people ask" answers, so search and AI engines
+  can read them without running JavaScript; it also writes `llms-full.txt` and the sitemap dates. Never edit between the
+  `<!-- seo:... -->` markers by hand. `python tools/seo_check.py [url]` shows what a crawler reads and flags problems.
+  After deploying, `python tools/indexnow.py` tells Bing (and so ChatGPT search and Copilot) that the pages changed.
 - **Three résumé pages**, plain HTML sharing one stylesheet (`assets/css/resume.css`); they show email only, no phone number:
   - `resume.html`: **creative** résumé (video, AI film, 3D, clients, creative systems).
   - `resume-coding.html`: **builder** résumé (AI, automation, agent systems, products).
