@@ -218,7 +218,7 @@ def linkify(answer, cfg):
     """On the page, addresses become short links; the structured data and llms-full.txt keep them in full."""
     labels = {cfg["calendly"]: "Calendly", SITE + "resume-coding": "builder résumé", SITE + "resume": "film résumé", SITE + "cv": "full CV"}
     labels.update({SITE + "work/" + s: cfg["rooms"][k]["name"] for k, s in TOOL_SLUGS.items() if k in cfg["rooms"]})
-    labels.update({SITE + "work/" + STYLE_SLUGS[k]: l.lower() + " films" for k, l, t in STYLES})
+    labels.update({SITE + "work/" + STYLE_SLUGS[k]: l + " films" for k, l, t in STYLES})
 
     def link(m):                                  # one pass, so no link is ever rewritten twice
         url = m.group(0)
