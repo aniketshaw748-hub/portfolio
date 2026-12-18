@@ -79,12 +79,11 @@ Wait ~30–60 seconds, then refresh your Vercel URL.
   can read them without running JavaScript; it also writes `llms-full.txt` and the sitemap dates. Never edit between the
   `<!-- seo:... -->` markers by hand. `python tools/seo_check.py [url]` shows what a crawler reads and flags problems.
   After deploying, `python tools/indexnow.py` tells Bing (and so ChatGPT search and Copilot) that the pages changed.
-- **Three résumé pages**, plain HTML sharing one stylesheet (`assets/css/resume.css`); they show email only, no phone number:
-  - `resume.html`: **creative** résumé (video, AI film, 3D, clients, creative systems).
-  - `resume-coding.html`: **builder** résumé (AI, automation, agent systems, products).
-  - `cv.html`: the **full CV**, both sides, every project. The home page's Résumé link opens this one; the footer links all three.
+- **Two résumé pages**, plain HTML sharing one stylesheet (`assets/css/resume.css`); they show email only, no phone number:
+  - `resume.html`: the one-page **résumé** (creative engineer: films, tools, clients, recognition). The builder résumé was folded into it on 18 Dec 2026; `/resume-coding` redirects here.
+  - `cv.html`: the **full CV**, both sides, every project. The home page's Résumé link opens this one; the footer links both.
   - After editing any of them, rebuild the PDFs: `python tools/build_resumes.py` (needs Python Playwright and Chrome).
-    It writes `assets/aniket-shaw-resume.pdf`, `assets/aniket-shaw-builder-resume.pdf` and `assets/aniket-shaw-cv.pdf`
+    It writes `assets/aniket-shaw-resume.pdf` and `assets/aniket-shaw-cv.pdf`
     and warns if a résumé no longer fits on one A4 page. Pass a folder to also get screenshots: `python tools/build_resumes.py shots`.
 - **Link previews:** `assets/og-image.jpg` is the image shown when the site is shared on LinkedIn/WhatsApp/X. Regenerate it from any 16:9 still if you want a new one (1200×630).
 - **Design drafts** (`draft-style5-editorial.html`, `mockups/`) now stay local only — they're gitignored and no longer published.

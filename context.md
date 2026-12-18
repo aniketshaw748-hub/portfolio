@@ -26,7 +26,7 @@ from `main` on Vercel). For clients and employers who hire for AI video, motion 
 - Then About, Contact, footer (links to all three résumés).
 - Content lives in `config.js`: `works` (films), `builds` (tool doors), `rooms` (tab order), `tagline`, `bio`, socials.
 - Old addresses redirect: `/films` -> `/`, `/labs` and `/lab` -> `/#tools` (`vercel.json`). `rooms.html` is noindex.
-- Résumés: `resume.html` (creative), `resume-coding.html` (builder), `cv.html` (full CV, titled Creative Engineer).
+- Résumés: one `resume.html` (one page) and `cv.html` (full CV), both titled Creative Engineer. The builder résumé was removed on 18 Dec 2026 at his request (`/resume-coding` redirects to `/resume`).
   PDFs rebuilt by `python tools/build_resumes.py`.
 - `llms.txt` describes him and every tool for AI crawlers.
 

@@ -119,8 +119,7 @@ def faq(cfg):
         ("Where is he based, and does he work remotely?",
          "Kolkata, India (IST). I work remotely, in English and Hindi."),
         ("How do I hire Aniket or get in touch?",
-         f"Email {cfg['email']} or book a call on {cfg['calendly']}. My résumés: {SITE}resume (films), "
-         f"{SITE}resume-coding (builder) and {SITE}cv (full CV)."),
+         f"Email {cfg['email']} or book a call on {cfg['calendly']}. My résumé is at {SITE}resume and the full CV at {SITE}cv."),
     ]
 
 
@@ -216,7 +215,7 @@ def index_html(cfg, works):
 
 def linkify(answer, cfg):
     """On the page, addresses become short links; the structured data and llms-full.txt keep them in full."""
-    labels = {cfg["calendly"]: "Calendly", SITE + "resume-coding": "builder résumé", SITE + "resume": "film résumé", SITE + "cv": "full CV"}
+    labels = {cfg["calendly"]: "Calendly", SITE + "resume": "résumé", SITE + "cv": "full CV"}
     labels.update({SITE + "work/" + s: cfg["rooms"][k]["name"] for k, s in TOOL_SLUGS.items() if k in cfg["rooms"]})
     labels.update({SITE + "work/" + STYLE_SLUGS[k]: l + " films" for k, l, t in STYLES})
 
@@ -225,7 +224,7 @@ def linkify(answer, cfg):
         return f'<a href="{url}">{labels.get(html.unescape(url), url)}</a>'
     out = re.sub(r"https?://[^\s,]+?(?=[.,]?(\s|$))", link, esc(answer))
     out = out.replace(esc(cfg["email"]), f'<a href="mailto:{esc(cfg["email"])}">{esc(cfg["email"])}</a>')
-    return out.replace(" (films)", "").replace(" (builder)", "").replace(" (full CV)", "")
+    return out
 
 
 def faq_html(cfg):
@@ -259,7 +258,7 @@ def llms_full(cfg, works):
                 credit = f" In the style of {w['credit']}." if w.get("credit") else ""
                 lines.append(f"- **{clean(w['title'])}** ({clean(w.get('foot'))}): {describe(w)}{credit} {url}".rstrip())
             lines.append("")
-    lines += ["## Links", "", f"- Home: {SITE}", f"- Film résumé: {SITE}resume", f"- Builder résumé: {SITE}resume-coding",
+    lines += ["## Links", "", f"- Home: {SITE}", f"- Résumé: {SITE}resume",
               f"- Full CV: {SITE}cv", f"- Short version: {SITE}llms.txt", ""]
     return "\n".join(lines)
 
@@ -330,7 +329,7 @@ def page_shell(title, desc, path, body, ld, image="assets/og-image.jpg?v=2026121
 <main>
 {body}
 </main>
-<footer class="foot"><span>© {TODAY[:4]} Aniket Shaw, creative engineer, Kolkata</span><span><a href="/">Home</a> / <a href="/resume">Film résumé</a> / <a href="/resume-coding">Builder résumé</a> / <a href="/cv">Full CV</a></span></footer>
+<footer class="foot"><span>© {TODAY[:4]} Aniket Shaw, creative engineer, Kolkata</span><span><a href="/">Home</a> / <a href="/resume">Résumé</a> / <a href="/cv">Full CV</a></span></footer>
 </body>
 </html>
 """

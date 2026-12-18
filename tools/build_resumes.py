@@ -16,7 +16,6 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {  # page -> PDF it publishes, and how many A4 pages it may take
     "resume.html": ("assets/aniket-shaw-resume.pdf", 1),
-    "resume-coding.html": ("assets/aniket-shaw-builder-resume.pdf", 1),
     "cv.html": ("assets/aniket-shaw-cv.pdf", 3),
 }
 

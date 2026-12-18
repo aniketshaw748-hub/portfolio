@@ -64,7 +64,6 @@ These lines are my own statements. Nothing on this site proves them.
 - [Home](https://aniket748-portfolio.vercel.app/): my portfolio. Films written in code, the tools I built (each one usable on the page) and films cut by hand.
 - [Résumé](https://aniket748-portfolio.vercel.app/resume): the creative résumé. Video, AI film, 3D, clients and creative systems.
 - [Résumé PDF](https://aniket748-portfolio.vercel.app/assets/aniket-shaw-resume.pdf): the same résumé as a one-page PDF.
-- [Builder résumé](https://aniket748-portfolio.vercel.app/resume-coding): AI, automation, agent systems and products.
 - [Full CV](https://aniket748-portfolio.vercel.app/cv): both sides, every project.
 
 ## One page per tool and per film style

@@ -38,7 +38,7 @@ Kolkata, India (IST). I work remotely, in English and Hindi.
 
 ### How do I hire Aniket or get in touch?
 
-Email aniketshaw748@gmail.com or book a call on https://calendly.com/aniketshaw748/let-s-meet. My résumés: https://aniket748-portfolio.vercel.app/resume (films), https://aniket748-portfolio.vercel.app/resume-coding (builder) and https://aniket748-portfolio.vercel.app/cv (full CV).
+Email aniketshaw748@gmail.com or book a call on https://calendly.com/aniketshaw748/let-s-meet. My résumé is at https://aniket748-portfolio.vercel.app/resume and the full CV at https://aniket748-portfolio.vercel.app/cv.
 
 ## Tools I built
 
@@ -133,7 +133,6 @@ Page: https://aniket748-portfolio.vercel.app/work/narrative
 ## Links
 
 - Home: https://aniket748-portfolio.vercel.app/
-- Film résumé: https://aniket748-portfolio.vercel.app/resume
-- Builder résumé: https://aniket748-portfolio.vercel.app/resume-coding
+- Résumé: https://aniket748-portfolio.vercel.app/resume
 - Full CV: https://aniket748-portfolio.vercel.app/cv
 - Short version: https://aniket748-portfolio.vercel.app/llms.txt

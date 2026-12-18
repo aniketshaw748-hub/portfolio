@@ -31,6 +31,21 @@
       "source": "/lab.html",
       "destination": "/#tools",
       "permanent": true
+    },
+    {
+      "source": "/resume-coding",
+      "destination": "/resume",
+      "permanent": true
+    },
+    {
+      "source": "/resume-coding.html",
+      "destination": "/resume",
+      "permanent": true
+    },
+    {
+      "source": "/assets/aniket-shaw-builder-resume.pdf",
+      "destination": "/assets/aniket-shaw-resume.pdf",
+      "permanent": true
     }
   ],
   "headers": [
