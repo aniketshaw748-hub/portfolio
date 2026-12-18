@@ -35,12 +35,12 @@ window.PORTFOLIO_CONFIG = {
   /* ── TOOLS I BUILT ────────────────────────────────────────────────────────
      The middle row of doors on the home page. Each door opens a working room
      from rooms.html: `room` is that room's id (see `rooms` below).
-        poster : image in assets/posters/ without .webp (or a full path)
+        poster : image in assets/posters/ without .webp (or a full path, e.g. assets/stills/...)
         count  : the small badge, top right                                    */
   builds: [
-    { room: "myna",   name: "Myna",           poster: "tool-myna",   count: "Win + Android", line: "Dictation that gets my names right. Talk, and it types." },
-    { room: "review", name: "Review Room",    poster: "tool-review", count: "108 notes",     line: "Notes on a cut go straight to the agent fixing it." },
-    { room: "sloppy", name: "Sloppy Studies", poster: "tool-sloppy", count: "87 reels",      line: "Exam topics turned into reels drawn in code." },
+    { room: "myna",   name: "Myna",           poster: "assets/stills/room-myna.webp",   count: "Win + Android", line: "Dictation that gets my names right. Talk, and it types." },
+    { room: "review", name: "Review Room",    poster: "assets/stills/room-review.webp", count: "108 notes",     line: "Notes on a cut go straight to the agent fixing it." },
+    { room: "sloppy", name: "Sloppy Studies", poster: "assets/stills/room-sloppy.webp", count: "87 reels",      line: "Exam topics turned into reels drawn in code." },
     { room: "sat",    name: "More tools",     poster: "tool-more",   count: "+6",            line: "SatQuery, BeamLock, A-stack, Bunk-o-Meter, Wapsi, CampusCore and smaller builds." }
   ],
   /* Every room, in the order of the tabs across the top of an open tool.
@@ -77,6 +77,14 @@ window.PORTFOLIO_CONFIG = {
     shorts:      "Fast-cut news shorts with animated captions, built for the scroll.",
     motion:      "After Effects motion-graphics loops.",
     narrative:   "Story-led edits, long and short, mixing real footage, motion and AI b-roll."
+  },
+
+  /* The picture on a film door, when it should not be the style's first film
+     (poster name in assets/posters/, without .webp). The door still opens on the
+     style's first film.                                                       */
+  doorPoster: {
+    graphics: "claude-showreel",
+    motion:   "motion-02"
   },
 
   /* ── TOOLS (grouped) ──────────────────────────────────────────────────────

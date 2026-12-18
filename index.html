@@ -38,7 +38,7 @@
 <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <!-- seo:preload -->
 <link rel="preload" as="image" href="assets/posters/halfway-to-paris.webp" fetchpriority="high" />
-<link rel="preload" as="image" href="assets/posters/second-brain.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/posters/claude-showreel.webp" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/posters/sit-still.webp" fetchpriority="high" />
 <!-- /seo:preload -->
 <style>
@@ -54,43 +54,40 @@
 }
 
 /* ===========================================================================
-   TOKENS
-   The palette of the Sit Still films: a black ground, bone ink and two voices.
-   Red speaks for the films, blue for the code.
+   TOKENS (colours are set again by films-skin.css: dusk over a poppy field)
    =========================================================================== */
 :root{
-  --bg:#0a0908;
-  --bg-2:#110f0e;
-  --surface:#181514;
-  --line:rgba(243,238,232,.16);
-  --line-soft:rgba(243,238,232,.08);
-  --ink:#f3eee8;
-  --ink-soft:#bfb7ae;
-  --muted:#867d75;
-  --red:#d05a60;
-  --blue:#7c76cc;
+  --bg:#0e1016;
+  --surface:#171a22;
+  --surface-2:#1d2029;
+  --line:rgba(241,230,210,.12);
+  --line-soft:rgba(241,230,210,.08);
+  --ink:#f1e6d2;
+  --ink-soft:#cfc6b8;
+  --muted:#9c9aa3;
+  --red:#e8553a;
+  --amber:#e9b872;
   --font:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --display:"Instrument Serif","Iowan Old Style",Georgia,serif;
   --cond:72%;
-  --pad:clamp(20px,4vw,72px);
-  --nav-h:64px;
-  --spring:cubic-bezier(.34,1.56,.64,1);   /* overshoots, then settles */
+  --pad:clamp(16px,4.4vw,80px);
+  --max:1320px;
+  --nav-h:60px;
+  --r:12px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
   --out:cubic-bezier(.16,1,.3,1);
 }
 *{ box-sizing:border-box; margin:0; padding:0; }
-html{ scroll-behavior:smooth; scrollbar-gutter:stable; background:var(--bg); }
+html{ scroll-behavior:smooth; scrollbar-gutter:stable; background:var(--bg); -webkit-text-size-adjust:100%; }
 body{
-  min-height:100dvh;
-  overflow-x:hidden;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--font);
-  font-size:16px;
-  line-height:1.5;
+  min-height:100dvh; overflow-x:hidden;
+  background:var(--bg); color:var(--ink);
+  font-family:var(--font); font-size:15px; line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
+main{ overflow-x:clip; }
 body.reel-open{ overflow:hidden; }
-/* Grain that boils on twos, like the pencil films. It sits under the reel and
-   the player so it never dirties a film. */
+/* Grain that boils on twos, like the pencil films. It sits under the reel and the player. */
 body::after{
   content:""; position:fixed; inset:-50%; z-index:50; pointer-events:none;
   opacity:.06;
@@ -102,33 +99,31 @@ body::after{
 }
 a{ color:inherit; text-decoration:none; }
 button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
-button,a{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button,a,summary{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 img{ display:block; max-width:100%; }
-:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .skip{ position:fixed; left:12px; top:10px; z-index:300; transform:translateY(-200%); padding:8px 12px; border-radius:4px; background:var(--ink); color:var(--bg); font-size:13px; font-weight:650; }
 .skip:focus{ transform:none; }
-
-.label{
-  display:flex; align-items:center; gap:11px;
-  color:var(--red);
-  font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-}
-.label::before{ content:""; flex:none; width:24px; height:2px; background:currentColor; }
+.p-only,.nav .p-only{ display:none; }
+.wrap{ width:100%; max-width:var(--max); margin:0 auto; padding:0 var(--pad); }
 /* Hand-lettered headings: the canvas is drawn by loose-type.js, the text stays for readers. */
 .loose{ position:relative; display:block; width:100%; }
+.label{
+  display:flex; align-items:center; gap:10px;
+  color:var(--amber); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+}
+.label::before{ content:""; flex:none; width:26px; height:7px; }
 
 .btn{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:13px 20px;
-  border:1px solid var(--line); border-radius:999px;
-  font-size:13px; font-weight:680;
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:14px 22px; border:1.5px solid rgba(241,230,210,.5); border-radius:99px;
+  font-size:15px; font-weight:700;
   transition:transform .5s var(--spring),background .25s ease,border-color .25s ease;
 }
 .btn:hover{ transform:translateY(-3px); border-color:var(--ink-soft); }
-.btn svg{ width:10px; fill:currentColor; }
-.btn-red{ background:var(--red); border-color:var(--red); color:#160a0a; }
-.btn-red:hover{ border-color:var(--red); background:#dc6b70; }
+.btn svg{ width:17px; height:17px; flex:none; }
+.btn-red{ background:var(--red); border-color:var(--red); color:#0e1016; }
 
 /* ===========================================================================
    NAV
@@ -137,104 +132,59 @@ img{ display:block; max-width:100%; }
   position:fixed; inset:0 0 auto; z-index:30;
   height:var(--nav-h); padding:0 var(--pad);
   display:flex; align-items:center; justify-content:space-between; gap:20px;
-  background:linear-gradient(180deg,rgba(10,9,8,.94),rgba(10,9,8,0));
+  background:rgba(14,16,22,.94);
 }
-.wordmark{ flex:none; font-size:13px; font-weight:790; font-stretch:112%; letter-spacing:-.02em; }
-.wordmark span{ opacity:.55; font-weight:400; font-stretch:90%; }
-.nav-links{ display:flex; align-items:center; gap:clamp(14px,2vw,30px); font-size:12px; font-weight:580; }
+@media(hover:hover) and (pointer:fine){
+  .nav{ background:rgba(14,16,22,.84); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+}
+.wordmark{ flex:none; display:flex; align-items:center; gap:10px; font-size:13px; font-weight:800; letter-spacing:.14em; }
+.wordmark i{ font-style:normal; color:var(--muted); font-weight:500; letter-spacing:.04em; margin-left:6px; }
+.mono{ width:32px; height:32px; border-radius:50%; background:var(--red); color:#0e1016; display:grid; place-items:center; font-family:var(--display); font-size:20px; line-height:1; letter-spacing:0; }
+.wordmark b{ display:block; font-size:14px; font-weight:700; letter-spacing:0; line-height:1.1; }
+.wordmark small{ display:block; font-size:12px; font-weight:500; letter-spacing:0; color:var(--muted); line-height:1.2; }
+.nav-links{ display:flex; align-items:center; gap:22px; font-size:13px; font-weight:600; }
 .nav-links a{ color:var(--ink-soft); transition:color .2s ease; }
 .nav-links a:hover{ color:var(--ink); }
-.nav-links .cta{ padding:8px 14px; border-radius:999px; background:var(--ink); color:var(--bg); font-weight:680; transition:transform .5s var(--spring); }
+.nav-links .cta{ padding:9px 16px; border-radius:99px; background:var(--ink); color:var(--bg); font-weight:700; transition:transform .5s var(--spring); }
 .nav-links .cta:hover{ color:var(--bg); transform:translateY(-2px); }
 
 /* ===========================================================================
-   THE WORK: three rows of doors
-   Films written in code, tools I built, work cut by hand. One row is big at a
-   time; the others wait as slim strips. The section is tall and its stage stays
-   pinned, so scrolling hands the big size down the rows (assets/js/rows.js);
-   hovering a slim row opens it. The panel under the cursor straightens and
-   lifts; the others fall out of focus, so there is only ever one subject.
+   1. FIRST SCREEN: the headline and three rows of doors
+   Desktop: a row label on the left and a static grid of doors; hover lifts a
+   door with a transform only. Phone: three tabs over one swipe rail.
    =========================================================================== */
-/* The lettering canvases bleed past their box so overshoot is never cut off;
-   clipping sideways keeps that from widening the page on phones. */
-.pick,.section{ overflow-x:clip; }
-.pick{ position:relative; height:330vh; }
-.stage{
-  position:sticky; top:0; height:100dvh; isolation:isolate; overflow:hidden;
-  display:flex; flex-direction:column;
-  padding:calc(var(--nav-h) + clamp(10px,2.4vh,30px)) var(--pad) clamp(14px,2.4vh,28px);
-}
+.hero{ position:relative; isolation:isolate; padding:calc(var(--nav-h) + 24px) 0 40px; }
 .sky{ position:absolute; inset:0; z-index:-1; pointer-events:none; }
-.pick-head,.doors,.pick-foot{ width:100%; max-width:1500px; margin-inline:auto; }
-.pick-head .loose{ margin-top:6px; }
-.doors{ flex:1; min-height:0; display:flex; flex-direction:column; gap:clamp(8px,1.4vh,16px); margin-top:clamp(10px,2vh,24px); }
-.tier{ display:flex; margin-bottom:8px; }
-.tier button{ display:flex; align-items:center; gap:0; padding:0; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-align:left; }
-.tier b{ font-weight:700; color:var(--muted); transition:color .3s ease; }
-.row.open .tier b{ color:var(--red); }
-.tier button:hover b{ color:var(--ink); }
-.tier-note{ white-space:pre; }
-.poisons{
-  display:grid; height:var(--h,72px); min-height:0;
-  grid-template-columns:repeat(var(--n,3),minmax(0,1fr));
-  gap:clamp(10px,1.4vw,24px);
+.hero .loose{ margin-top:12px; }
+.tabs{ display:none; }
+.rows{ margin-top:clamp(22px,3vh,34px); display:grid; gap:clamp(14px,2vh,20px); }
+.row{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px; align-items:stretch; transition:opacity .3s ease; scroll-margin-top:calc(var(--nav-h) + 16px); }
+.row-title{ align-self:center; font-family:var(--display); font-weight:400; font-size:clamp(24px,2.1vw,32px); line-height:1; }
+.row-title b{ display:block; margin-bottom:8px; font-family:var(--font); font-weight:700; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); }
+.rail{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:14px; }
+.door{
+  position:relative; display:block; width:100%; height:clamp(150px,19vh,188px);
+  border-radius:3px; overflow:hidden; background:var(--surface); text-align:left;
+  box-shadow:0 20px 44px rgba(5,6,10,.5);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1);
 }
-.poison{
-  --tilt:0deg; --ty:0px;
-  position:relative; overflow:hidden; isolation:isolate;
-  display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
-  padding:clamp(14px,1.4vw,22px);
-  border-radius:5px;
-  background:var(--surface);
-  text-align:left;
-  box-shadow:0 22px 60px rgba(0,0,0,.5);
-  transform:translateY(var(--ty)) rotate(var(--tilt));
-  transition:transform .65s var(--spring),opacity .45s ease,filter .45s ease,padding .4s ease;
-}
-.row.open .poison:nth-child(1){ --tilt:-1.6deg; --ty:3px; }
-.row.open .poison:nth-child(2){ --tilt:1.2deg; --ty:10px; }
-.row.open .poison:nth-child(3){ --tilt:-1deg; --ty:-2px; }
-.row.open .poison:nth-child(4){ --tilt:.9deg; --ty:6px; }
-.poison:focus-visible{ z-index:2; transform:translateY(-10px) rotate(0deg) scale(1.035); }
-.doors:has(.poison:focus-visible) .poison:not(:focus-visible){ opacity:.45; filter:saturate(.45) blur(1.5px); }
+.door-media{ position:absolute; inset:0; overflow:hidden; }
+.door-media img{ width:100%; height:100%; object-fit:cover; }
+.door.tall .door-media img{ object-position:50% 30%; }
+.door[data-tool="myna"] .door-media img{ object-position:0 50%; }
+.door[data-poison="graphics"] .door-media img{ object-position:10% 50%; }
+.door::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(0deg,rgba(14,16,22,.92) 0%,rgba(14,16,22,.55) 34%,rgba(14,16,22,0) 64%); }
+.door-name{ position:absolute; left:14px; bottom:11px; right:14px; z-index:2; font-family:var(--display); font-size:clamp(22px,1.9vw,30px); line-height:1; }
+.door-chip{ position:absolute; top:10px; right:10px; z-index:2; padding:5px 8px; border-radius:2px; background:rgba(14,16,22,.72); color:var(--ink-soft); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.door .vframe{ transition:opacity .3s ease; }
+.door .vframe.hot{ opacity:0; }
+.door:focus-visible{ outline-offset:5px; }
+.door:focus-visible .vframe.hot{ opacity:1; } .door:focus-visible .vframe.rest{ opacity:0; }
 @media(hover:hover) and (pointer:fine){
-  .poison:hover{ z-index:2; transform:translateY(-10px) rotate(0deg) scale(1.035); }
-  .doors:hover .poison:not(:hover){ opacity:.45; filter:saturate(.45) blur(1.5px); }
+  .rows:hover .row:not(:hover){ opacity:.55; }
+  .door:hover{ transform:translateY(-4px) scale(1.015); }
+  .door:hover .vframe.hot{ opacity:1; } .door:hover .vframe.rest{ opacity:0; }
 }
-/* A slim row reads as a strip: name and count on one line. */
-.row.slim .poison{ justify-content:center; padding:8px 14px; box-shadow:0 12px 30px rgba(0,0,0,.45); }
-.row.slim .poison::after{ background:linear-gradient(90deg,rgba(10,9,8,.94) 25%,rgba(10,9,8,.55)); }
-.row.slim .poison-name{ font-size:clamp(18px,1.6vw,26px); }
-.row.slim .poison-num,.row.slim .poison-line,.row.slim .poison-go{ display:none; }
-.row.slim .poison-count{ top:50%; transform:translateY(-50%); }
-.row.slim .paint-frame.rest{ opacity:.6; }
-.poison-media{ position:absolute; inset:0; z-index:-2; overflow:hidden; }
-.poison-media img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%; transition:transform 1.2s var(--out); }
-.poison[data-tool] .poison-media img{ object-position:50% 0; }
-.poison:hover .poison-media img{ transform:scale(1.07); }
-.poison::after{
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  /* Deep enough at the foot that a poster's own captions never sit under the name. */
-  background:linear-gradient(0deg,rgba(10,9,8,.97) 0%,rgba(10,9,8,.9) 30%,rgba(10,9,8,.35) 62%,rgba(10,9,8,.1));
-}
-.poison-num,.poison-count{
-  position:absolute; top:12px;
-  padding:4px 8px 3px; border-radius:999px;
-  background:rgba(10,9,8,.72);
-  font-size:11px; letter-spacing:.1em;
-}
-.poison-num{ left:12px; color:var(--red); font-weight:760; }
-.poison-count{ right:12px; color:var(--ink-soft); font-weight:650; text-transform:uppercase; }
-.poison-name{ font-size:clamp(26px,2.7vw,48px); font-weight:820; font-stretch:var(--cond); letter-spacing:-.035em; line-height:.92; }
-.poison-line{ margin-top:9px; max-width:30ch; font-size:13px; line-height:1.4; color:var(--ink-soft); }
-.poison-go{
-  margin-top:12px;
-  display:inline-flex; align-items:center; gap:8px;
-  color:var(--red); font-size:11px; font-weight:740; letter-spacing:.14em; text-transform:uppercase;
-  opacity:0; transform:translateX(-8px);
-  transition:opacity .25s ease,transform .55s var(--spring);
-}
-.poison:hover .poison-go,.poison:focus-visible .poison-go{ opacity:1; transform:none; }
 
 /* A muted preview is mounted here and only shown once it is really playing,
    so a buffering black frame never replaces the poster. */
@@ -243,18 +193,111 @@ img{ display:block; max-width:100%; }
 .vid video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s ease; }
 .vid.is-playing iframe,.vid.is-playing video{ opacity:1; }
 
-.pick-foot{
-  margin-top:clamp(24px,3.4vh,40px);
-  display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap;
-  font-size:12px; color:var(--muted);
-}
-.scroll-cue{ display:inline-flex; align-items:center; gap:10px; color:var(--ink-soft); font-weight:620; }
-.scroll-cue i{ font-style:normal; display:inline-block; animation:nudge 1.6s var(--spring) infinite; }
-@keyframes nudge{ 0%,55%,100%{ transform:none; } 70%{ transform:translateY(5px); } }
+/* ===========================================================================
+   2-5. NUMBERS, THREE STORIES, HOW I WORK, EVERY FILM AND TOOL
+   =========================================================================== */
+.sec{ padding-top:clamp(48px,6vw,88px); }
+.head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+.head h2{ font-family:var(--display); font-weight:400; font-size:clamp(30px,3.2vw,48px); line-height:1; letter-spacing:-.01em; }
+.head h2 em,h2.title em{ font-style:italic; color:var(--red); }
+
+.proof{ margin-top:18px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.stat{ display:flex; flex-direction:column; border-radius:var(--r); background:var(--surface); overflow:hidden; transition:background .25s; }
+.stat:hover{ background:var(--surface-2); }
+.stat-img{ aspect-ratio:16/9; overflow:hidden; }
+.stat-img img{ width:100%; height:100%; object-fit:cover; }
+.stat-body{ padding:14px 16px 16px; }
+.stat-big{ display:block; font-family:var(--display); font-size:clamp(40px,3.4vw,54px); line-height:.9; letter-spacing:-.02em; }
+.stat-small{ display:block; margin-top:8px; font-size:13px; line-height:1.3; color:var(--ink-soft); }
+
+.feat{ margin-top:18px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.story{ position:relative; display:block; aspect-ratio:4/5; border-radius:var(--r); overflow:hidden; background:var(--surface); isolation:isolate; }
+.story > img,.story > video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .6s ease; }
+.story:hover > img,.story:hover > video{ transform:scale(1.03); }
+.story::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(14,16,22,.97) 0%,rgba(14,16,22,.9) 30%,rgba(14,16,22,0) 60%); }
+.story-body{ position:absolute; left:0; right:0; bottom:0; padding:20px; }
+.story-kind{ display:inline-block; padding:6px 9px; border-radius:99px; background:rgba(241,230,210,.12); color:var(--amber); font-size:10.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.story-name{ display:block; margin-top:10px; font-family:var(--display); font-size:clamp(34px,3vw,46px); line-height:.95; }
+.story-line{ display:block; margin-top:8px; font-size:14px; color:var(--ink-soft); line-height:1.35; }
+/* Myna, rebuilt from its own room: the dictation card and the words it has learned. */
+.myna-art{ position:absolute; inset:0; z-index:-2; display:flex; flex-direction:column; justify-content:flex-start; gap:12px; padding:9% 8% 44%; background:#f3a486; color:#1b1a1f; }
+.myna-card{ background:#fffaf3; border-radius:14px; padding:12px 12px 18px; box-shadow:0 10px 30px rgba(120,40,20,.18); }
+.myna-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; font:600 11px/1 var(--font); }
+.myna-key kbd,.myna-words kbd{ font:600 11px/1 var(--font); border:1.5px solid #1b1a1f; border-radius:99px; padding:3px 7px; margin-left:4px; }
+.myna-talk{ display:inline-flex; align-items:center; gap:6px; padding:6px 6px 6px 10px; border-radius:99px; background:#1b1a1f; color:#fffaf3; }
+.myna-talk i{ width:13px; height:13px; border-radius:50%; background:#e8553a; }
+.myna-card p{ margin-top:16px; font-family:var(--display); font-size:clamp(26px,2.4vw,34px); line-height:1.02; letter-spacing:-.01em; }
+.myna-words{ display:flex; flex-wrap:wrap; gap:6px; }
+.myna-words kbd{ margin:0; }
+
+.how{ margin-top:18px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.step{ display:grid; grid-template-columns:132px 1fr; gap:16px; align-items:center; padding:10px; border-radius:var(--r); background:var(--surface); }
+.step-art{ position:relative; aspect-ratio:4/3; border-radius:7px; overflow:hidden; background:#0a0b10; }
+.step-art img{ width:100%; height:100%; object-fit:cover; }
+.idea{ position:absolute; inset:0; display:grid; place-items:center; padding:10px; background:radial-gradient(120% 90% at 80% 10%,#2a2c3c,#14161e 70%); }
+.idea p{ font-family:var(--display); font-style:italic; font-size:14px; line-height:1.1; }
+.mini-strip{ position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:3px; }
+.mini-strip span{ position:relative; }
+.mini-strip span img{ border-radius:2px; }
+.mini-strip svg{ position:absolute; inset:-8%; width:116%; height:116%; overflow:visible; }
+.code-tag{ position:absolute; left:6px; bottom:6px; padding:5px 6px; border-radius:3px; background:rgba(14,16,22,.85); color:var(--amber); font:700 10px/1 ui-monospace,Consolas,monospace; }
+.step b{ display:block; font-family:var(--display); font-weight:400; font-style:italic; color:var(--red); font-size:28px; line-height:1; }
+.step h3{ margin-top:4px; font-weight:700; font-size:16px; line-height:1.25; }
+
+.filterbar{ position:sticky; top:var(--nav-h); z-index:20; margin-top:14px; padding:10px 0; background:linear-gradient(180deg,var(--bg) 70%,rgba(14,16,22,0)); }
+.chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+.chips::-webkit-scrollbar{ display:none; }
+.chips button{ flex:none; padding:10px 14px; border-radius:99px; background:var(--surface); color:var(--ink-soft); font-size:13px; font-weight:700; }
+.chips button i{ margin-left:6px; font-style:normal; font-weight:500; color:var(--muted); }
+.chips button[aria-pressed="true"]{ background:var(--ink); color:var(--bg); }
+.chips button[aria-pressed="true"] i{ color:#5b5862; }
+.grid{ margin-top:6px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.tile{ display:block; border-radius:10px; overflow:hidden; background:var(--surface); transition:background .25s; }
+.tile[hidden],.more[hidden]{ display:none; }
+.tile:hover{ background:var(--surface-2); }
+.tile-img{ position:relative; display:block; aspect-ratio:16/10; overflow:hidden; }
+.tile-img img{ width:100%; height:100%; object-fit:cover; }
+.tile.tall .tile-img img{ object-position:50% 25%; }
+.tile-tag{ position:absolute; top:7px; left:7px; z-index:1; padding:4px 7px; border-radius:3px; background:rgba(14,16,22,.82); color:var(--amber); font-size:9.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.tile-name{ display:block; padding:9px 11px 11px; font-size:12.5px; font-weight:600; line-height:1.25; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.more{ display:block; width:100%; margin-top:14px; padding:16px; border-radius:var(--r); background:var(--surface); color:var(--ink); font-size:14px; font-weight:700; }
+
+/* ===========================================================================
+   6-7. QUESTIONS AND SAY HI (desktop: the editorial layout)
+   =========================================================================== */
+.section{ position:relative; isolation:isolate; padding-top:clamp(72px,11vw,160px); }
+h2.title{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(40px,6vw,96px); line-height:.95; letter-spacing:-.015em; }
+.faq{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(30px,5vw,80px); align-items:start; }
+.qs{ border-top:1px solid var(--line); }
+.q{ border-bottom:1px solid var(--line); }
+.q summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:18px; padding:20px 0; font-family:var(--display); font-size:clamp(22px,2vw,30px); line-height:1.1; }
+.q summary::-webkit-details-marker{ display:none; }
+.q summary i{ flex:none; position:relative; width:18px; height:18px; }
+.q summary i::before,.q summary i::after{ content:""; position:absolute; left:0; top:8px; width:18px; height:2px; background:var(--amber); transition:transform .3s ease; }
+.q summary i::after{ transform:rotate(90deg); }
+.q[open] summary i::after{ transform:rotate(0); }
+.ans{ padding:0 0 22px; max-width:58ch; color:var(--ink-soft); }
+.ans p + p{ margin-top:12px; }
+.ans .bio-meta{ color:var(--muted); font-size:13px; }
+.ans a{ color:var(--ink); border-bottom:1px solid rgba(233,184,114,.5); }
+.ans a:hover{ color:var(--amber); }
+.cta{ text-align:center; scroll-margin-top:var(--nav-h); }
+.cta .wrap{ padding-bottom:clamp(200px,24vw,300px); }
+.cta .loose{ margin:0 auto; max-width:760px; }
+.cta-btns{ margin-top:clamp(28px,4vw,48px); display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+.cta .btn{ padding:17px 26px; font-size:16px; }
+.cta-sub{ margin-top:22px; font-size:14px; color:var(--muted); }
+.cta-sub a{ color:var(--ink); border-bottom:1.5px solid var(--amber); padding-bottom:2px; }
+.foot{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:20px var(--pad) 26px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+.foot nav{ display:flex; flex-wrap:wrap; gap:8px 16px; }
+.foot nav a{ color:var(--ink-soft); }
+.foot nav a:hover{ color:var(--ink); }
+/* Phone only: "Email me / Book a call", once the first screen has gone. */
+.dock{ display:none; }
 
 /* ===========================================================================
    THE REEL
-   Opening a style is one continuous move: the panel grows to fill the screen
+   Opening a style is one continuous move: the door grows to fill the screen
    while its poster shrinks into the first film's frame. No fade, no reset.
    =========================================================================== */
 .reel{ position:fixed; inset:0; z-index:60; visibility:hidden; background:var(--bg); transform-origin:50% 50%; }
@@ -265,34 +308,35 @@ img{ display:block; max-width:100%; }
   position:absolute; z-index:4; inset:0 0 auto;
   height:var(--nav-h); padding:0 var(--pad);
   display:flex; align-items:center; gap:24px;
-  background:linear-gradient(180deg,rgba(10,9,8,.88),rgba(10,9,8,0));
+  background:linear-gradient(180deg,rgba(14,16,22,.9),rgba(14,16,22,0));
   opacity:0; transform:translateY(-16px);
   transition:opacity .3s ease,transform .6s var(--spring);
 }
 .reel.settled .reel-bar{ opacity:1; transform:none; }
-.reel-name{ flex:none; color:var(--red); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.reel-name{ flex:none; color:var(--amber); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
 .reel-tabs{ flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
 .reel-tabs::-webkit-scrollbar{ display:none; }
 .reel-tab{ flex:none; padding:7px 12px; border:1px solid transparent; border-radius:999px; color:var(--ink-soft); font-size:12px; font-weight:640; transition:color .2s ease,border-color .2s ease; }
 .reel-tab b{ margin-left:5px; font-size:10px; font-weight:640; opacity:.6; }
 .reel-gap{ flex:none; width:1px; margin:6px 8px; background:var(--line); }
 .reel-tab:hover{ color:var(--ink); }
-.reel-tab[aria-pressed="true"]{ color:var(--ink); border-color:var(--line); background:rgba(243,238,232,.06); }
+.reel-tab[aria-pressed="true"]{ color:var(--ink); background:rgba(233,184,114,.1); border-color:rgba(233,184,114,.35); }
 .reel-close{ flex:none; padding:8px 0 5px; border-bottom:2px solid currentColor; font-size:13px; font-weight:680; }
-.reel-close:hover{ color:var(--red); }
+.reel-close:hover{ color:var(--amber); }
 /* Five seconds into a film, if more wait in this style, a hint rises to say so. */
 .reel-hint{
   position:absolute; z-index:5; left:50%; bottom:calc(22px + env(safe-area-inset-bottom,0px));
   display:flex; align-items:center; gap:9px;
   padding:10px 17px; border:1px solid var(--line); border-radius:999px;
-  background:rgba(10,9,8,.8); color:var(--ink);
+  background:rgba(14,16,22,.8); color:var(--ink);
   font-size:12px; font-weight:650; letter-spacing:.02em; white-space:nowrap;
   opacity:0; pointer-events:none; transform:translate(-50%,26px);
   transition:opacity .3s ease,transform .7s var(--spring);
 }
 .reel-hint.show{ opacity:1; pointer-events:auto; transform:translate(-50%,0); }
-.reel-hint b{ color:var(--red); font-weight:720; }
-.reel-hint i{ display:inline-block; color:var(--red); font-style:normal; animation:nudge 1.6s var(--spring) infinite; }
+.reel-hint b{ color:var(--amber); font-weight:720; }
+.reel-hint i{ display:inline-block; color:var(--amber); font-style:normal; animation:nudge 1.6s var(--spring) infinite; }
+@keyframes nudge{ 0%,55%,100%{ transform:none; } 70%{ transform:translateY(5px); } }
 
 /* A tool, working: one room of rooms.html under the same bar as the reel. */
 .room-view{ position:fixed; inset:0; z-index:61; visibility:hidden; background:var(--bg); }
@@ -304,7 +348,7 @@ img{ display:block; max-width:100%; }
 .slide{ position:relative; height:100%; overflow:hidden; scroll-snap-align:start; scroll-snap-stop:always; }
 .slide-bg{
   position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px); max-width:none;
-  object-fit:cover; filter:blur(30px) brightness(.3) saturate(1.2);
+  object-fit:cover; filter:blur(30px) brightness(.4);
 }
 .slide-body{
   position:relative; z-index:1;
@@ -334,132 +378,121 @@ img{ display:block; max-width:100%; }
 .slide.is-on .slide-copy > :nth-child(5){ transition-delay:.2s; }
 .slide.is-on .slide-copy > :nth-child(6){ transition-delay:.25s; }
 .slide.is-on .slide-copy > :nth-child(7){ transition-delay:.3s; }
-.slide-count{ color:var(--red); font-size:11px; font-weight:700; letter-spacing:.16em; }
-.slide-title{ margin-top:14px; font-size:clamp(34px,3.8vw,64px); font-weight:820; font-stretch:var(--cond); letter-spacing:-.035em; line-height:.94; text-wrap:balance; }
+.slide-count{ color:var(--amber); font-size:11px; font-weight:700; letter-spacing:.18em; }
+.slide-title{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(40px,4.4vw,74px); letter-spacing:-.01em; line-height:.98; text-wrap:balance; }
 .slide-desc{ margin-top:12px; color:var(--ink-soft); font-size:11px; font-weight:680; letter-spacing:.14em; text-transform:uppercase; }
 .slide-process{ margin-top:16px; max-width:40ch; color:var(--ink-soft); font-size:14px; }
 .slide-credit{ margin-top:10px; color:var(--ink-soft); font-size:13px; }
-.slide-credit a{ color:var(--red); border-bottom:1px solid rgba(208,90,96,.4); }
-.slide-credit a:hover{ border-color:var(--red); }
-.slide-play{ margin-top:26px; }
-.slide-play svg{ width:15px; }
-.slide-play[aria-pressed="true"]{ background:transparent; color:var(--red); }
+.slide-credit a{ color:var(--amber); border-bottom:1px solid rgba(233,184,114,.4); }
+.slide-credit a:hover{ border-color:var(--amber); }
+.slide-play{ margin-top:26px; font-size:13px; padding:13px 20px; }
+.slide-play svg{ width:15px; height:15px; fill:currentColor; }
+.slide-play[aria-pressed="true"]{ background:transparent; color:var(--amber); }
 .slide-frame:not(.has-sound){ cursor:default; }
 .slide-next{ margin-top:28px; color:var(--muted); font-size:12px; }
 
 /* ===========================================================================
-   SECTIONS
+   NARROW DESKTOP
    =========================================================================== */
-.section{ position:relative; padding:clamp(96px,12vw,180px) var(--pad); }
-.wrap{ max-width:1300px; margin:0 auto; }
-.section .loose{ margin-top:22px; }
-.rise{ opacity:0; transform:translateY(36px); transition:opacity .6s ease,transform 1s var(--spring); }
-.rise.in{ opacity:1; transform:none; }
-
-.about-grid{ margin-top:clamp(36px,5vw,64px); display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(32px,6vw,96px); align-items:start; }
-.bio-lead{ font-size:clamp(24px,2.6vw,38px); font-weight:650; font-stretch:85%; line-height:1.16; letter-spacing:-.015em; }
-.bio-lead em{ font-style:normal; color:var(--red); }
-.bio p + p{ margin-top:16px; }
-.bio p:not(.bio-lead){ color:var(--ink-soft); font-size:17px; }
-.bio .bio-meta{ color:var(--muted); font-size:13px; }
-.stats{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line-soft); }
-.stat{ padding:22px 0; border-bottom:1px solid var(--line-soft); }
-.stat:nth-child(odd){ padding-right:20px; }
-.stat:nth-child(even){ padding-left:20px; border-left:1px solid var(--line-soft); }
-.stat dt{ font-size:clamp(44px,5.4vw,76px); font-weight:820; font-stretch:var(--cond); letter-spacing:-.04em; line-height:1; }
-.stat dd{ margin-top:10px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-/* Numbers land like a slot reel, as in the investor films. */
-.roll-row{ display:flex; align-items:flex-end; white-space:pre; }
-.roll{ display:inline-block; height:1em; overflow:hidden; }
-.roll b{ display:block; font-weight:inherit; transition:transform 1.5s var(--spring); transition-delay:var(--delay,0s); }
-.roll b span{ display:block; height:1em; }
-.stats.in .roll b{ transform:translateY(calc(var(--to) * -1em)); }
-.unit{ font-size:.4em; font-stretch:90%; letter-spacing:0; padding:0 0 .12em .1em; color:var(--ink-soft); }
-.craft{ margin-top:clamp(40px,5vw,72px); padding-top:24px; border-top:1px solid var(--line-soft); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
-.craft dt{ color:var(--red); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-.craft dd{ margin-top:8px; color:var(--ink-soft); font-size:15px; }
-
-/* Index: every film and tool as a plain list, three columns. Lines between items, never down a side. */
-.index-grid{ margin-top:clamp(36px,5vw,64px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(28px,4vw,64px); align-items:start; }
-.index-col h3{ color:var(--red); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
-.index-list{ margin-top:14px; list-style:none; padding:0; }
-.index-list ul{ list-style:none; padding:0; }
-.index-style + .index-style{ margin-top:26px; }
-.index-style h4{ padding-bottom:8px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-.index-list li li,.index-list.tools > li{ border-top:1px solid var(--line-soft); }
-.index-list li li a,.index-list.tools > li{ display:block; padding:11px 0 12px; }
-.index-list b{ display:block; font-size:19px; font-weight:400; line-height:1.15; transition:color .2s ease; }
-.index-list a:hover b{ color:var(--red); }
-.index-list .meta{ display:block; margin-top:4px; color:var(--muted); font-size:12px; }
-.index-list.tools p{ margin-top:4px; color:var(--ink-soft); font-size:14px; line-height:1.45; }
-.index-list .out{ display:inline-block; margin-top:6px; color:var(--ink-soft); font-size:12px; font-weight:620; border-bottom:1px solid var(--line); }
-.index-list .out:hover{ color:var(--ink); }
-/* Questions: two columns of short answers. */
-.faq-list{ margin-top:clamp(36px,5vw,64px); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,44px) clamp(32px,5vw,80px); }
-.faq-list > div{ padding-top:18px; border-top:1px solid var(--line-soft); }
-.faq-list dt{ font-size:clamp(22px,2vw,28px); line-height:1.15; }
-.faq-list dd{ margin:10px 0 0; color:var(--ink-soft); font-size:16px; line-height:1.55; }
-.faq-list dd a{ color:var(--ink); border-bottom:1px solid var(--line); }
-.faq-list dd a:hover{ color:var(--red); }
-
-.contact-line{ margin-top:26px; color:var(--ink-soft); font-size:clamp(22px,2.4vw,34px); font-weight:650; font-stretch:85%; }
-.email{ display:inline-block; margin-top:22px; padding-bottom:4px; border-bottom:3px solid var(--red); font-size:clamp(24px,3.4vw,52px); font-weight:780; font-stretch:80%; letter-spacing:-.025em; transition:color .2s ease; }
-.email:hover{ color:var(--red); }
-.contact-btns{ margin-top:30px; display:flex; flex-wrap:wrap; gap:12px; }
-.socials{ margin-top:44px; display:flex; flex-wrap:wrap; gap:10px 26px; color:var(--ink-soft); font-size:13px; font-weight:620; }
-.socials a:hover{ color:var(--ink); }
-.foot{ padding:28px var(--pad) 34px; border-top:1px solid var(--line-soft); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; color:var(--muted); font-size:12px; }
-.foot a{ color:var(--ink-soft); border-bottom:1px solid var(--line); }
-.foot a:hover{ color:var(--ink); }
+@media(max-width:1100px) and (min-width:761px){
+  .row{ grid-template-columns:150px minmax(0,1fr); gap:18px; }
+  .proof{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .how{ grid-template-columns:1fr; }
+  .grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
 
 /* ===========================================================================
-   SMALL SCREENS
+   PHONE: the cards-and-rails layout
+   Every row is a native swipe rail (scroll-snap); nothing listens to scroll.
    =========================================================================== */
 @media(max-width:760px){
+  :root{ --nav-h:54px; }
+  .d-only{ display:none; }
+  .p-only{ display:inline; }
+  .nav .p-only{ display:block; }
+  .nav .mono.p-only{ display:grid; }
   .nav-links .hide-s{ display:none; }
-  .wordmark span{ display:none; }
-  /* The open row lays its doors two across; a slim row keeps them in one line. */
-  .poisons{ gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); }
-  .row.open .poison:nth-child(3):last-child{ grid-column:1 / -1; }
-  .row.slim .poisons{ grid-template-columns:repeat(var(--n,3),minmax(0,1fr)); grid-auto-rows:auto; }
-  .row.slim .poison{ padding:6px 8px; }
-  .doors .row.slim .poison-name{ font-size:15px; letter-spacing:-.01em; }
-  .row.slim .poison-count{ display:none; }
-  .row.open .poison{ --tilt:0deg; --ty:0px; padding:10px; }
-  .row .poison-name{ font-size:clamp(20px,6vw,28px); }
-  .poison-num{ top:8px; left:8px; padding:3px 7px 2px; font-size:10px; }
-  .poison-count{ top:8px; right:8px; padding:3px 7px 2px; font-size:10px; }
-  .poison-line,.poison-go,.tier-note{ display:none; }
-  .doors{ gap:8px; }
-  .pick-foot{ font-size:11px; }
-  .pick-foot .scroll-cue{ display:none; }
+  .label::before{ display:none; }
+  .label{ font-size:12px; letter-spacing:.16em; text-wrap:balance; }
+  .hero{ padding:calc(var(--nav-h) + 16px) 0 8px; }
+  .hero .loose{ margin-top:10px; }
+  .tabs{ display:flex; gap:4px; width:100%; margin-top:20px; padding:4px; border-radius:99px; background:rgba(14,16,22,.72); }
+  .tabs button{ flex:1; padding:10px 6px; border-radius:99px; color:var(--ink-soft); font-size:12.5px; font-weight:700; white-space:nowrap; transition:background .25s,color .25s; }
+  .tabs button[aria-selected="true"]{ background:var(--ink); color:var(--bg); }
+  .rows{ display:block; margin-top:14px; }
+  .row{ display:block; }
+  .row:not(.on){ display:none; }
+  .row-title{ display:none; }
+  .rail{ grid-auto-columns:70%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    margin:0 calc(var(--pad) * -1); padding:2px var(--pad) 12px; scroll-padding:0 var(--pad); scrollbar-width:none; }
+  .rail::-webkit-scrollbar,.proof::-webkit-scrollbar,.feat::-webkit-scrollbar{ display:none; }
+  .door{ height:auto; aspect-ratio:3/4; scroll-snap-align:start; border-radius:4px; box-shadow:0 12px 28px rgba(5,6,10,.45); }
+  .door-name{ font-size:26px; }
+
+  .sec{ padding-top:44px; }
+  .proof{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:46%; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    margin:14px calc(var(--pad) * -1) 0; padding:2px var(--pad) 10px; scroll-padding:0 var(--pad); scrollbar-width:none; }
+  .stat{ scroll-snap-align:start; }
+  .stat-body{ padding:12px 12px 14px; }
+  .stat-big{ font-size:38px; }
+  .stat-small{ font-size:12.5px; }
+  .feat{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:80%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    margin:14px calc(var(--pad) * -1) 0; padding:2px var(--pad) 10px; scroll-padding:0 var(--pad); scrollbar-width:none; }
+  .story{ scroll-snap-align:start; }
+  .story-name{ font-size:36px; }
+  .how{ grid-template-columns:1fr; gap:8px; margin-top:14px; }
+  .step{ grid-template-columns:112px 1fr; }
+  .filterbar{ margin-top:8px; }
+  .chips{ margin:0 calc(var(--pad) * -1); padding:0 var(--pad); }
+  .grid{ grid-template-columns:1fr 1fr; gap:10px; }
+
+  /* Questions as a card of folded rows, then the closing card. */
+  .section{ padding-top:44px; }
+  .faq{ grid-template-columns:1fr; gap:0; }
+  .faq .label{ display:none; }
+  h2.title{ margin-top:0; font-size:clamp(30px,8vw,40px); line-height:1; letter-spacing:-.01em; }
+  .qs{ margin-top:14px; padding:0 16px; border:0; border-radius:var(--r); background:var(--surface); }
+  .q{ border:0; }
+  .q + .q{ border-top:1px solid var(--line); }
+  .q summary{ gap:16px; padding:15px 0; font-family:var(--font); font-weight:700; font-size:15px; line-height:1.3; }
+  .q summary i{ width:28px; height:28px; border-radius:50%; background:rgba(241,230,210,.08); }
+  .q summary i::before,.q summary i::after{ left:9px; top:13px; width:10px; }
+  .ans{ padding:0 0 18px; font-size:14.5px; }
+  .cta{ padding-top:40px; }
+  .cta .wrap{ padding-top:30px; padding-bottom:170px; }
+  .cta-btns{ display:grid; gap:10px; margin-top:26px; }
+  .cta .btn{ padding:14px 22px; font-size:15px; }
+  .cta-sub{ margin-top:16px; }
+  .foot{ flex-direction:column; padding-bottom:96px; }
+  .dock{ display:grid; grid-template-columns:1fr 1fr; gap:8px; position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); z-index:40;
+    padding:6px; border-radius:99px; background:#1b1e27; box-shadow:0 14px 40px rgba(0,0,0,.5);
+    transform:translateY(140%); transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+  .dock.on{ transform:none; }
+  .dock .btn{ padding:12px 10px; font-size:14px; border:0; }
+  .dock .btn:not(.btn-red){ background:rgba(241,230,210,.1); }
+
   .slide-body,.slide.is-portrait .slide-body,.slide.is-square .slide-body{ grid-template-columns:1fr; justify-items:center; align-content:center; gap:18px; padding:calc(var(--nav-h) + 8px) var(--pad) 28px; }
   .slide-frame{ width:100%; }
   .slide.is-portrait .slide-frame{ height:min(56dvh,560px); }
   .slide.is-square .slide-frame{ width:100%; height:auto; max-width:56dvh; }
   .slide-copy{ width:100%; }
-  .slide-title{ margin-top:10px; font-size:clamp(28px,8vw,40px); }
+  .slide-title{ margin-top:10px; font-size:clamp(30px,8.4vw,42px); }
   .slide-process,.slide-next,.reel-name{ display:none; }
   .slide-play{ margin-top:18px; }
-  .about-grid{ grid-template-columns:1fr; }
-  .craft{ grid-template-columns:1fr; }
-  .index-grid,.faq-list{ grid-template-columns:1fr; }
 }
 
 /* ===========================================================================
    TOUCH SCREENS: the light build
-   No grain layer, no blur or greyed-out doors, no blurred film backdrops, and
-   short, snappy timings. The hand lettering keeps its full motion.
+   No grain layer, no blurred film backdrops, short snappy timings.
    =========================================================================== */
 html.lite body::after{ display:none; animation:none; }
 .lite .slide-bg{ display:none; }
-.lite .slide{ background:radial-gradient(130% 70% at 50% 16%,#1c1715,var(--bg) 72%); }
+.lite .slide{ background:radial-gradient(130% 70% at 50% 16%,#1b1e29,var(--bg) 72%); }
 .lite .slide-frame{ box-shadow:0 0 0 1px var(--line-soft); }
-.lite .poison{ box-shadow:0 10px 26px rgba(0,0,0,.45); transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .15s ease; }
-.lite .poison:active{ transform:translateY(var(--ty)) rotate(var(--tilt)) scale(.97); }
-.lite .poison-media img{ transition:none; }
+.lite .door{ transition:transform .22s cubic-bezier(.2,.8,.2,1); }
+.lite .door:active{ transform:scale(.97); }
+.lite .story > img,.lite .story > video{ transition:none; }
 .lite .slide-copy > *{ transition:opacity .16s ease,transform .26s cubic-bezier(.2,.8,.2,1); transition-delay:0s !important; }
-.lite .rise{ transition:opacity .25s ease,transform .4s cubic-bezier(.2,.8,.2,1); }
 .lite .reel-bar{ transition:opacity .12s ease,transform .22s cubic-bezier(.2,.8,.2,1); }
 .lite .reel-hint{ transition:opacity .16s ease,transform .26s cubic-bezier(.2,.8,.2,1); }
 .lite .btn{ transition:transform .15s ease,background .15s ease; }
@@ -468,10 +501,10 @@ html.lite body::after{ display:none; animation:none; }
 @media(prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation:none !important; transition:none !important; }
-  .rise,.slide-copy > *,.reel-bar{ opacity:1; transform:none; }
+  .slide-copy > *,.reel-bar{ opacity:1; transform:none; }
 }
 </style>
-<link rel="stylesheet" href="assets/css/films-skin.css?v=20261218b" />
+<link rel="stylesheet" href="assets/css/films-skin.css?v=20261218j" />
 <!-- Structured data, written by tools/build_seo.py from config.js. Do not edit by hand. -->
 <!-- seo:jsonld -->
 <script type="application/ld+json">
@@ -1400,124 +1433,187 @@ html.lite body::after{ display:none; animation:none; }
 <!-- /seo:jsonld -->
 </head>
 <body>
-<a class="skip" href="#pick">Skip to the work</a>
+<a class="skip" href="#films">Skip to the work</a>
 
 <header class="nav">
-  <a class="wordmark" href="#pick" aria-label="Aniket Shaw, home">ANIKET <span>// creative engineer</span></a>
+  <a class="wordmark" href="#top" aria-label="Aniket Shaw, home"><span class="d-only">ANIKET <i>// creative engineer</i></span><span class="mono p-only" aria-hidden="true">A</span><span class="p-only"><b>Aniket Shaw</b><small>creative engineer</small></span></a>
   <nav class="nav-links" aria-label="Primary">
     <a class="hide-s" href="#films" data-row-link="0">Films</a>
     <a class="hide-s" href="#tools" data-row-link="1">Tools</a>
-    <a class="hide-s" href="#about">About</a>
-    <a href="cv">Résumé</a>
+    <a class="hide-s" href="resume">Résumé</a>
     <a class="cta" href="#contact">Say hi</a>
   </nav>
 </header>
 
-<main>
-  <!-- The first screen. The section is tall and the stage inside it stays pinned:
-       scrolling hands the big size from one row of doors to the next (rows.js). -->
-  <section class="pick" id="pick" aria-labelledby="pickTitle">
-    <div class="stage" id="stage">
-      <div class="sky" id="sky" aria-hidden="true"></div>
-      <div class="pick-head">
-        <p class="label" id="pickLabel">Aniket Shaw / I write films in code and build the tools I make them with</p>
-        <h1 class="loose" id="pickTitle"><span class="sr" id="pickText">Creative engineer.</span></h1>
-        <script>
-        /* Hold the headline's space before it is lettered, so the doors do not jump down on load.
-           Same size rule as the lettering below: about 9 x the letter height per line, 1 or 2 lines. */
-        (function(){
-          var t = document.getElementById("pickTitle"), w = innerWidth, h = innerHeight;
-          var max = w <= 760 ? Math.min(78, h * .085) : Math.min(130, h * .12);
-          var room = t.parentNode.clientWidth || (w - 40);
-          t.style.minHeight = Math.round(max * (9 * max > room ? 2.33 : 1.13)) + "px";
-        })();
-        </script>
+<main id="top">
+  <!-- 1. The first screen: the headline and the work in three rows of doors.
+       Desktop: row labels on the left, a static grid of doors. Phone: three tabs over one swipe rail. -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="label" id="heroLabel"><span><span class="d-only">Aniket Shaw / </span>I write films in code and build the tools I make them with</span></p>
+      <h1 class="loose" id="heroTitle"><span class="sr" id="heroText">Creative engineer.</span></h1>
+      <script>
+      /* Hold the headline's space before it is lettered, so the doors do not jump down on load.
+         Same size rule as the lettering below: about 9 x the letter height per line, 1 or 2 lines. */
+      (function(){
+        var t = document.getElementById("heroTitle"), w = innerWidth, h = innerHeight;
+        var max = w <= 760 ? 70 : Math.min(150, h * .15);
+        var room = t.parentNode.clientWidth || (w - 40);
+        t.style.minHeight = Math.round(max * (9 * max > room ? 2.33 : 1.13)) + "px";
+      })();
+      </script>
+      <div class="tabs" id="tabs" role="tablist" aria-label="The work">
+        <button type="button" role="tab" id="tab-films" aria-controls="films" aria-selected="true">Films in code</button>
+        <button type="button" role="tab" id="tab-tools" aria-controls="tools" aria-selected="false" tabindex="-1">Tools I built</button>
+        <button type="button" role="tab" id="tab-hand" aria-controls="hand" aria-selected="false" tabindex="-1">Cut by hand</button>
       </div>
-      <div class="doors" id="poisons">
-        <div class="row" id="films">
-          <p class="tier"><button type="button" id="tierCode"><b>Films written in code</b></button></p>
-          <div class="poisons" id="poisonsCode" role="group" aria-labelledby="tierCode"></div>
+      <div class="rows" id="rows">
+        <div class="row on" id="films">
+          <h2 class="row-title"><b id="countCode">23 films</b>Films written in code</h2>
+          <div class="rail" id="railCode" role="group" aria-label="Films written in code"></div>
         </div>
         <div class="row" id="tools">
-          <p class="tier"><button type="button" id="tierTools"><b>Tools I built</b><span class="tier-note"> / each one works on the page</span></button></p>
-          <div class="poisons" id="poisonsTools" role="group" aria-labelledby="tierTools"></div>
+          <h2 class="row-title"><b id="countTools">9 tools</b>Tools I built</h2>
+          <div class="rail" id="railTools" role="group" aria-label="Tools I built"></div>
         </div>
         <div class="row" id="hand">
-          <p class="tier"><button type="button" id="tierHand"><b>Cut by hand</b></button></p>
-          <div class="poisons" id="poisonsHand" role="group" aria-labelledby="tierHand"></div>
+          <h2 class="row-title"><b id="countHand">15 films</b>Cut by hand</h2>
+          <div class="rail" id="railHand" role="group" aria-label="Cut by hand"></div>
         </div>
-      </div>
-      <div class="pick-foot">
-        <p id="pickMeta">23 films written in code / 9 tools built / 3+ yrs editing / Kolkata, IST</p>
-        <a class="scroll-cue" href="#about">Scroll for the rest <i aria-hidden="true">↓</i></a>
       </div>
     </div>
   </section>
 
-  <section class="section about" id="about" aria-labelledby="aboutTitle">
+  <!-- 2. In numbers: true numbers only (config.js rooms, llms.txt, cv.html). -->
+  <section class="sec" aria-labelledby="proofTitle">
     <div class="wrap">
-      <p class="label">About</p>
-      <h2 class="loose" id="aboutTitle"><span class="sr">Hi, I'm Aniket.</span></h2>
-      <div class="about-grid">
-        <div class="bio rise" id="bio"><!-- seo:bio -->
+      <div class="head"><h2 id="proofTitle">In <em>numbers</em></h2></div>
+      <div class="proof">
+        <a class="stat" href="/work/shorts" data-film="client-short-01"><span class="stat-img"><img src="assets/posters/client-short-01.webp" style="object-position:50% 62%" alt="" loading="lazy" decoding="async" /></span><span class="stat-body"><span class="stat-big">2.6M+</span><span class="stat-small">peak views on my edits</span></span></a>
+        <a class="stat" href="/work/wapsi" data-room="wapsi"><span class="stat-img"><img src="assets/stills/room-wapsi.webp" style="object-position:8% 55%" alt="" loading="lazy" decoding="async" /></span><span class="stat-body"><span class="stat-big">Top 250</span><span class="stat-small">of 10,000+ in Build What Moves India</span></span></a>
+        <a class="stat" href="/work/satquery-ai" data-room="sat"><span class="stat-img"><img src="assets/stills/room-sat.webp" style="object-position:20% 60%" alt="" loading="lazy" decoding="async" /></span><span class="stat-body"><span class="stat-big">2</span><span class="stat-small">ISRO problem statements, SIH 2026</span></span></a>
+        <a class="stat" href="/work/a-stack" data-room="astack"><span class="stat-img"><img src="assets/stills/room-astack.webp" style="object-position:42% 62%" alt="" loading="lazy" decoding="async" /></span><span class="stat-body"><span class="stat-big">584</span><span class="stat-small">lessons my agents keep</span></span></a>
+        <a class="stat" href="/work/campuscore" data-room="campus"><span class="stat-img"><img src="assets/stills/room-campus.webp" style="object-position:30% 40%" alt="" loading="lazy" decoding="async" /></span><span class="stat-body"><span class="stat-big">3rd</span><span class="stat-small">GDG on Campus TechSprint 2025</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Three stories. The loops are small, silent and play only while on screen. -->
+  <section class="sec" id="stories" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="head"><h2 id="storyTitle">Three <em>stories</em></h2></div>
+      <div class="feat">
+        <a class="story" href="/work/3d-animation" data-film="halfway-to-paris">
+          <video muted playsinline loop preload="none" disablepictureinpicture poster="assets/stills/htp-110.webp" data-src="assets/films/loops/halfway-to-paris.mp4" aria-hidden="true"></video>
+          <span class="story-body"><span class="story-kind">Film in code</span><span class="story-name">Halfway to Paris</span><span class="story-line">A long-distance call, in low-poly 3D written in code.</span></span>
+        </a>
+        <a class="story" href="/work/myna" data-room="myna">
+          <span class="myna-art" aria-hidden="true"><span class="myna-card"><span class="myna-top"><span class="myna-key">Hold <kbd>Space</kbd></span><span class="myna-talk">Hold and talk <i></i></span></span><p>Hold, and it writes what I said.</p></span><span class="myna-words"><kbd>Myna</kbd><kbd>Wapsi</kbd><kbd>Higgsfield</kbd><kbd>Parakeet</kbd></span></span>
+          <span class="story-body"><span class="story-kind">Tool</span><span class="story-name">Myna</span><span class="story-line">Dictation that gets my names right. Talk, and it types.</span></span>
+        </a>
+        <a class="story" href="/work/satquery-ai" data-room="sat">
+          <video muted playsinline loop preload="none" disablepictureinpicture poster="assets/stills/sq-20.webp" data-src="assets/films/loops/satquery.mp4" aria-hidden="true"></video>
+          <span class="story-body"><span class="story-kind">Hackathon</span><span class="story-name">SatQuery AI</span><span class="story-line">Ask a satellite image a question. Built for ISRO at SIH 2026.</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How I work -->
+  <section class="sec" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="head"><h2 id="howTitle">How I <em>work</em></h2></div>
+      <div class="how">
+        <div class="step">
+          <div class="step-art"><div class="idea"><p>A long-distance couple on a call, and a Paris trip she doesn't see coming.</p></div></div>
+          <div><b>1</b><h3>I write the idea</h3></div>
+        </div>
+        <div class="step">
+          <div class="step-art"><img src="assets/stills/htp-30.webp" alt="A frame of Halfway to Paris" loading="lazy" decoding="async" /><span class="code-tag">&lt;/&gt; code</span></div>
+          <div><b>2</b><h3>AI agents write every frame in code</h3></div>
+        </div>
+        <div class="step">
+          <div class="step-art"><div class="mini-strip">
+            <span><img src="assets/stills/htp-8.webp" alt="" loading="lazy" decoding="async" /></span>
+            <span><img src="assets/stills/htp-55.webp" alt="" loading="lazy" decoding="async" /><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M52 4 C84 3 98 22 97 50 C96 82 72 97 46 96 C18 95 3 76 4 48 C5 22 24 5 58 7" fill="none" stroke="#e8553a" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span>
+            <span><img src="assets/stills/htp-80.webp" alt="" loading="lazy" decoding="async" /></span>
+            <span><img src="assets/stills/htp-100.webp" alt="" loading="lazy" decoding="async" /></span>
+          </div></div>
+          <div><b>3</b><h3>I review it frame by frame</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Every film and tool. The tiles are written by tools/build_seo.py from config.js, so they are
+       readable without JavaScript; with it, a film opens the reel and a tool opens its room. -->
+  <section class="sec" id="all" aria-labelledby="allTitle">
+    <div class="wrap">
+      <div class="head"><h2 id="allTitle">Every film, <em>every tool</em></h2></div>
+      <div class="filterbar"><div class="chips" role="group" aria-label="Filter the work">
+        <button type="button" data-filter="all" aria-pressed="true">All<i></i></button>
+        <button type="button" data-filter="code" aria-pressed="false">Films in code<i></i></button>
+        <button type="button" data-filter="tools" aria-pressed="false">Tools<i></i></button>
+        <button type="button" data-filter="hand" aria-pressed="false">Cut by hand<i></i></button>
+      </div></div>
+      <!-- seo:index -->
+<div class="grid"><a class="tile" data-g="code" href="/work/3d-animation" data-work="0"><span class="tile-img"><img src="assets/posters/halfway-to-paris.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Halfway to Paris</span><span class="sr">: low-poly 3D / 2:00</span></a><a class="tile" data-g="code" href="/work/3d-animation" data-work="1"><span class="tile-img"><img src="assets/posters/blueberry-letters.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Blueberry Letters</span><span class="sr">: WebGL letter art / 0:58</span></a><a class="tile" data-g="tools" href="/work/myna" data-room="myna"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-myna.webp" style="object-position:0% 50%" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Myna</span><span class="sr">: Dictation for Windows and Android with a speech model fine-tuned on my voice. Free on Windows and Android; the Android keyboard is open source.</span></a><a class="tile" data-g="code" href="/work/3d-animation" data-work="2"><span class="tile-img"><img src="assets/posters/bunk-o-meter.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Bunk-o-Meter: Launch Film</span><span class="sr">: 2D comic animation / music / 0:56</span></a><a class="tile" data-g="tools" href="/work/review-room" data-room="review"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-review.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Review Room</span><span class="sr">: A review app for video: timecoded notes and drawings that the AI agent which made the cut reads and fixes. 108 notes closed, 69 of them by the agent.</span></a><a class="tile" data-g="hand" href="/work/ai-cinema" data-work="23"><span class="tile-img"><img src="assets/posters/anotherone.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Cinematic musical montage</span><span class="sr">: hero film / musical love story / 02:22</span></a><a class="tile" data-g="code" href="/work/3d-animation" data-work="3"><span class="tile-img"><img src="assets/posters/the-night-before.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">The Night Before</span><span class="sr">: hand-drawn animation / original score / 1:02</span></a><a class="tile" data-g="code" href="/work/3d-animation" data-work="4"><span class="tile-img"><img src="assets/posters/crossing.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Crossing</span><span class="sr">: Blender previs / 0:26</span></a><a class="tile" data-g="tools" href="/work/sloppy-studies" data-room="sloppy"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-sloppy.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Sloppy Studies</span><span class="sr">: Exam topics turned into short reels, every frame drawn in code. 87 reels, one exam question each.</span></a><a class="tile" data-g="code" href="/work/motion-graphics" data-work="5"><span class="tile-img"><img src="assets/posters/second-brain.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Second Brain</span><span class="sr">: motion design / voiceover / 0:31</span></a><a class="tile" data-g="tools" href="/work/satquery-ai" data-room="sat"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-sat.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">SatQuery AI</span><span class="sr">: Ask plain-language questions about a satellite image; it answers on your device and shows how it worked it out. ISRO problem statement 26167, Smart India Hackathon 2026.</span></a><a class="tile" data-g="hand" href="/work/ai-cinema" data-work="24"><span class="tile-img"><img src="assets/posters/ai-cinematic-01.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Cinematic AI Music Video</span><span class="sr">: reel_001 / text-to-video</span></a><a class="tile" data-g="code" href="/work/motion-graphics" data-work="6"><span class="tile-img"><img src="assets/posters/iso-v11.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">The Whole Programme</span><span class="sr">: isometric explainer / voiceover / 0:45</span></a><a class="tile" data-g="code" href="/work/motion-graphics" data-work="7"><span class="tile-img"><img src="assets/posters/satquery.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">SatQuery AI</span><span class="sr">: SIH 2026 / product demo / 5:03</span></a><a class="tile" data-g="tools" href="/work/beamlock-ai" data-room="beam"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-beam.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">BeamLock AI</span><span class="sr">: A tracker that keeps a camera locked on a moving laser beacon, and keeps predicting it when the beam is blocked. ISRO problem statement 26169, Smart India Hackathon 2026.</span></a><a class="tile" data-g="code" href="/work/motion-graphics" data-work="8"><span class="tile-img"><img src="assets/posters/beamlock.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">BeamLock AI</span><span class="sr">: SIH 2026 / explainer / my voice / 4:22</span></a><a class="tile" data-g="tools" href="/work/a-stack" data-room="astack"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-astack.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">A-stack</span><span class="sr">: The memory for my AI coding agents: a mistake corrected once becomes a rule every agent follows. 584 lessons kept, 184 commits in 25 days.</span></a><a class="tile" data-g="hand" href="/work/ai-cinema" data-work="25"><span class="tile-img"><img src="assets/posters/ai-cinematic-02.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Cinematic Motion Launch Trailer</span><span class="sr">: reel_002 / text-to-video</span></a><a class="tile" data-g="code" href="/work/motion-graphics" data-work="9"><span class="tile-img"><img src="assets/posters/claude-showreel.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Claude Showreel</span><span class="sr">: code motion design / 0:15</span></a><a class="tile" data-g="code" href="/work/motion-graphics" data-work="10"><span class="tile-img"><img src="assets/posters/automcp-launch.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">AutoMCP Launch Film</span><span class="sr">: launch film / voiceover / 0:54</span></a><a class="tile" data-g="tools" href="/work/bunk-o-meter" data-room="bunk"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-bunk.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Bunk-o-Meter</span><span class="sr">: An Android app that works out how many lectures you can miss and stay above 75% attendance. Android app, open source.</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="11"><span class="tile-img"><img src="assets/posters/sit-still.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Sit Still</span><span class="sr">: kinetic type / two voices / 0:40</span></a><a class="tile" data-g="tools" href="/work/wapsi" data-room="wapsi"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-wapsi.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Wapsi</span><span class="sr">: Explains a first salary&#x27;s tax form in plain words and works out what comes back. Top 250, Build What Moves India. Built with Abdul Basit Siddiqui.</span></a><a class="tile" data-g="hand" href="/work/ai-cinema" data-work="26"><span class="tile-img"><img src="assets/posters/ai-cinematic-03.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Cinematic AI Short: From Scratch</span><span class="sr">: reel_003 / text-to-video</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="12"><span class="tile-img"><img src="assets/posters/painting-relights.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">A Painting That Relights</span><span class="sr">: code painting / silent / 0:16</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="13"><span class="tile-img"><img src="assets/posters/study-one-circle.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">One Circle</span><span class="sr">: original film / silent / 0:42</span></a><a class="tile" data-g="tools" href="/work/campuscore" data-room="campus"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/stills/room-campus.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">CampusCore</span><span class="sr">: An assistant that answers from my college&#x27;s own material, with an exam mode. 3rd place, GDG on Campus TechSprint 2025.</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="14"><span class="tile-img"><img src="assets/posters/dessa-03.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Dessa 03</span><span class="sr">: kinetic type / voice call / 1:55</span></a><a class="tile" data-g="tools" href="/work/smaller-builds" data-room="more"><span class="tile-img"><span class="tile-tag">Tool</span><img src="assets/posters/tool-more.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Smaller builds</span><span class="sr">: MCQ Lens, Exam Quest, Groundtruth, MCPBuilder.ai and more small builds, with proof links.</span></a><a class="tile" data-g="hand" href="/work/ai-cinema" data-work="27"><span class="tile-img"><img src="assets/posters/ai-cinematic-04.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Cinematic AI Short II: Refined</span><span class="sr">: reel_004 / generative</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="15"><span class="tile-img"><img src="assets/posters/painting-wheat-field.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Wheat Field, Last Light</span><span class="sr">: code painting / loop / 0:08</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="16"><span class="tile-img"><img src="assets/posters/study-yellow-daisy.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Yellow Paper Daisy</span><span class="sr">: study after oxime.fx / silent / 0:21</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="17"><span class="tile-img"><img src="assets/posters/dessa-01.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Dessa 01</span><span class="sr">: kinetic type / voice call / 2:56</span></a><a class="tile tall" data-g="hand" href="/work/ai-cinema" data-work="28"><span class="tile-img"><img src="assets/posters/ai-cinematic-05.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">AI Concept Short</span><span class="sr">: reel_005 / vertical</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="18"><span class="tile-img"><img src="assets/posters/study-daisy.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Daisy</span><span class="sr">: study after oxime.fx / silent / 0:21</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="19"><span class="tile-img"><img src="assets/posters/two-voices.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Two Voices</span><span class="sr">: kinetic type / silent / 0:22</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="20"><span class="tile-img"><img src="assets/posters/study-techniques.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Technique Study</span><span class="sr">: eight finishes / silent / 0:34</span></a><a class="tile tall" data-g="hand" href="/work/shorts" data-work="29"><span class="tile-img"><img src="assets/posters/client-short-01.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">News Short: Cybersecurity Selloff</span><span class="sr">: client / caption anim</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="21"><span class="tile-img"><img src="assets/posters/endoftext.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">ENDOFTEXT</span><span class="sr">: procedural short / Python / 0:56</span></a><a class="tile" data-g="code" href="/work/experiments" data-work="22"><span class="tile-img"><img src="assets/posters/born.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">BORN</span><span class="sr">: procedural short / Python / 1:06</span></a><a class="tile tall" data-g="hand" href="/work/shorts" data-work="30"><span class="tile-img"><img src="assets/posters/client-short-02.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">News Short: Markets</span><span class="sr">: client / fast-cut</span></a><a class="tile tall" data-g="hand" href="/work/shorts" data-work="31"><span class="tile-img"><img src="assets/posters/client-short-03.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">News Short: Tech</span><span class="sr">: client / internet-native</span></a><a class="tile tall" data-g="hand" href="/work/ae-motion" data-work="32"><span class="tile-img"><img src="assets/posters/motion-01.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Motion Graphics: 01</span><span class="sr">: mograph / kinetic</span></a><a class="tile tall" data-g="hand" href="/work/ae-motion" data-work="33"><span class="tile-img"><img src="assets/posters/motion-02.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Motion Graphics: 02</span><span class="sr">: mograph / type</span></a><a class="tile tall" data-g="hand" href="/work/ae-motion" data-work="34"><span class="tile-img"><img src="assets/posters/motion-03.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Motion Graphics: 03</span><span class="sr">: mograph / loop</span></a><a class="tile" data-g="hand" href="/work/narrative" data-work="35"><span class="tile-img"><img src="assets/posters/narrative-longform.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Long-form: Motion + AI B-roll</span><span class="sr">: long-form / mograph</span></a><a class="tile" data-g="hand" href="/work/narrative" data-work="36"><span class="tile-img"><img src="assets/posters/narrative-shortform.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Short-form: Real B-roll, Text Anim &amp; Color Grade</span><span class="sr">: edit / grade</span></a><a class="tile tall" data-g="hand" href="/work/narrative" data-work="37"><span class="tile-img"><img src="assets/posters/narrative-gaming.webp" alt="" loading="lazy" decoding="async" /></span><span class="tile-name">Gaming News Short</span><span class="sr">: gaming / vertical</span></a></div>
+<!-- /seo:index -->
+      <button class="more" id="gridMore" type="button" hidden>Show all</button>
+    </div>
+  </section>
+
+  <!-- 6. Questions, folded shut. The About text is the first row; every answer is in the page. -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq">
+      <div>
+        <p class="label">Questions</p>
+        <h2 class="title" id="faqTitle"><span class="d-only">People <em>ask.</em></span><span class="p-only">Questions</span></h2>
+      </div>
+      <div class="qs" id="qs">
+        <details class="q" id="about"><summary><span>About me</span><i aria-hidden="true"></i></summary><div class="ans" id="bio"><!-- seo:bio -->
 <p>I&#x27;m Aniket, a creative engineer: I write films in code and build the tools I make them with. I direct AI coding agents through every frame: hand-lettered type on springs, low-poly 3D and motion design, rendered straight from code.</p>
 <p>The tools come from problems I actually had: a dictation app that gets my names right, a review room where notes on a cut go straight to the agent fixing it, exam topics turned into reels. Each one works on this page.</p>
 <p>I still cut by hand too: music films, short-form edits and narrative work for creators and brands. That work starts with performance, pacing and rhythm.</p>
 <p class="bio-meta">Based in Kolkata, IST / working in English and Hindi</p>
-<!-- /seo:bio --></div>
-        <dl class="stats rise" id="stats"></dl>
-      </div>
-      <dl class="craft rise" id="craft"></dl>
-    </div>
-  </section>
-
-  <!-- Every film and tool as plain links, and short answers: readable without JavaScript,
-       for people who want the whole list and for search and AI answer engines.
-       Written by tools/build_seo.py from config.js. -->
-  <section class="section index" id="index" aria-labelledby="indexTitle">
-    <div class="wrap">
-      <p class="label">Index</p>
-      <h2 class="loose" id="indexTitle"><span class="sr">Every film, every tool.</span></h2>
-      <!-- seo:index -->
-<div class="index-grid"><div class="index-col"><h3>Films written in code</h3><ul class="index-list"><li class="index-style"><h4>3D &amp; animation</h4><ul><li><a href="/work/3d-animation" data-work="0"><b>Halfway to Paris</b><span class="meta">low-poly 3D / 2:00</span></a></li><li><a href="/work/3d-animation" data-work="1"><b>Blueberry Letters</b><span class="meta">WebGL letter art / 0:58</span></a></li><li><a href="/work/3d-animation" data-work="2"><b>Bunk-o-Meter: Launch Film</b><span class="meta">2D comic animation / music / 0:56</span></a></li><li><a href="/work/3d-animation" data-work="3"><b>The Night Before</b><span class="meta">hand-drawn animation / original score / 1:02</span></a></li><li><a href="/work/3d-animation" data-work="4"><b>Crossing</b><span class="meta">Blender previs / 0:26</span></a></li></ul></li><li class="index-style"><h4>Motion graphics</h4><ul><li><a href="/work/motion-graphics" data-work="5"><b>Second Brain</b><span class="meta">motion design / voiceover / 0:31</span></a></li><li><a href="/work/motion-graphics" data-work="6"><b>The Whole Programme</b><span class="meta">isometric explainer / voiceover / 0:45</span></a></li><li><a href="/work/motion-graphics" data-work="7"><b>SatQuery AI</b><span class="meta">SIH 2026 / product demo / 5:03</span></a></li><li><a href="/work/motion-graphics" data-work="8"><b>BeamLock AI</b><span class="meta">SIH 2026 / explainer / my voice / 4:22</span></a></li><li><a href="/work/motion-graphics" data-work="9"><b>Claude Showreel</b><span class="meta">code motion design / 0:15</span></a></li><li><a href="/work/motion-graphics" data-work="10"><b>AutoMCP Launch Film</b><span class="meta">launch film / voiceover / 0:54</span></a></li></ul></li><li class="index-style"><h4>Experiments</h4><ul><li><a href="/work/experiments" data-work="11"><b>Sit Still</b><span class="meta">kinetic type / two voices / 0:40</span></a></li><li><a href="/work/experiments" data-work="12"><b>A Painting That Relights</b><span class="meta">code painting / silent / 0:16</span></a></li><li><a href="/work/experiments" data-work="13"><b>One Circle</b><span class="meta">original film / silent / 0:42</span></a></li><li><a href="/work/experiments" data-work="14"><b>Dessa 03</b><span class="meta">kinetic type / voice call / 1:55</span></a></li><li><a href="/work/experiments" data-work="15"><b>Wheat Field, Last Light</b><span class="meta">code painting / loop / 0:08</span></a></li><li><a href="/work/experiments" data-work="16"><b>Yellow Paper Daisy</b><span class="meta">study after oxime.fx / silent / 0:21</span></a></li><li><a href="/work/experiments" data-work="17"><b>Dessa 01</b><span class="meta">kinetic type / voice call / 2:56</span></a></li><li><a href="/work/experiments" data-work="18"><b>Daisy</b><span class="meta">study after oxime.fx / silent / 0:21</span></a></li><li><a href="/work/experiments" data-work="19"><b>Two Voices</b><span class="meta">kinetic type / silent / 0:22</span></a></li><li><a href="/work/experiments" data-work="20"><b>Technique Study</b><span class="meta">eight finishes / silent / 0:34</span></a></li><li><a href="/work/experiments" data-work="21"><b>ENDOFTEXT</b><span class="meta">procedural short / Python / 0:56</span></a></li><li><a href="/work/experiments" data-work="22"><b>BORN</b><span class="meta">procedural short / Python / 1:06</span></a></li></ul></li></ul></div><div class="index-col"><h3>Tools I built</h3><ul class="index-list tools"><li><a href="/work/myna" data-room="myna"><b>Myna</b></a><p>Dictation for Windows and Android with a speech model fine-tuned on my voice.</p><span class="meta">Free on Windows and Android; the Android keyboard is open source.</span> <a class="out" href="https://getmyna.pages.dev" target="_blank" rel="noopener">getmyna.pages.dev ↗</a></li><li><a href="/work/review-room" data-room="review"><b>Review Room</b></a><p>A review app for video: timecoded notes and drawings that the AI agent which made the cut reads and fixes.</p><span class="meta">108 notes closed, 69 of them by the agent.</span></li><li><a href="/work/sloppy-studies" data-room="sloppy"><b>Sloppy Studies</b></a><p>Exam topics turned into short reels, every frame drawn in code.</p><span class="meta">87 reels, one exam question each.</span> <a class="out" href="https://sloppy-studies.pages.dev" target="_blank" rel="noopener">sloppy-studies.pages.dev ↗</a></li><li><a href="/work/satquery-ai" data-room="sat"><b>SatQuery AI</b></a><p>Ask plain-language questions about a satellite image; it answers on your device and shows how it worked it out.</p><span class="meta">ISRO problem statement 26167, Smart India Hackathon 2026.</span> <a class="out" href="https://satq.pages.dev" target="_blank" rel="noopener">satq.pages.dev ↗</a></li><li><a href="/work/beamlock-ai" data-room="beam"><b>BeamLock AI</b></a><p>A tracker that keeps a camera locked on a moving laser beacon, and keeps predicting it when the beam is blocked.</p><span class="meta">ISRO problem statement 26169, Smart India Hackathon 2026.</span></li><li><a href="/work/a-stack" data-room="astack"><b>A-stack</b></a><p>The memory for my AI coding agents: a mistake corrected once becomes a rule every agent follows.</p><span class="meta">584 lessons kept, 184 commits in 25 days.</span></li><li><a href="/work/bunk-o-meter" data-room="bunk"><b>Bunk-o-Meter</b></a><p>An Android app that works out how many lectures you can miss and stay above 75% attendance.</p><span class="meta">Android app, open source.</span> <a class="out" href="https://bunkometer.pages.dev" target="_blank" rel="noopener">bunkometer.pages.dev ↗</a></li><li><a href="/work/wapsi" data-room="wapsi"><b>Wapsi</b></a><p>Explains a first salary&#x27;s tax form in plain words and works out what comes back.</p><span class="meta">Top 250, Build What Moves India. Built with Abdul Basit Siddiqui.</span> <a class="out" href="https://wapsi-amber.vercel.app" target="_blank" rel="noopener">wapsi-amber.vercel.app ↗</a></li><li><a href="/work/campuscore" data-room="campus"><b>CampusCore</b></a><p>An assistant that answers from my college&#x27;s own material, with an exam mode.</p><span class="meta">3rd place, GDG on Campus TechSprint 2025.</span> <a class="out" href="https://campuscore.onrender.com" target="_blank" rel="noopener">campuscore.onrender.com ↗</a></li><li><a href="/work/smaller-builds" data-room="more"><b>Smaller builds</b></a><p>MCQ Lens, Exam Quest, Groundtruth, MCPBuilder.ai and more small builds, with proof links.</p></li></ul></div><div class="index-col"><h3>Cut by hand</h3><ul class="index-list"><li class="index-style"><h4>AI cinema</h4><ul><li><a href="/work/ai-cinema" data-work="23"><b>Cinematic musical montage</b><span class="meta">hero film / musical love story / 02:22</span></a></li><li><a href="/work/ai-cinema" data-work="24"><b>Cinematic AI Music Video</b><span class="meta">reel_001 / text-to-video</span></a></li><li><a href="/work/ai-cinema" data-work="25"><b>Cinematic Motion Launch Trailer</b><span class="meta">reel_002 / text-to-video</span></a></li><li><a href="/work/ai-cinema" data-work="26"><b>Cinematic AI Short: From Scratch</b><span class="meta">reel_003 / text-to-video</span></a></li><li><a href="/work/ai-cinema" data-work="27"><b>Cinematic AI Short II: Refined</b><span class="meta">reel_004 / generative</span></a></li><li><a href="/work/ai-cinema" data-work="28"><b>AI Concept Short</b><span class="meta">reel_005 / vertical</span></a></li></ul></li><li class="index-style"><h4>Shorts</h4><ul><li><a href="/work/shorts" data-work="29"><b>News Short: Cybersecurity Selloff</b><span class="meta">client / caption anim</span></a></li><li><a href="/work/shorts" data-work="30"><b>News Short: Markets</b><span class="meta">client / fast-cut</span></a></li><li><a href="/work/shorts" data-work="31"><b>News Short: Tech</b><span class="meta">client / internet-native</span></a></li></ul></li><li class="index-style"><h4>AE motion</h4><ul><li><a href="/work/ae-motion" data-work="32"><b>Motion Graphics: 01</b><span class="meta">mograph / kinetic</span></a></li><li><a href="/work/ae-motion" data-work="33"><b>Motion Graphics: 02</b><span class="meta">mograph / type</span></a></li><li><a href="/work/ae-motion" data-work="34"><b>Motion Graphics: 03</b><span class="meta">mograph / loop</span></a></li></ul></li><li class="index-style"><h4>Narrative</h4><ul><li><a href="/work/narrative" data-work="35"><b>Long-form: Motion + AI B-roll</b><span class="meta">long-form / mograph</span></a></li><li><a href="/work/narrative" data-work="36"><b>Short-form: Real B-roll, Text Anim &amp; Color Grade</b><span class="meta">edit / grade</span></a></li><li><a href="/work/narrative" data-work="37"><b>Gaming News Short</b><span class="meta">gaming / vertical</span></a></li></ul></li></ul></div></div>
-<!-- /seo:index -->
-    </div>
-  </section>
-
-  <section class="section faq" id="faq" aria-labelledby="faqTitle">
-    <div class="wrap">
-      <p class="label">Questions</p>
-      <h2 class="loose" id="faqTitle"><span class="sr">Questions people ask.</span></h2>
-      <!-- seo:faq -->
-<dl class="faq-list"><div><dt>Who is Aniket Shaw?</dt><dd>I&#x27;m a creative engineer in Kolkata, India. I write films in code and build the tools I make them with: low-poly 3D, motion graphics and hand-lettered type rendered straight from code, and working software for problems I actually have. I&#x27;m also a third-year Computer Science undergraduate at St. Thomas&#x27; College of Engineering and Technology (MAKAUT).</dd></div><div><dt>What does a creative engineer do?</dt><dd>Both halves of the job. I direct AI coding agents through every frame of a film and review each version frame by frame, and when the work needs a tool that doesn&#x27;t exist, I build it. I do the whole film alone: concept, script, shots, voice, edit, sound, motion graphics and delivery.</dd></div><div><dt>What tools has Aniket built?</dt><dd>Myna, Review Room, Sloppy Studies, SatQuery AI, BeamLock AI, A-stack, Bunk-o-Meter, Wapsi and CampusCore. Each one runs on this page: open the Tools I built row and try it.</dd></div><div><dt>Who can make a product launch film or explainer written in code?</dt><dd>I do. I direct an AI coding agent (Claude Code) that writes every frame as HTML, Canvas, Three.js or Blender scripts, and I review each version frame by frame. At my current job that has meant a 95-second launch film, trailers, three 3-minute investor films and a 45-second isometric explainer; for my own apps, launch films for Bunk-o-Meter and AutoMCP. Examples: <a href="https://aniket748-portfolio.vercel.app/work/motion-graphics">Motion graphics films</a> and <a href="https://aniket748-portfolio.vercel.app/work/3d-animation">3D & animation films</a>.</dd></div><div><dt>Who builds custom AI tools for a creative or video team?</dt><dd>I build the tools my own production needs: Review Room, where notes on a cut go straight to the AI agent that fixes it (108 notes closed, 69 of them by the agent); A-stack, the memory that stops my agents repeating a mistake (584 lessons kept); and Myna, dictation with a speech model fine-tuned on my voice. See <a href="https://aniket748-portfolio.vercel.app/work/review-room">Review Room</a>, <a href="https://aniket748-portfolio.vercel.app/work/a-stack">A-stack</a> and <a href="https://aniket748-portfolio.vercel.app/work/myna">Myna</a>.</dd></div><div><dt>What has Aniket achieved so far?</dt><dd>Wapsi made the Top 250 of Build What Moves India. CampusCore took 3rd place at GDG on Campus TechSprint 2025. SatQuery AI and BeamLock AI answer ISRO problem statements 26167 and 26169 for Smart India Hackathon 2026. Myna is free on Windows and Android. My edits have reached 2.6M+ views at their peak, for creators including Avinash Mada (530K on Instagram), Deep Pockets (430K on YouTube) and DexterTime. Blind judges preferred my code paintings over the originals 22 times out of 26.</dd></div><div><dt>Which software does he work with?</dt><dd>Generative AI: Seedance, Kling, Veo, Higgsfield, Google Flow, Nano Banana, GPT Image, ElevenLabs, Suno, Topaz; Edit and motion: Premiere Pro, After Effects; Code: Claude Code, HyperFrames, Canvas 2D, three.js, Blender by script.</dd></div><div><dt>Where is he based, and does he work remotely?</dt><dd>Kolkata, India (IST). I work remotely, in English and Hindi.</dd></div><div><dt>How do I hire Aniket or get in touch?</dt><dd>Email <a href="mailto:aniketshaw748@gmail.com">aniketshaw748@gmail.com</a> or book a call on <a href="https://calendly.com/aniketshaw748/let-s-meet">Calendly</a>. My résumé is at <a href="https://aniket748-portfolio.vercel.app/resume">résumé</a> and the full CV at <a href="https://aniket748-portfolio.vercel.app/cv">full CV</a>.</dd></div></dl>
+<!-- /seo:bio --></div></details>
+        <!-- seo:faq -->
+<details class="q"><summary><span>Who is Aniket Shaw?</span><i aria-hidden="true"></i></summary><div class="ans"><p>I&#x27;m a creative engineer in Kolkata, India. I write films in code and build the tools I make them with: low-poly 3D, motion graphics and hand-lettered type rendered straight from code, and working software for problems I actually have. I&#x27;m also a third-year Computer Science undergraduate at St. Thomas&#x27; College of Engineering and Technology (MAKAUT).</p></div></details><details class="q"><summary><span>What does a creative engineer do?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Both halves of the job. I direct AI coding agents through every frame of a film and review each version frame by frame, and when the work needs a tool that doesn&#x27;t exist, I build it. I do the whole film alone: concept, script, shots, voice, edit, sound, motion graphics and delivery.</p></div></details><details class="q"><summary><span>What tools has Aniket built?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Myna, Review Room, Sloppy Studies, SatQuery AI, BeamLock AI, A-stack, Bunk-o-Meter, Wapsi and CampusCore. Each one runs on this page: open the Tools I built row and try it.</p></div></details><details class="q"><summary><span>Who can make a product launch film or explainer written in code?</span><i aria-hidden="true"></i></summary><div class="ans"><p>I do. I direct an AI coding agent (Claude Code) that writes every frame as HTML, Canvas, Three.js or Blender scripts, and I review each version frame by frame. At my current job that has meant a 95-second launch film, trailers, three 3-minute investor films and a 45-second isometric explainer; for my own apps, launch films for Bunk-o-Meter and AutoMCP. Examples: <a href="https://aniket748-portfolio.vercel.app/work/motion-graphics">Motion graphics films</a> and <a href="https://aniket748-portfolio.vercel.app/work/3d-animation">3D & animation films</a>.</p></div></details><details class="q"><summary><span>Who builds custom AI tools for a creative or video team?</span><i aria-hidden="true"></i></summary><div class="ans"><p>I build the tools my own production needs: Review Room, where notes on a cut go straight to the AI agent that fixes it (108 notes closed, 69 of them by the agent); A-stack, the memory that stops my agents repeating a mistake (584 lessons kept); and Myna, dictation with a speech model fine-tuned on my voice. See <a href="https://aniket748-portfolio.vercel.app/work/review-room">Review Room</a>, <a href="https://aniket748-portfolio.vercel.app/work/a-stack">A-stack</a> and <a href="https://aniket748-portfolio.vercel.app/work/myna">Myna</a>.</p></div></details><details class="q"><summary><span>What has Aniket achieved so far?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Wapsi made the Top 250 of Build What Moves India. CampusCore took 3rd place at GDG on Campus TechSprint 2025. SatQuery AI and BeamLock AI answer ISRO problem statements 26167 and 26169 for Smart India Hackathon 2026. Myna is free on Windows and Android. My edits have reached 2.6M+ views at their peak, for creators including Avinash Mada (530K on Instagram), Deep Pockets (430K on YouTube) and DexterTime. Blind judges preferred my code paintings over the originals 22 times out of 26.</p></div></details><details class="q"><summary><span>Which software does he work with?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Generative AI: Seedance, Kling, Veo, Higgsfield, Google Flow, Nano Banana, GPT Image, ElevenLabs, Suno, Topaz; Edit and motion: Premiere Pro, After Effects; Code: Claude Code, HyperFrames, Canvas 2D, three.js, Blender by script.</p></div></details><details class="q"><summary><span>Where is he based, and does he work remotely?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Kolkata, India (IST). I work remotely, in English and Hindi.</p></div></details><details class="q"><summary><span>How do I hire Aniket or get in touch?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Email <a href="mailto:aniketshaw748@gmail.com">aniketshaw748@gmail.com</a> or book a call on <a href="https://calendly.com/aniketshaw748/let-s-meet">Calendly</a>. My résumé is at <a href="https://aniket748-portfolio.vercel.app/resume">résumé</a> and the full CV at <a href="https://aniket748-portfolio.vercel.app/cv">full CV</a>.</p></div></details>
 <!-- /seo:faq -->
+      </div>
     </div>
   </section>
 
-  <section class="section contact" id="contact" aria-labelledby="contactTitle">
+  <!-- 7. Say hi, over the poppy meadow. -->
+  <section class="section cta" id="contact" aria-labelledby="hiTitle">
     <div class="wrap">
-      <p class="label">Contact</p>
-      <h2 class="loose" id="contactTitle"><span class="sr">Say hi.</span></h2>
-      <p class="contact-line rise">Have a film or a tool worth making?</p>
-      <a class="email rise" id="emailLink" href="mailto:aniketshaw748@gmail.com">aniketshaw748@gmail.com</a>
-      <div class="contact-btns rise">
-        <a class="btn btn-red" id="calendarLink" href="https://calendly.com/aniketshaw748/let-s-meet" target="_blank" rel="noopener">Book a call</a>
-        <a class="btn" href="cv">Résumé</a>
+      <h2 class="loose" id="hiTitle"><span class="sr">Say hi.</span></h2>
+      <div class="cta-btns">
+        <a class="btn btn-red" id="emailLink" href="mailto:aniketshaw748@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="emailText">aniketshaw748@gmail.com</span></a>
+        <a class="btn" data-calendar href="https://calendly.com/aniketshaw748/let-s-meet" target="_blank" rel="noopener">Book a call</a>
       </div>
-      <nav class="socials rise" aria-label="Social links">
-        <a id="instagramLink" href="https://www.instagram.com/aniikettt_3/" target="_blank" rel="noopener">Instagram</a>
-        <a id="linkedinLink" href="https://www.linkedin.com/in/aniket-shaw-a10478368/" target="_blank" rel="noopener">LinkedIn</a>
-        <a id="youtubeLink" href="https://www.youtube.com/@KavyaanYT" target="_blank" rel="noopener">YouTube</a>
-        <a id="githubLink" href="https://github.com/aniketshaw748-hub" target="_blank" rel="noopener">GitHub</a>
-      </nav>
+      <p class="cta-sub">Or read my <a href="resume">résumé</a></p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <span>© <span id="year">2026</span> Aniket Shaw</span>
-  <span>Films written in code, tools built for real problems. <a href="resume">Résumé</a> / <a href="cv">Full CV</a></span>
+  <nav aria-label="More links">
+    <a href="resume">Résumé</a>
+    <a href="cv">Full CV</a>
+    <a id="linkedinLink" href="https://www.linkedin.com/in/aniket-shaw-a10478368/" target="_blank" rel="noopener">LinkedIn</a>
+    <a id="githubLink" href="https://github.com/aniketshaw748-hub" target="_blank" rel="noopener">GitHub</a>
+    <a id="youtubeLink" href="https://www.youtube.com/@KavyaanYT" target="_blank" rel="noopener">YouTube</a>
+    <a id="instagramLink" href="https://www.instagram.com/aniikettt_3/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
 </footer>
+
+<div class="dock" id="dock" aria-label="Get in touch">
+  <a class="btn btn-red" id="dockEmail" href="mailto:aniketshaw748@gmail.com">Email me</a>
+  <a class="btn" data-calendar href="https://calendly.com/aniketshaw748/let-s-meet" target="_blank" rel="noopener">Book a call</a>
+</div>
 
 <!-- A tool opens here, working: one room of rooms.html at a time, with tabs to the rest. -->
 <div class="room-view" id="roomView" role="dialog" aria-modal="true" aria-labelledby="roomTitle" aria-hidden="true">
@@ -1541,8 +1637,7 @@ html.lite body::after{ display:none; animation:none; }
   <button class="reel-hint" id="reelHint" type="button" aria-hidden="true" tabindex="-1"></button>
 </div>
 
-<script src="config.js?v=20261218-home"></script>
-<script src="assets/js/rows.js?v=20261218"></script>
+<script src="config.js?v=20261218-journey"></script>
 <script src="assets/js/loose-type.js?v=20261123"></script>
 <script>
 (function(){
@@ -1555,8 +1650,10 @@ html.lite body::after{ display:none; animation:none; }
   // clipped morphs, and none of the blur or grain layers (see the CSS).
   var lite = window.matchMedia("(hover:none), (pointer:coarse)").matches;
   if(lite) document.documentElement.classList.add("lite");
-  function lettering(on){ if(window.LooseType && window.LooseType.pause) window.LooseType.pause(!on); }
-  var INK = "#F1E6D2", RED = "#E8553A", BLUE = "#E9B872";
+  // The phone layout (tabs over one rail) is the CSS's max-width:760px.
+  var phoneQuery = window.matchMedia("(max-width:760px)");
+  function phone(){ return phoneQuery.matches; }
+  var INK = "#F1E6D2", RED = "#E8553A", AMBER = "#E9B872";
   var SOUND_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2L3.6 5H1v6h2.6L7 14z"/><path d="M9.6 4.5a4.6 4.6 0 010 7l-.9-1a3.3 3.3 0 000-5zM11.4 2.2a7.2 7.2 0 010 11.6l-.9-1a5.9 5.9 0 000-9.6z"/></svg>';
   var MUTED_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2L3.6 5H1v6h2.6L7 14zM10.2 5.4l1-1 4.4 4.4-1 1z"/><path d="M14.6 4.4l1 1L11.2 9.8l-1-1z"/></svg>';
   // Films written in code lead; the work cut by hand follows in its own row.
@@ -1607,19 +1704,31 @@ html.lite body::after{ display:none; animation:none; }
     if(el && window.LooseType) window.LooseType.mount(el,segments,opts);
   }
   var tagline = cleanText(CFG.tagline || "Creative engineer.");
-  document.getElementById("pickText").textContent = tagline;
-  if(CFG.taglineLabel) document.getElementById("pickLabel").textContent = cleanText(CFG.taglineLabel);
+  document.getElementById("heroText").textContent = tagline;
+  if(CFG.taglineLabel){
+    // "Aniket Shaw / I write films..." : the name shows on desktop only (the phone's bar already carries it).
+    var parts = cleanText(CFG.taglineLabel).split(" / ");
+    document.getElementById("heroLabel").innerHTML = "<span>" + (parts.length > 1
+      ? '<span class="d-only">'+esc(parts[0])+' / </span>'+esc(parts.slice(1).join(" / ")) : esc(parts[0])) + "</span>";
+  }
   var taglineWords = tagline.split(" ");
   var lastWord = taglineWords.pop();
-  // The headline shares the first screen with three rows of doors, so it is capped by height too.
-  letter("pickTitle",[[taglineWords.join(" ") + " ",INK],[lastWord,RED]],{ max:function(){
-    return window.innerWidth <= 760 ? Math.min(78,window.innerHeight * .085) : Math.min(130,window.innerHeight * .12);
+  // The headline shares the first screen with the doors, so on desktop it is capped by height too.
+  letter("heroTitle",[[taglineWords.join(" ") + " ",INK],[lastWord,RED]],{ max:function(){
+    return phone() ? 70 : Math.min(150,window.innerHeight * .15);
   }, lines:2 });
-  document.getElementById("pickTitle").style.minHeight = "";   // lettered now: its real height takes over
-  letter("aboutTitle",[["HI, I'M ",INK],["ANIKET.",RED]],{ max:120, lines:2, underline:{ of:RED, color:BLUE } });
-  letter("contactTitle",[["SAY ",INK],["HI.",RED]],{ max:170, lines:1, underline:{ of:RED, color:BLUE } });
-  letter("indexTitle",[["EVERY FILM, ",INK],["EVERY TOOL.",RED]],{ max:110, lines:2 });
-  letter("faqTitle",[["QUESTIONS ",INK],["PEOPLE ASK.",RED]],{ max:110, lines:2 });
+  document.getElementById("heroTitle").style.minHeight = "";   // lettered now: its real height takes over
+  letter("hiTitle",[["SAY ",INK],["HI.",RED]],{ max:function(){ return phone() ? 110 : 210; }, lines:1, align:"center", underline:{ of:RED, color:AMBER } });
+
+  /* While the reel or a room covers the page: stop the lettering and the story loops. */
+  var loops = Array.prototype.slice.call(document.querySelectorAll("video[data-src]"));
+  function background(on){
+    if(window.LooseType && window.LooseType.pause) window.LooseType.pause(!on);
+    loops.forEach(function(v){
+      if(!on) v.pause();
+      else if(v.dataset.on === "1"){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+    });
+  }
 
   /* --- Muted previews ------------------------------------------------------
      One player at a time. It is revealed only once YouTube reports PLAYING,
@@ -1740,90 +1849,109 @@ html.lite body::after{ display:none; animation:none; }
   })();
 
   /* --- The doors ------------------------------------------------------------ */
-  var poisonsEl = document.getElementById("poisons");
-  var pick = document.getElementById("pick");
+  var rowsEl = document.getElementById("rows");
+  var rowEls = Array.prototype.slice.call(rowsEl.querySelectorAll(".row"));
   var dwellTimer = 0;
   var BUILDS = Array.isArray(CFG.builds) ? CFG.builds : [];
   var ROOMS = CFG.rooms || {};
+  var DOOR_POSTER = CFG.doorPoster || {};
+  var doorCount = 0;
 
+  // The first doors are on screen at once; the rest load lazily (the phone shows one row at a time).
+  function doorImage(src){
+    return '<img src="'+esc(src)+'" alt="" decoding="async"'+(doorCount++ > 3 ? ' loading="lazy"' : "")+' />';
+  }
   // A tool's door opens its working room (see "The rooms" below), not a reel.
-  function toolMarkup(build,n){
+  function toolMarkup(build){
     var poster = /[\/.]/.test(build.poster || "") ? build.poster : "assets/posters/" + (build.poster || "") + ".webp";
-    return '<button class="poison" type="button" data-tool="'+esc(build.room)+'">'+
-      '<span class="poison-media"><img src="'+esc(poster)+'" alt="" decoding="async" /></span>'+
-      '<span class="poison-num">'+pad2(n+1)+'</span>'+
-      (build.count ? '<span class="poison-count">'+esc(build.count)+'</span>' : "")+
-      '<span class="poison-name">'+esc(build.name)+'</span>'+
-      (build.line ? '<span class="poison-line">'+esc(cleanText(build.line))+'</span>' : "")+
-      '<span class="poison-go" aria-hidden="true">Try it →</span>'+
+    return '<button class="door" type="button" data-tool="'+esc(build.room)+'">'+
+      '<span class="door-media">'+doorImage(poster)+'</span>'+
+      (build.count ? '<span class="door-chip">'+esc(build.count)+'</span>' : "")+
+      '<span class="door-name">'+esc(build.name)+'</span>'+
     '</button>';
   }
-
-  function doorMarkup(style,n){
-    var lines = CFG.poisons || {};
+  function doorMarkup(style){
     var films = filmsOf(style.key), lead = films[0];
-    return '<button class="poison" type="button" data-poison="'+style.key+'" data-work="'+lead.index+'">'+
-      '<span class="poison-media"><img src="'+esc(posterFor(lead.work))+'" alt="" decoding="async" /><span class="vid"></span></span>'+
-      '<span class="poison-num">'+pad2(n+1)+'</span>'+
-      '<span class="poison-count">'+pad2(films.length)+(films.length === 1 ? " film" : " films")+'</span>'+
-      '<span class="poison-name">'+esc(style.label)+'</span>'+
-      (lines[style.key] ? '<span class="poison-line">'+esc(cleanText(lines[style.key]))+'</span>' : "")+
-      '<span class="poison-go" aria-hidden="true">Pick →</span>'+
+    var picture = DOOR_POSTER[style.key] ? posterFor({ poster:DOOR_POSTER[style.key] }) : posterFor(lead.work);
+    return '<button class="door'+(lead.work.orientation === "portrait" ? " tall" : "")+'" type="button" data-poison="'+style.key+'" data-work="'+lead.index+'">'+
+      '<span class="door-media">'+doorImage(picture)+'<span class="vid"></span></span>'+
+      '<span class="door-chip">'+films.length+(films.length === 1 ? " film" : " films")+'</span>'+
+      '<span class="door-name">'+esc(style.label)+'</span>'+
     '</button>';
   }
-  function codeCount(){
+  function tierCount(tier){
     return works.filter(function(work){
-      return POISONS.some(function(style){ return style.tier === "code" && style.key === work.category; });
+      return POISONS.some(function(style){ return style.tier === tier && style.key === work.category; });
     }).length;
   }
-  function fill(id,markup,count){
-    var grid = document.getElementById(id);
-    grid.innerHTML = markup;
-    grid.style.setProperty("--n",count);
-  }
-  function renderPoisons(){
-    ["code","hand"].forEach(function(tier){
-      var doors = POISONS.filter(function(style){ return style.tier === tier; });
-      fill(tier === "code" ? "poisonsCode" : "poisonsHand",doors.map(doorMarkup).join(""),doors.length);
-    });
-    fill("poisonsTools",BUILDS.map(toolMarkup).join(""),BUILDS.length);
+  function renderDoors(){
+    document.getElementById("railCode").innerHTML = POISONS.filter(function(s){ return s.tier === "code"; }).map(doorMarkup).join("");
+    document.getElementById("railTools").innerHTML = BUILDS.map(toolMarkup).join("");
+    document.getElementById("railHand").innerHTML = POISONS.filter(function(s){ return s.tier === "hand"; }).map(doorMarkup).join("");
     var toolCount = Object.keys(ROOMS).filter(function(key){ return key !== "more"; }).length;
-    var meta = [pad2(codeCount()) + " films written in code",toolCount ? toolCount + " tools built" : "",cleanText(CFG.experience || "").split(" / ")[0],cleanText(CFG.bioMeta || "").split(" / ")[0].replace(/^Based in /,"")];
-    document.getElementById("pickMeta").textContent = meta.filter(Boolean).join(" / ");
+    document.getElementById("countCode").textContent = tierCount("code") + " films";
+    document.getElementById("countTools").textContent = toolCount + " tools";
+    document.getElementById("countHand").textContent = tierCount("hand") + " films";
   }
 
   function previewPanel(panel){
     if(panel) Preview.start(panel.querySelector(".vid"),works[Number(panel.dataset.work)]);
   }
-  function panelFor(key){ return poisonsEl.querySelector('[data-poison="'+key+'"]'); }
-  var heroInView = false;
+  function panelFor(key){ return rowsEl.querySelector('[data-poison="'+key+'"]'); }
+  var heroInView = true, openRow = 0;
   // The opening film waits until the page has loaded and settled, so its video never
   // competes with the first paint (it is the heaviest file on the page).
   var heroReady = false;
   window.addEventListener("load",function(){
-    window.setTimeout(function(){ heroReady = true; if(heroInView && !reelOpen && !roomOpen) heroPreview(); },1500);
+    window.setTimeout(function(){ heroReady = true; if(heroInView) heroPreview(); },1500);
   });
   function heroPreview(){
-    if(!heroReady) return;
-    if(rowsCtl && rowsCtl.open() !== 0) return;     // the films row is not the open one
-    var first = poisonsEl.querySelector(".poison");
-    if(first && (finePointer || isDirectVideo((works[Number(first.dataset.work)] || {}).video || ""))) previewPanel(first);
+    if(!heroReady || reelOpen || roomOpen) return;
+    // Touch screens keep the poster here: a 16:9 film cropped into a tall phone door shows nothing
+    // readable, and it is the heaviest file on the page. The reel still plays every film.
+    if(!finePointer || (phone() && openRow !== 0)) return;
+    previewPanel(rowsEl.querySelector(".door[data-poison]"));
   }
 
-  // Rest on a panel and its film starts playing inside it, muted.
-  poisonsEl.addEventListener("pointerover",function(event){
+  // Rest on a door and its film starts playing inside it, muted.
+  rowsEl.addEventListener("pointerover",function(event){
     if(event.pointerType !== "mouse") return;
-    var panel = event.target.closest(".poison");
+    var panel = event.target.closest(".door");
     if(!panel || panel.dataset.tool) return;
     window.clearTimeout(dwellTimer);
-    dwellTimer = window.setTimeout(function(){ if(!reelOpen) previewPanel(panel); },650);
+    dwellTimer = window.setTimeout(function(){ if(!reelOpen && !roomOpen) previewPanel(panel); },650);
   });
-  poisonsEl.addEventListener("pointerleave",function(){ window.clearTimeout(dwellTimer); });
-  poisonsEl.addEventListener("click",function(event){
-    var panel = event.target.closest(".poison");
+  rowsEl.addEventListener("pointerleave",function(){ window.clearTimeout(dwellTimer); });
+  rowsEl.addEventListener("click",function(event){
+    var panel = event.target.closest(".door");
     if(!panel) return;
     if(panel.dataset.tool) openRoom(panel.dataset.tool,panel);
     else openReel(panel.dataset.poison,panel);
+  });
+
+  /* --- Tabs (phone): one row of doors at a time, as a swipe rail ------------ */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("#tabs [role=tab]"));
+  function selectRow(i){
+    openRow = i;
+    tabs.forEach(function(tab,k){
+      tab.setAttribute("aria-selected",k === i ? "true" : "false");
+      tab.tabIndex = k === i ? 0 : -1;
+    });
+    rowEls.forEach(function(row,k){ row.classList.toggle("on",k === i); });
+    rowEls[i].querySelector(".rail").scrollLeft = 0;
+    if(!phone()) return;
+    if(i === 0){ if(heroInView) heroPreview(); } else Preview.stop();
+  }
+  tabs.forEach(function(tab,k){
+    tab.addEventListener("click",function(){ selectRow(k); });
+    tab.addEventListener("keydown",function(event){
+      var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if(!step) return;
+      event.preventDefault();
+      var next = (k + step + tabs.length) % tabs.length;
+      selectRow(next);
+      tabs[next].focus();
+    });
   });
 
   /* --- The reel ------------------------------------------------------------ */
@@ -1989,12 +2117,13 @@ html.lite body::after{ display:none; animation:none; }
   }
   var REST_REEL = { transform:"translate(0px,0px) rotate(0deg) scale(1)", clipPath:"inset(0px 0px 0px 0px round 0px)" };
   var REST_FRAME = { transform:"translate(0px,0px) scale(1)" };
+  function onScreen(el){ return !!el && el.isConnected && el.offsetWidth > 0 && el.offsetHeight > 0; }
 
-  // `panel` is where the reel grows from: a door, or a film's line in the index.
+  // `panel` is where the reel grows from: a door, a story, a number or a tile.
   // `startWork` (optional) opens the reel at that film instead of the first.
   var reelFrom = null;
   function openReel(key,panel,startWork){
-    if(reelOpen || morphing || !panel) return;
+    if(reelOpen || morphing || roomOpen || !panel) return;
     window.clearTimeout(dwellTimer);
     Preview.stop();
     lastFocus = document.activeElement;
@@ -2003,7 +2132,8 @@ html.lite body::after{ display:none; animation:none; }
     var first = (startWork != null && feed.querySelector('.slide[data-work="'+startWork+'"]')) || feed.querySelector(".slide");
     if(first !== feed.querySelector(".slide")) feed.scrollTop = first.offsetTop;
     var frame = first.querySelector(".slide-frame");
-    var from = lite ? null : panelState(panel), cover = lite ? null : coverState(frame);
+    var fade = lite || !onScreen(panel);
+    var from = fade ? null : panelState(panel), cover = fade ? null : coverState(frame);
     reelOpen = true; morphing = true;
     history.pushState({ reel:key },"");
     reelEntry = true;
@@ -2012,7 +2142,7 @@ html.lite body::after{ display:none; animation:none; }
     reel.classList.add("open");
     reel.setAttribute("aria-hidden","false");
     var a, b = null;
-    if(lite){
+    if(fade){
       var box = panel.getBoundingClientRect();
       reel.style.transformOrigin = (box.left + box.width / 2) + "px " + (box.top + box.height / 2) + "px";
       a = reel.animate([{ opacity:0, transform:"scale(.9)" },{ opacity:1, transform:"scale(1)" }],
@@ -2021,7 +2151,7 @@ html.lite body::after{ display:none; animation:none; }
       a = reel.animate([from,REST_REEL],MORPH);
       b = frame.animate([cover,REST_FRAME],MORPH);
     }
-    lettering(false);                    // the headings sit under the reel now; stop drawing them
+    background(false);                   // the page sits under the reel now; stop drawing it
     reelClose.focus({ preventScroll:true });
     a.onfinish = function(){
       a.cancel(); if(b) b.cancel();
@@ -2058,19 +2188,19 @@ html.lite body::after{ display:none; animation:none; }
     soundOn = false;
     Preview.stop();
     var slide = current || feed.querySelector(".slide");
-    // The reel shrinks back to where it came from: the door, or the index line.
-    var panel = reelFrom && reelFrom.isConnected && !reelFrom.classList.contains("poison") ? reelFrom : panelFor(reelKey);
-    if(panel.classList.contains("poison")){
+    // The reel shrinks back to where it came from: the door, or the card or tile that was clicked.
+    var panel = reelFrom && reelFrom.isConnected && !reelFrom.classList.contains("door") ? reelFrom : panelFor(reelKey);
+    if(panel && panel.classList.contains("door")){
       // The door now shows the last film looked at, so the morph lands on the same picture.
       panel.dataset.work = slide.dataset.work;
-      panel.querySelector(".poison-media img").src = posterFor(works[Number(slide.dataset.work)]);
+      panel.querySelector(".door-media img").src = posterFor(works[Number(slide.dataset.work)]);
     }
     var frame = slide.querySelector(".slide-frame");
     morphing = true;
     reel.classList.remove("settled");
     slide.classList.remove("is-on");
     var a, b = null;
-    if(lite){
+    if(lite || !onScreen(panel)){
       a = reel.animate([{ opacity:1 },{ opacity:0 }],{ duration:reduceMotion ? 0 : 160, easing:"ease-out", fill:"both" });
     } else {
       var cover = coverState(frame), to = panelState(panel);
@@ -2081,7 +2211,7 @@ html.lite body::after{ display:none; animation:none; }
       reel.classList.remove("open");
       reel.setAttribute("aria-hidden","true");
       a.cancel(); if(b) b.cancel();
-      lettering(true);
+      background(true);
       morphing = false; reelOpen = false; closing = false; closeWanted = false; current = null;
       if(slideObserver) slideObserver.disconnect();
       feed.innerHTML = "";
@@ -2173,7 +2303,7 @@ html.lite body::after{ display:none; animation:none; }
     roomView.style.transformOrigin = (box.left + box.width / 2) + "px " + (box.top + box.height / 2) + "px";
     var a = roomView.animate([{ opacity:0, transform:"scale(.9)" },{ opacity:1, transform:"scale(1)" }],
       { duration:reduceMotion ? 0 : (lite ? 240 : 420), easing:"cubic-bezier(.2,.8,.2,1)", fill:"both" });
-    lettering(false);
+    background(false);
     roomClose.focus({ preventScroll:true });
     a.onfinish = function(){ a.cancel(); roomMoving = false; roomView.classList.add("settled"); };
   }
@@ -2203,7 +2333,7 @@ html.lite body::after{ display:none; animation:none; }
       roomGo("about:blank");               // stops whatever the room was playing
       roomOpen = false; roomMoving = false; roomKey = null;
       document.body.classList.remove("reel-open");
-      lettering(true);
+      background(true);
       if(roomFocus && roomFocus.focus) roomFocus.focus({ preventScroll:true });
       if(heroInView) heroPreview();
     };
@@ -2214,16 +2344,18 @@ html.lite body::after{ display:none; animation:none; }
   });
   roomClose.addEventListener("click",requestRoomClose);
 
-  // The index's links work without JavaScript (the film file, the tools row); with it,
-  // a film opens the reel at that film and a tool opens its room, grown from the line clicked.
-  document.getElementById("index").addEventListener("click",function(event){
-    if(event.metaKey || event.ctrlKey || event.shiftKey) return;
-    var film = event.target.closest("a[data-work]");
+  // Cards and tiles below the first screen are plain links (they work without JavaScript);
+  // with it, a film opens the reel at that film and a tool opens its room, grown from what was clicked.
+  document.querySelector("main").addEventListener("click",function(event){
+    if(event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var film = event.target.closest("a[data-work],a[data-film]");
     if(film){
-      var work = works[Number(film.dataset.work)];
+      var index = film.dataset.work != null ? Number(film.dataset.work)
+        : works.map(function(work){ return work.poster; }).indexOf(film.dataset.film);
+      var work = works[index];
       if(!work || POISON_KEYS.indexOf(work.category) < 0) return;
       event.preventDefault();
-      openReel(work.category,film,Number(film.dataset.work));
+      openReel(work.category,film,index);
       return;
     }
     var tool = event.target.closest("a[data-room]");
@@ -2258,59 +2390,45 @@ html.lite body::after{ display:none; animation:none; }
     if(next) feed.scrollTo({ top:next.offsetTop, behavior:reduceMotion ? "auto" : "smooth" });
   });
 
-  /* --- About, numbers, contact --------------------------------------------- */
-  function rollMarkup(value){
-    var digit = 0;
-    return '<span class="sr">'+esc(value)+'</span><span class="roll-row" aria-hidden="true">'+value.split("").map(function(ch){
-      if(/\d/.test(ch)){
-        var strip = "";
-        for(var k = 0; k < 20; k++) strip += "<span>"+(k % 10)+"</span>";
-        return '<span class="roll"><b style="--to:'+(10 + Number(ch))+';--delay:'+(digit++ * .09)+'s">'+strip+"</b></span>";
-      }
-      return /[a-z ]/.test(ch) ? '<span class="unit">'+esc(ch)+"</span>" : "<span>"+esc(ch)+"</span>";
-    }).join("")+"</span>";
-  }
-
-  function renderAbout(){
-    var lines = (Array.isArray(CFG.bio) ? CFG.bio : []).map(cleanText).filter(Boolean);
-    var html = "";
-    if(lines.length){
-      var split = lines[0].match(/^(.+?[.!?])\s+(.+)$/);
-      var lead = (split ? split[1] : lines[0]).replace(/^I'm Aniket,\s*/i,"");
-      var rest = (split ? [split[2]] : []).concat(lines.slice(1));
-      html += '<p class="bio-lead">'+esc(lead.charAt(0).toUpperCase() + lead.slice(1)).replace(/in code/i,"<em>$&</em>")+"</p>";
-      html += rest.map(function(text){ return "<p>"+esc(text)+"</p>"; }).join("");
+  /* --- Every film, every tool: filter and "Show all" ------------------------ */
+  (function(){
+    var root = document.getElementById("all"), grid = root.querySelector(".grid"), more = document.getElementById("gridMore");
+    if(!grid) return;
+    var tiles = Array.prototype.slice.call(grid.children), filter = "all", open = false;
+    var chips = Array.prototype.slice.call(root.querySelectorAll("[data-filter]"));
+    function limit(){ return phone() ? 6 : 18; }
+    function apply(){
+      var shown = tiles.filter(function(tile){ return filter === "all" || tile.dataset.g === filter; });
+      tiles.forEach(function(tile){ tile.hidden = true; });
+      shown.forEach(function(tile,k){ tile.hidden = !open && k >= limit(); });
+      more.hidden = open || shown.length <= limit();
+      more.textContent = "Show all " + shown.length;
     }
-    if(CFG.bioMeta) html += '<p class="bio-meta">'+esc(cleanText(CFG.bioMeta))+"</p>";
-    document.getElementById("bio").innerHTML = html;
-
-    var stats = [{ value:String(works.length), label:"Films and edits" },{ value:String(codeCount()), label:"Written in code" }];
-    cleanText(CFG.experience || "").split("/").forEach(function(part){
-      var text = part.trim();
-      if(!text) return;
-      var match = text.match(/^([\d.+]+\s*\S+)\s+(.*)$/);
-      stats.push(match ? { value:match[1], label:match[2].replace(/^in\s+/i,"") } : { value:text, label:"" });
+    chips.forEach(function(chip){
+      chip.addEventListener("click",function(){
+        filter = chip.dataset.filter; open = false;
+        chips.forEach(function(other){ other.setAttribute("aria-pressed",other === chip ? "true" : "false"); });
+        apply();
+      });
     });
-    document.getElementById("stats").innerHTML = stats.map(function(stat){
-      return '<div class="stat"><dt>'+rollMarkup(stat.value)+"</dt><dd>"+esc(stat.label)+"</dd></div>";
-    }).join("");
+    more.addEventListener("click",function(){ open = true; apply(); });
+    var counts = { all:tiles.length, code:0, tools:0, hand:0 };
+    tiles.forEach(function(tile){ counts[tile.dataset.g]++; });
+    chips.forEach(function(chip){ chip.querySelector("i").textContent = counts[chip.dataset.filter]; });
+    apply();
+    if(phoneQuery.addEventListener) phoneQuery.addEventListener("change",apply);
+  })();
 
-    var labels = { "AI STACK":"Generative", "EDIT / MOTION":"Edit and motion", "CODE":"Code" };
-    document.getElementById("craft").innerHTML = Object.keys(CFG.tools || {}).map(function(group){
-      return "<div><dt>"+esc(labels[group] || cleanText(group))+"</dt><dd>"+esc((CFG.tools[group] || []).join(", "))+"</dd></div>";
-    }).join("");
-  }
-
+  /* --- Contact ------------------------------------------------------------- */
   function renderContact(){
     if(CFG.email){
-      var email = document.getElementById("emailLink");
-      email.href = "mailto:" + CFG.email;
-      email.textContent = CFG.email;
+      document.getElementById("emailLink").href = document.getElementById("dockEmail").href = "mailto:" + CFG.email;
+      document.getElementById("emailText").textContent = CFG.email;
     }
     if(typeof CFG.calendly === "string"){
-      var calendar = document.getElementById("calendarLink");
-      if(CFG.calendly) calendar.href = CFG.calendly;
-      else calendar.hidden = true;
+      document.querySelectorAll("[data-calendar]").forEach(function(link){
+        if(CFG.calendly) link.href = CFG.calendly; else link.hidden = true;
+      });
     }
     var socials = CFG.socials || {};
     ["instagram","linkedin","youtube","github"].forEach(function(name){
@@ -2319,35 +2437,31 @@ html.lite body::after{ display:none; animation:none; }
     });
   }
 
-  renderPoisons();
-  renderAbout();
+  renderDoors();
   renderContact();
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* --- The rows take turns being big (rows.js) ---------------------------- */
-  // Only the films row plays its opening film; when another row opens it stops.
-  var rowsCtl = window.Rows ? window.Rows.mount({
-    section:pick, doors:poisonsEl,
-    rows:Array.prototype.slice.call(poisonsEl.querySelectorAll(".row")),
-    onOpen:function(i){
-      if(reelOpen || roomOpen) return;
-      if(i === 0){ if(heroInView) heroPreview(); }
-      else Preview.stop();
-    }
-  }) : null;
-  // Old links (/labs, /films) land on /#tools or /#films: scroll to where that row is open.
+  /* --- Old links and the nav: /#films, /#tools (from /labs), /#hand --------- */
+  // Phone: select that tab, with the first screen in view. Desktop: bring that row into view.
   var ROW_HASH = { "#films":0, "#tools":1, "#hand":2 };
-  function rowFromHash(){
-    if(rowsCtl && location.hash in ROW_HASH) rowsCtl.scrollTo(ROW_HASH[location.hash],true);
+  function goRow(i,smooth){
+    var behavior = smooth && !reduceMotion ? "smooth" : "auto";
+    if(phone()){ selectRow(i); window.scrollTo({ top:0, behavior:behavior }); }
+    else rowEls[i].scrollIntoView({ block:"nearest", behavior:behavior });
   }
   if(location.hash in ROW_HASH){
-    if(document.readyState === "complete") rowFromHash(); else window.addEventListener("load",function(){ setTimeout(rowFromHash,60); });
+    selectRow(ROW_HASH[location.hash]);
+    window.addEventListener("load",function(){ window.setTimeout(function(){ goRow(ROW_HASH[location.hash] || 0,false); },60); });
   }
+  if(location.hash === "#about") document.getElementById("about").open = true;
+  window.addEventListener("hashchange",function(){
+    if(location.hash in ROW_HASH) goRow(ROW_HASH[location.hash],true);
+    else if(location.hash === "#about") document.getElementById("about").open = true;
+  });
   document.querySelectorAll("[data-row-link]").forEach(function(link){
     link.addEventListener("click",function(event){
-      if(!rowsCtl) return;
       event.preventDefault();
-      rowsCtl.scrollTo(Number(link.dataset.rowLink));
+      goRow(Number(link.dataset.rowLink),true);
     });
   });
   // A room's own page asks to close when Escape is pressed inside it.
@@ -2355,28 +2469,37 @@ html.lite body::after{ display:none; animation:none; }
     if(event.origin === location.origin && event.data === "room:close") requestRoomClose();
   });
 
-  /* --- Reveals and the opening film -------------------------------------- */
-  if("IntersectionObserver" in window && !reduceMotion){
-    var revealer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){ entry.target.classList.add("in"); revealer.unobserve(entry.target); }
-      });
-    },{ threshold:.2, rootMargin:"0px 0px -8% 0px" });
-    document.querySelectorAll(".rise").forEach(function(el){ revealer.observe(el); });
-
-    // The opening film does not wait to be admired: the first door plays as the
-    // page loads, and the doors go quiet once they scroll away. Phones keep the
-    // posters here (the player's overlay swamps a small door); the reel still plays.
+  /* --- The first screen in view: the opening film, the phone's contact bar --- */
+  var dock = document.getElementById("dock"), contactOn = false;
+  function setDock(){ dock.classList.toggle("on",!heroInView && !contactOn && !reelOpen && !roomOpen); }
+  if("IntersectionObserver" in window){
+    // The first door plays its film, muted, as the page settles; the doors go quiet once they scroll away.
     new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        heroInView = entry.isIntersecting;
-        if(reelOpen) return;
-        if(entry.isIntersecting) heroPreview();
-        else { window.clearTimeout(dwellTimer); Preview.stop(); }
-      });
-    },{ threshold:.05 }).observe(pick);
-  } else {
-    document.querySelectorAll(".rise").forEach(function(el){ el.classList.add("in"); });
+      heroInView = entries[0].isIntersecting;
+      setDock();
+      if(reelOpen || roomOpen) return;
+      if(heroInView) heroPreview();
+      else { window.clearTimeout(dwellTimer); Preview.stop(); }
+    },{ threshold:.05 }).observe(document.getElementById("hero"));
+    new IntersectionObserver(function(entries){ contactOn = entries[0].isIntersecting; setDock(); },{ threshold:.1 })
+      .observe(document.getElementById("contact"));
+
+    // The story loops: small, silent files that load and play only while on screen.
+    var connection = navigator.connection || {};
+    if(!reduceMotion && !connection.saveData){
+      var loopWatch = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          var v = entry.target;
+          v.dataset.on = entry.isIntersecting ? "1" : "";
+          if(entry.isIntersecting && !reelOpen && !roomOpen){
+            if(!v.src) v.src = v.dataset.src;
+            v.muted = true;
+            var p = v.play(); if(p && p.catch) p.catch(function(){});
+          } else if(v.src) v.pause();
+        });
+      },{ threshold:.4 });
+      loops.forEach(function(v){ v.muted = true; v.defaultMuted = true; v.volume = 0; loopWatch.observe(v); });
+    }
   }
   // Leaving the tab pauses everything; coming back picks up where the visitor was.
   document.addEventListener("visibilitychange",function(){
@@ -2388,20 +2511,22 @@ html.lite body::after{ display:none; animation:none; }
 </script>
 <script src="assets/js/paint-skin.js?v=20261218"></script>
 <script>
-/* Paint the surfaces (paint-skin.js) once the doors are in, and again, debounced, when the window changes size. */
+/* Paint the surfaces (paint-skin.js) once the doors are in, and again, debounced, when the width changes
+   (a phone's address bar showing or hiding only changes the height, so it never repaints). */
 (function(){
+  var lastWidth = 0;
   function paint(){
+    lastWidth = window.innerWidth;
+    var phone = window.matchMedia("(max-width:760px)").matches;
     document.querySelectorAll(".paint-cv").forEach(function(c){ c.remove(); });
-    // The sky sits on the pinned stage, so it holds still while the rows swap.
-    PaintSkin.dusk(document.getElementById("sky"), { seed: 3, light: [0.86, 0.22] });
-    // Door frames are vector strokes: a door changes size as its row opens, and these stay sharp.
-    document.querySelectorAll(".poison").forEach(function(el, i){
+    PaintSkin.dusk(document.getElementById("sky"), phone ? { seed: 7, light: [0.18, 0.2] } : { seed: 3, light: [0.86, 0.16] });
+    // Door frames are vector strokes (they stretch with the door, so they are drawn once).
+    document.querySelectorAll(".door").forEach(function(el, i){
       if (!el.querySelector(".vframe")) PaintSkin.vframe(el, { seed: 5 + i * 17 });
     });
-    PaintSkin.meadow(document.getElementById("about"), { seed: 9 });
     PaintSkin.meadow(document.getElementById("contact"), { seed: 12, horizon: true });
   }
-  var t; function later(){ clearTimeout(t); t = setTimeout(paint, 250); }
+  var t; function later(){ if (window.innerWidth === lastWidth) return; clearTimeout(t); t = setTimeout(paint, 250); }
   if (document.readyState === "complete") paint(); else window.addEventListener("load", paint);
   window.addEventListener("resize", later);
 })();
