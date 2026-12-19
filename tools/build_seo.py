@@ -8,11 +8,9 @@ reads config.js and writes, between marker comments in index.html:
 
   seo:jsonld  structured data (schema.org): the person, the site, every film as a
               VideoObject, every tool as a SoftwareApplication, and the Q&A
-  seo:preload the first screen's film-door pictures
-  seo:bio     the About text (the "About me" row of the questions), there before any script runs
-  seo:index   "Every film, every tool": one tile per film and per tool, each linking to its
-              /work/<slug> page, with its one-line description for readers and crawlers
-  seo:faq     the questions accordion: every answer in first person, inside <details>
+  seo:bio     the About text, so it is in the page before any script runs
+  seo:index   "Every film, every tool": the full list, visible, with links
+  seo:faq     "Questions people ask": short answers in first person
 
 It also writes llms-full.txt (everything above as plain text for AI crawlers) and
 refreshes <lastmod> in sitemap.xml. Run it after any change to config.js; it only
@@ -183,57 +181,36 @@ def bio_html(cfg):
         (f'\n<p class="bio-meta">{esc(cfg.get("bioMeta"))}</p>' if cfg.get("bioMeta") else "")
 
 
-TOOL_STILLS = {k: f"assets/stills/room-{k}.webp" for k in ("myna", "review", "sloppy", "sat", "beam", "astack", "bunk", "wapsi", "campus")}
-TOOL_STILLS["more"] = "assets/posters/tool-more.webp"
-TOOL_POS = {"myna": "0% 50%"}                        # where a tool still is cropped in its tile
-
-
-def tiles(cfg, works):
-    """Every film and tool, interleaved so "All" opens on a mix: code film, tool, hand-cut film..."""
-    group = {k: t for k, _, t in STYLES}
-    films = [(w, works.index(w)) for key, _, _ in STYLES for w in works if w["category"] == key]
-    code = [f for f in films if group[f[0]["category"]] == "code"]
-    hand = [f for f in films if group[f[0]["category"]] == "hand"]
-    tools = list(cfg["rooms"].items())
-    out, i = [], 0
-    while code or tools or hand:
-        if code:
-            out.append(("film", code.pop(0)))
-        if i % 2 == 0 and code:
-            out.append(("film", code.pop(0)))
-        if tools:
-            out.append(("tool", tools.pop(0)))
-        if hand and i % 2 == 1:
-            out.append(("film", hand.pop(0)))
-        if not code and not tools:
-            out += [("film", h) for h in hand]
-            hand = []
-        i += 1
-    return out
-
-
 def index_html(cfg, works):
-    """The "Every film, every tool" grid. A tile links to its work page (with JavaScript it opens the reel
-    or the room instead); the tile shows the name, and the one-line description is there for screen
-    readers and crawlers."""
-    group = {k: t for k, _, t in STYLES}
-    out = []
-    for kind, item in tiles(cfg, works):
-        if kind == "film":
-            w, idx = item
-            tall = " tall" if w.get("orientation") == "portrait" else ""
-            out.append(f'<a class="tile{tall}" data-g="{group[w["category"]]}" href="/work/{STYLE_SLUGS[w["category"]]}" data-work="{idx}">'
-                       f'<span class="tile-img"><img src="{esc(poster(w))}" alt="" loading="lazy" decoding="async" /></span>'
-                       f'<span class="tile-name">{esc(w["title"])}</span><span class="sr">: {esc(w.get("foot", ""))}</span></a>')
-        else:
-            key, r = item
-            pos = f' style="object-position:{TOOL_POS[key]}"' if key in TOOL_POS else ""
-            line = clean(r["what"] + " " + r.get("proof", ""))
-            out.append(f'<a class="tile" data-g="tools" href="/work/{TOOL_SLUGS[key]}" data-room="{key}">'
-                       f'<span class="tile-img"><span class="tile-tag">Tool</span><img src="{esc(TOOL_STILLS[key])}"{pos} alt="" '
-                       f'loading="lazy" decoding="async" /></span>'
-                       f'<span class="tile-name">{esc(r["name"])}</span><span class="sr">: {esc(line)}</span></a>')
-    return '<div class="grid">' + "".join(out) + "</div>"
+    def film_items(tier):
+        out = []
+        for key, label, t in STYLES:
+            if t != tier:
+                continue
+            films = [w for w in works if w["category"] == key]
+            if not films:
+                continue
+            items = []
+            for w in films:
+                idx = works.index(w)
+                href = f"/work/{STYLE_SLUGS[key]}"          # the film's style page (script opens the reel instead)
+                items.append(f'<li><a href="{esc(href)}" data-work="{idx}"><b>{esc(w["title"])}</b>'
+                             f'<span class="meta">{esc(w.get("foot", ""))}</span></a></li>')
+            out.append(f'<li class="index-style"><h4>{esc(label)}</h4><ul>' + "".join(items) + "</ul></li>")
+        return "".join(out)
+
+    tools = []
+    for key, r in cfg["rooms"].items():
+        link = (f' <a class="out" href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["url"].split("//")[1].rstrip("/"))} ↗</a>'
+                if r.get("url") else "")
+        tools.append(f'<li><a href="/work/{TOOL_SLUGS[key]}" data-room="{key}"><b>{esc(r["name"])}</b></a>'
+                     f'<p>{esc(r["what"])}</p>'
+                     + (f'<span class="meta">{esc(r["proof"])}</span>' if r.get("proof") else "") + link + "</li>")
+    return ('<div class="index-grid">'
+            f'<div class="index-col"><h3>Films written in code</h3><ul class="index-list">{film_items("code")}</ul></div>'
+            f'<div class="index-col"><h3>Tools I built</h3><ul class="index-list tools">{"".join(tools)}</ul></div>'
+            f'<div class="index-col"><h3>Cut by hand</h3><ul class="index-list">{film_items("hand")}</ul></div>'
+            "</div>")
 
 
 def linkify(answer, cfg):
@@ -251,9 +228,7 @@ def linkify(answer, cfg):
 
 
 def faq_html(cfg):
-    """One folded row per question; the answers are in the page whether a row is open or not."""
-    return "".join(f'<details class="q"><summary><span>{esc(q)}</span><i aria-hidden="true"></i></summary>'
-                   f'<div class="ans"><p>{linkify(a, cfg)}</p></div></details>' for q, a in faq(cfg))
+    return '<dl class="faq-list">' + "".join(f"<div><dt>{esc(q)}</dt><dd>{linkify(a, cfg)}</dd></div>" for q, a in faq(cfg)) + "</dl>"
 
 
 def llms_full(cfg, works):
@@ -548,11 +523,10 @@ def main():
     works = cfg["works"]
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     page = put(page, "jsonld", jsonld(cfg, works))
-    # The first screen's film doors (written in code) are drawn by script; preload their pictures so they paint early.
-    over = cfg.get("doorPoster") or {}
-    leads = [poster({"poster": over[key]}) if key in over else poster(next(w for w in works if w["category"] == key))
-             for key, _, tier in STYLES if tier == "code" and any(w["category"] == key for w in works)]
-    page = put(page, "preload", "\n".join(f'<link rel="preload" as="image" href="{esc(p)}" fetchpriority="high" />' for p in leads))
+    # The first screen's big pictures (the open films row) are drawn by script; preload them so they paint early.
+    leads = [next(w for w in works if w["category"] == key) for key, _, tier in STYLES
+             if tier == "code" and any(w["category"] == key for w in works)]
+    page = put(page, "preload", "\n".join(f'<link rel="preload" as="image" href="{esc(poster(w))}" fetchpriority="high" />' for w in leads))
     page = put(page, "bio", bio_html(cfg))
     page = put(page, "index", index_html(cfg, works))
     page = put(page, "faq", faq_html(cfg))
