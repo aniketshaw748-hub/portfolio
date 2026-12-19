@@ -33,6 +33,8 @@ Wait ~30–60 seconds, then refresh your Vercel URL.
 
 ### Add or publish a video (`works`)
 - **Publish a video:** set that item's `video:` to a YouTube / Vimeo / `.mp4` URL. Empty `""` = "preview coming soon".
+  A new or re-encoded `.mp4` in `assets/films/` goes live only after `python tools/publish_films.py` (films are served by the
+  separate `aniket-films` Vercel project; the portfolio redirects `/assets/films/...` there and never uploads them).
 - **Add a new piece:** copy a `{ … }` line and edit. Its position in the array is its position in the film index:
   - `category`: `ai` | `shorts` | `motion` | `narrative`
   - `orientation`: `landscape` (16:9) or `portrait` (9:16)

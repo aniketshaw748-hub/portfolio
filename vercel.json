@@ -46,6 +46,11 @@
       "source": "/assets/aniket-shaw-builder-resume.pdf",
       "destination": "/assets/aniket-shaw-resume.pdf",
       "permanent": true
+    },
+    {
+      "source": "/assets/films/:file*",
+      "destination": "https://aniket-films.vercel.app/films/:file*",
+      "permanent": false
     }
   ],
   "headers": [
@@ -73,15 +78,6 @@
         {
           "key": "Content-Type",
           "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/assets/films/iso-v(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         }
       ]
     },

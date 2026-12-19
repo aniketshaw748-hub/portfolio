@@ -47,6 +47,14 @@ from `main` on Vercel). For clients and employers who hire for AI video, motion 
   `python tools/scroll_profile.py` measures it. (He tried a full redesign on 18 Dec, then asked to revert it
   and keep this design; the redesign is commit f2804ed in history.)
 
+## Films hosting (19 Dec 2026)
+- The films are not part of portfolio deploys. They live in the separate Vercel project `aniket-films`
+  (https://aniket-films.vercel.app/films/<name>.mp4); `vercel.json` redirects `/assets/films/:file*` there and
+  `.vercelignore` leaves `assets/films` out. Publish a new or changed film with `python tools/publish_films.py`.
+- Why: each portfolio deploy carried ~350 MB of films and the free plan's 10 GB Deployment Storage filled up
+  (Vercel email, 19 Dec). Cloudflare Pages and Workers were tried and rejected: no Range requests, so no seeking
+  and no Safari playback.
+
 ## Checks
 - `python tools/seo_check.py [url]`: what a crawler reads without JavaScript, structured data, head tags.
 - `python tools/serve.py` serves the site locally with Vercel-style clean links (port 8123).

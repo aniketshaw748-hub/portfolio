@@ -5,7 +5,8 @@
 *.mkv
 *.avi
 *.webm
-!assets/films/*.mp4
+# Films are served by the separate aniket-films project (tools/publish_films.py); vercel.json redirects to it.
+assets/films
 mydetail.md
 Aniket_Shaw_Resume.*
 mockups
