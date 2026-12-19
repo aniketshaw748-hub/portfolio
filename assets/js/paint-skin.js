@@ -236,10 +236,13 @@
       return '<svg class="paint-frame vframe ' + cls + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
         '<g fill="none" stroke="' + rgb(colour, 1) + '" stroke-linecap="round" stroke-linejoin="round">' + edges(rng(s), width, alpha) + '</g></svg>';
     }
+    // Touch screens never hover, so they skip the two hover layers: a third of the
+    // vector work to repaint while a row changes size, which keeps phone scrolling smooth.
+    var touch = window.matchMedia("(hover:none), (pointer:coarse)").matches;
     el.insertAdjacentHTML("beforeend",
       layer(seed, V4.ink, 2.6, 0.85, "rest") +
-      layer(seed + 4, V4.amber, 3.6, 0.95, "hot") +
-      layer(seed + 8, V4.vermilion, 2.4, 0.7, "hot under"));
+      (touch ? "" : layer(seed + 4, V4.amber, 3.6, 0.95, "hot") +
+                    layer(seed + 8, V4.vermilion, 2.4, 0.7, "hot under")));
   }
 
   window.PaintSkin = { stroke: stroke, dusk: dusk, meadow: meadow, page: page, frame1: frame1, vframe: vframe };

@@ -40,6 +40,13 @@ from `main` on Vercel). For clients and employers who hire for AI video, motion 
 - `tools/indexnow.py` pings Bing/IndexNow after a deploy (key file at the site root).
 - Not done (needs his Google sign-in): Google Search Console verification and sitemap submission.
 
+## Phone scrolling (19 Dec 2026)
+- On touch screens the lettering holds still once it lands (no boil), door frames skip the two hover layers,
+  the pinned stretch is 240vh instead of 330vh, rows use `contain:layout`, and the nav has its own layer.
+  Pinned-row scrolling on a 4x-slowed phone went from ~40 ms median / 82 ms p90 to ~17 / 20 ms.
+  `python tools/scroll_profile.py` measures it. (He tried a full redesign on 18 Dec, then asked to revert it
+  and keep this design; the redesign is commit f2804ed in history.)
+
 ## Checks
 - `python tools/seo_check.py [url]`: what a crawler reads without JavaScript, structured data, head tags.
 - `python tools/serve.py` serves the site locally with Vercel-style clean links (port 8123).

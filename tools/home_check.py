@@ -51,7 +51,8 @@ def run(b, name, viewport, scale, mobile):
     check(pg.locator("#poisonsCode .poison").count() == 3, "3 film doors")
     check(pg.locator("#poisonsTools .poison").count() == 4, "4 tool doors")
     check(pg.locator("#poisonsHand .poison").count() == 4, "4 hand-cut doors")
-    check(pg.locator(".vframe").count() == 33, "every door has a vector frame")
+    # 11 doors; desktop draws 3 frame layers each (rest + 2 hover), touch screens only the rest layer
+    check(pg.locator(".vframe").count() == (11 if mobile else 33), "every door has a vector frame")
     check(pg.locator(".sky canvas").count() == 1, "sky painted on the stage")
 
     for i, label in enumerate(["films", "tools", "hand"]):

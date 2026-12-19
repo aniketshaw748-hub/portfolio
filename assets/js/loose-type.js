@@ -105,6 +105,9 @@
   /* f 2.6 Hz, damping ratio .42: the Sit Still spring. Overshoots, then settles. */
   var W0 = TAU * 2.6, K = W0 * W0, C = 2 * .42 * W0;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // On touch screens a landed line holds still instead of boiling on twos: the letters still
+  // fly in and spring into place, but a settled headline stops redrawing, so scrolling stays smooth.
+  var stillWhenLanded = window.matchMedia("(hover:none), (pointer:coarse)").matches;
   var items = [];
   var pointer = { x: -1e4, y: -1e4, moved: 0 };
   var running = false, frame = 0, last = 0, paused = false;
@@ -341,7 +344,7 @@
       if (!it.started) it.begin(now);
       var active = it.step(now, dt);
       // Moving letters draw on ones; a held line boils on twos, like the films.
-      if (active || frame % 2 === 0) it.draw(Math.floor(now * 12), false);
+      if (active || (!stillWhenLanded && frame % 2 === 0)) it.draw(Math.floor(now * 12), false);
     }
     if (any) window.requestAnimationFrame(loop);
     else { running = false; last = 0; }

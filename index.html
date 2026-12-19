@@ -138,6 +138,8 @@ img{ display:block; max-width:100%; }
   height:var(--nav-h); padding:0 var(--pad);
   display:flex; align-items:center; justify-content:space-between; gap:20px;
   background:linear-gradient(180deg,rgba(10,9,8,.94),rgba(10,9,8,0));
+  /* Its own compositor layer, so the browser does not repaint the bar on every scroll step (phones stuttered). */
+  will-change:transform; transform:translateZ(0);
 }
 .wordmark{ flex:none; font-size:13px; font-weight:790; font-stretch:112%; letter-spacing:-.02em; }
 .wordmark span{ opacity:.55; font-weight:400; font-stretch:90%; }
@@ -420,6 +422,9 @@ img{ display:block; max-width:100%; }
   .wordmark span{ display:none; }
   /* The open row lays its doors two across; a slim row keeps them in one line. */
   .poisons{ gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); }
+  /* Phones: a shorter pinned stretch (fewer swipes per hand-over), and each row keeps its own layout work to itself. */
+  .pick{ height:240vh; }
+  .row{ contain:layout; }
   .row.open .poison:nth-child(3):last-child{ grid-column:1 / -1; }
   .row.slim .poisons{ grid-template-columns:repeat(var(--n,3),minmax(0,1fr)); grid-auto-rows:auto; }
   .row.slim .poison{ padding:6px 8px; }
@@ -1543,7 +1548,7 @@ html.lite body::after{ display:none; animation:none; }
 
 <script src="config.js?v=20261218-home"></script>
 <script src="assets/js/rows.js?v=20261218"></script>
-<script src="assets/js/loose-type.js?v=20261123"></script>
+<script src="assets/js/loose-type.js?v=20261219"></script>
 <script>
 (function(){
   "use strict";
@@ -2386,7 +2391,7 @@ html.lite body::after{ display:none; animation:none; }
   });
 })();
 </script>
-<script src="assets/js/paint-skin.js?v=20261218"></script>
+<script src="assets/js/paint-skin.js?v=20261219"></script>
 <script>
 /* Paint the surfaces (paint-skin.js) once the doors are in, and again, debounced, when the window changes size. */
 (function(){
